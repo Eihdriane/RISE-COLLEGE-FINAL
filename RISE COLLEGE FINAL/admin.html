@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RISE School College SIS — Admin Dashboard</title>
+  <style>
+    :root{
+      --primary: #7b1e2a;
+      --primary-2: #b13947;
+      --blue: #1f4e7a;
+      --navy: #0b2b4b;
+      --bg: #f2f5f7;
+
+      --muted: #6b7784;
+      --card: #ffffff;
+      --line: rgba(11,43,75,.06);
+      --radius: 14px;
+      --shadow-sm: 0 6px 18px rgba(11,43,75,.06);
+      --shadow-lg: 0 14px 40px rgba(11,43,75,.09);
+      --glass: rgba(255,255,255,.72);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg),#eef3f8);
+      color:var(--navy); -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    a{color:inherit}
+    button{font-family:inherit; border:0; cursor:pointer}
+
+    .topbar{
+      position:sticky; top:0; z-index:40;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:14px 20px; background:linear-gradient(90deg, rgba(11,43,75,.98), rgba(31,78,122,.98));
+      color:#fff; box-shadow: var(--shadow-sm);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:46px;height:46px;border-radius:10px;display:grid;place-items:center;
+      background: linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;font-weight:800; font-size:16px;
+      box-shadow: 0 8px 24px rgba(123,30,42,.16);
+    }
+    .brand h1{font-size:16px;margin:0;font-weight:800;letter-spacing:0.6px}
+    .top-actions{display:flex;gap:10px;align-items:center}
+
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;font-weight:700;
+      background:var(--card); color:var(--navy); box-shadow:var(--shadow-sm); border:1px solid var(--line);
+    }
+    .btn.primary{
+      background: linear-gradient(90deg,var(--primary),var(--primary-2)); color:#fff;
+      box-shadow: 0 12px 28px rgba(123,30,42,.12);
+    }
+    .btn.ghost{
+      background:transparent;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.95)
+    }
+
+    .container{
+      max-width:1400px; margin:26px auto; padding:18px; display:grid; gap:18px;
+    }
+
+    .hero{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      background: linear-gradient(135deg, rgba(11,43,75,1), rgba(31,78,122,1));
+      color:#fff; padding:20px; border-radius:16px; box-shadow:var(--shadow-lg);
+    }
+    .hero-left{max-width:72%}
+    .eyebrow{font-weight:900; font-size:12px; letter-spacing:1.6px; opacity:.95}
+    .hero h2{margin:8px 0 0;font-size:22px;font-weight:800}
+    .hero p{margin:8px 0 0;opacity:.92;color:rgba(242,245,247,.95); max-width:68%}
+    .hero-card{min-width:180px;background:var(--card);color:var(--navy);padding:16px;border-radius:12px;box-shadow:var(--shadow-sm);border:1px solid var(--glass);text-align:center}
+    .hero-card .k{font-size:13px;color:var(--muted);font-weight:800}
+    .hero-card .v{font-size:28px;font-weight:900;color:var(--primary)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+    .stat{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+    .stat .label{font-size:13px;color:var(--muted);font-weight:800}
+    .stat .value{font-size:20px;font-weight:900;color:var(--blue); margin-top:8px}
+    .panel{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .search{display:flex;gap:12px;align-items:center}
+    .search input{min-width:280px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(180deg,var(--bg),#fff)}
+    .actions-right{display:flex;gap:8px;align-items:center}
+
+    .table-wrap{overflow:auto;border-radius:10px;border:1px solid var(--line);margin-top:6px}
+    table{width:100%;border-collapse:collapse;min-width:1100px}
+    th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;font-size:14px}
+    thead th{position:sticky;top:0;background:linear-gradient(180deg,#fff,#fbfdff);z-index:2;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+    tr:hover td{background:linear-gradient(90deg, rgba(123,30,42,.02), rgba(31,78,122,.02))}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef6ff;color:var(--blue);font-weight:800}
+
+    @media (max-width:1100px){
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .hero p{max-width:100%}
+    }
+    @media (max-width:720px){
+      .hero{flex-direction:column;align-items:flex-start}
+      .search input{min-width:140px}
+      table{min-width:900px}
+    }
+
+    .muted{color:var(--muted)}
+    .text-right{text-align:right}
+    .icon{width:16px;height:16px;display:inline-block}
+    .toast{position:fixed;right:20px;bottom:20px;background:var(--card);padding:12px 16px;border-radius:10px;box-shadow:var(--shadow-lg);border:1px solid var(--line);display:none}
+  </style>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="brand" aria-label="Peaktorial">
+      <div class="logo" aria-hidden="true" style="overflow:hidden;padding:0"><img src="logo.png" alt="RISE School College logo" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+      <h1>RISE Admin</h1>
+    </div>
+    <div class="top-actions" role="navigation" aria-label="Top actions">
+      <button id="exportBtn" class="btn">Export CSV</button>
+      <button id="clearBtn" class="btn">Clear Records</button>
+      <button id="logoutBtn" class="btn primary">Sign out</button>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <section class="hero" aria-labelledby="dashTitle">
+      <div class="hero-left">
+        <div class="eyebrow">Admin Dashboard</div>
+        <h2 id="dashTitle">Student Information System — Registry</h2>
+        <p>Review, export, and manage student profiles submitted via the student portal. Use the search to locate records quickly.</p>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="k">Total Records</div>
+        <div id="heroTotal" class="v">0</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-hidden="false">
+      <div class="stat"><div class="label">Students</div><div id="totalRecords" class="value">0</div></div>
+      <div class="stat"><div class="label">Schools</div><div id="schoolCount" class="value">0</div></div>
+      <div class="stat"><div class="label">Programs</div><div id="courseCount" class="value">0</div></div>
+      <div class="stat"><div class="label">Enrolled</div><div id="enrolledCount" class="value">0</div></div>
+    </section>
+
+    <section class="panel" aria-labelledby="recordsTitle">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow" style="color:#d7e9ff">Records</div>
+          <h3 id="recordsTitle">Student Registry</h3>
+          <p class="muted" style="margin-top:6px">All submitted student information appears below. Click a row to inspect details (future enhancement).</p>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="search" role="search" aria-label="Search records">
+            <input id="searchInput" type="search" placeholder="Search name, id, email, program..." aria-label="Search records">
+          </div>
+          <div class="actions-right">
+            <button id="refreshBtn" class="btn">Refresh</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap" role="region" aria-live="polite" aria-label="Student records table">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>School</th>
+              <th>Student ID</th>
+              <th>Program</th>
+              <th>Year</th>
+              <th>Section</th>
+              <th>Status</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Guardian</th>
+              <th>Emergency</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+   
+    const SESSION_STORAGE_KEY = "student-portal-session";
+    const STUDENT_RECORDS_KEY = "student-portal-records";
+    const USER_STORAGE_KEY = "student-portal-users";
+
+  
+    const tbody = document.getElementById("adminTableBody");
+    const searchInput = document.getElementById("searchInput");
+    const heroTotal = document.getElementById("heroTotal");
+    const totalRecordsEl = document.getElementById("totalRecords");
+    const schoolCountEl = document.getElementById("schoolCount");
+    const courseCountEl = document.getElementById("courseCount");
+    const enrolledCountEl = document.getElementById("enrolledCount");
+    const toast = document.getElementById("toast");
+
+  
+    function esc(v){ return String(v||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;") }
+
+    function loadRecords(){ try { return JSON.parse(localStorage.getItem(STUDENT_RECORDS_KEY)) || []; } catch(e){ return []; } }
+    function loadUsers(){ try { return JSON.parse(localStorage.getItem(USER_STORAGE_KEY)) || []; } catch(e){ return []; } }
+    function getSession(){ try { return JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY)); } catch(e){ return null; } }
+
+    
+    const session = getSession();
+    if(!session){ location.href = "index.html"; }
+    if(session && session.role !== "admin"){ location.href = "student.html"; }
+
+    function getFiltered(){
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const records = loadRecords();
+      if(!q) return records;
+      return records.filter(r => Object.values(r).join(" ").toLowerCase().includes(q));
+    }
+
+    function render(){
+      const all = loadRecords();
+      const results = getFiltered();
+      heroTotal.textContent = all.length;
+      totalRecordsEl.textContent = all.length;
+      schoolCountEl.textContent = new Set(all.map(r => (r.schoolName||"").trim()).filter(Boolean)).size;
+      courseCountEl.textContent = new Set(all.map(r => (r.course||"").trim()).filter(Boolean)).size;
+      enrolledCountEl.textContent = all.filter(r => String(r.enrollmentStatus||"").toLowerCase() === "enrolled").length;
+
+      if(!results.length){
+        tbody.innerHTML = '<tr><td colspan="12" style="padding:28px;text-align:center;color:var(--muted)">No student records found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = results.map(r => `
+        <tr>
+          <td><strong>${esc(r.fullName)}</strong><div class="muted" style="font-size:12px">${esc(r.gender || "")}</div></td>
+          <td><strong>${esc(r.schoolName)}</strong><div class="muted" style="font-size:12px">${esc(r.campus || "")}</div></td>
+          <td><span class="badge">${esc(r.studentId)}</span></td>
+          <td>${esc(r.course)}<div class="muted" style="font-size:12px">${esc(r.department || "")}</div></td>
+          <td>${esc(r.year)}</td>
+          <td>${esc(r.section)}</td>
+          <td><div style="font-weight:800">${esc(r.enrollmentStatus)}</div><div class="muted" style="font-size:12px">${esc(r.academicYear||"")} ${esc(r.semester||"")}</div></td>
+          <td>${esc(r.email)}</td>
+          <td>${esc(r.phone)}</td>
+          <td>${esc(r.guardianName)}<div class="muted" style="font-size:12px">${esc(r.guardianContact||"")}</div></td>
+          <td>${esc(r.emergencyName)}<div class="muted" style="font-size:12px">${esc(r.emergencyContact||"")}</div></td>
+          <td>${esc(r.submittedAt||"-")}</td>
+        </tr>
+      `).join("");
+    }
+
+   
+    function exportCsv(){
+      const data = loadRecords();
+      if(!data.length){ showToast("No records to export."); return; }
+      const headers = ["School Name","Campus","Academic Year","Semester","Enrollment Status","Full Name","Email","Phone","Birthdate","Gender","Address","Student ID","Department","Course","Year","Section","Guardian Name","Guardian Contact","Relationship","Emergency Contact Person","Emergency Contact Number","Notes","Submitted"];
+      const rows = data.map(r => [
+        r.schoolName,r.campus,r.academicYear,r.semester,r.enrollmentStatus,
+        r.fullName,r.email,r.phone,r.birthdate,r.gender,r.address,
+        r.studentId,r.department,r.course,r.year,r.section,
+        r.guardianName,r.guardianContact,r.guardianRelationship,
+        r.emergencyName,r.emergencyContact,r.notes,r.submittedAt
+      ]);
+      const csv = [headers, ...rows].map(row => row.map(v => `"${String(v||"").replace(/"/g,'""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = "student-records.csv"; document.body.appendChild(a);
+      a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast("CSV exported");
+    }
+
+    function clearRecords(){
+      if(confirm("Clear all saved student records? This cannot be undone.")){
+        localStorage.removeItem(STUDENT_RECORDS_KEY);
+        render();
+        showToast("All records cleared");
+      }
+    }
+
+  
+    let toastTimer = null;
+    function showToast(msg, ms = 2800){
+      toast.textContent = msg;
+      toast.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.style.display = "none", ms);
+    }
+
+ 
+    document.getElementById("exportBtn").addEventListener("click", exportCsv);
+    document.getElementById("clearBtn").addEventListener("click", clearRecords);
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(SESSION_STORAGE_KEY); location.href = "index.html";
+    });
+    document.getElementById("refreshBtn").addEventListener("click", render);
+
+    
+    let searchTimer = null;
+    searchInput.addEventListener("input", () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(render, 210);
+    });
+
+  
+    (function seedAdmin(){
+      try {
+        const users = loadUsers();
+        if(!users.some(u => u.email && u.email.toLowerCase() === "admin@school.edu")){
+          users.push({ id: String(Date.now()), email: "admin@school.edu", password: "admin123", role: "admin" });
+          localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(users));
+        }
+      } catch(e){}
+    })();
+
+
+    render();
+  </script>
+</body>
+</html>

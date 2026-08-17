@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>RISE School College SIS — Sign in / Register</title>
+<style>
+  :root{
+    --p1:#0b2b4b; --p2:#1f4e7a; --blue:#1f4e7a; --navy:#0b2b4b; --bg:#f2f5f7;
+    --muted:#6b7784; --line:rgba(11,43,75,.07); --radius:14px;
+    --shadow-1: 0 8px 26px rgba(11,43,75,.08); --ease: cubic-bezier(.2,.9,.2,1);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+    position:relative; isolation:isolate; overflow:hidden;
+    display:flex;align-items:center;justify-content:center;min-height:100vh;color:var(--navy);
+    background-color:#071827;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:'';
+    position:fixed; inset:-10px;
+    background-image:url('background.jpg');
+    background-size:cover;
+    background-position:center center;
+    background-repeat:no-repeat;
+    transform:scale(1.02);
+    animation: backgroundDrift 18s ease-in-out infinite alternate;
+    z-index:-2;
+    filter:saturate(1.1) contrast(1.08) brightness(1.03);
+    will-change:transform;
+  }
+  body::after{
+    content:'';
+    position:fixed; inset:0;
+    background:
+      radial-gradient(520px 280px at 12% 12%, rgba(255,255,255,.03), transparent 40%),
+      linear-gradient(135deg, rgba(5,16,29,.08), rgba(5,16,29,.02));
+    z-index:-1;
+    pointer-events:none;
+  }
+  @keyframes backgroundDrift{
+    0% { transform:scale(1.02) translate3d(-1%, -1%, 0); }
+    100% { transform:scale(1.06) translate3d(1.5%, 1.5%, 0); }
+  }
+
+ 
+  .container{
+    width:min(980px,94%); max-width:980px; height:520px;
+    border-radius:var(--radius); overflow:hidden; position:relative;
+    background:linear-gradient(180deg, rgba(255,255,255,0.99), #fbfdff);
+    box-shadow:var(--shadow-1); border:1px solid var(--line);
+  }
+
+  .panel {
+    position:absolute; top:0; height:100%; width:50%;
+    display:flex; align-items:center; justify-content:center; padding:48px;
+    box-sizing:border-box;
+
+  
+    will-change: transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+   
+    transition: transform .72s var(--ease);
+  }
+
+
+  #panel-login   { left:0;   transform:translate3d(0,0,0);  z-index:1; }
+  #panel-overlay { left:50%; transform:translate3d(0,0,0);  z-index:2; }
+  #panel-register{ left:50%; transform:translate3d(100%,0,0); z-index:3; }
+
+
+  .container.swap-active #panel-login    { transform: translate3d(-100%,0,0); }
+  .container.swap-active #panel-overlay  { transform: translate3d(-100%,0,0); }
+  .container.swap-active #panel-register { transform: translate3d(0,0,0); }
+
+  .blob{
+    position:absolute; right:-80px; bottom:-30px; width:260px; height:260px; border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.06), transparent 30%);
+    filter: blur(6px); opacity:.7; transform: scale(1);
+    transition: transform .9s var(--ease);
+    pointer-events:none;
+    will-change: transform;
+  }
+  .container.swap-active .blob{ transform: translate3d(-40px,0,0) scale(.98) rotate(6deg); }
+
+  .card{ width:100%; max-width:440px; }
+  .title{font-size:22px;font-weight:800;margin:0}
+  .subtitle{color:var(--muted);margin:8px 0 14px;line-height:1.45}
+
+  .field{
+    display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;
+    background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid var(--line);
+    box-shadow: 0 6px 18px rgba(11,43,75,.03);
+  }
+  .field input,.field select{border:0;background:transparent;outline:0;font-size:14px;color:var(--navy);width:100%}
+
+  .actions{display:flex;gap:12px;align-items:center;margin-top:12px}
+  .btn{padding:10px 16px;border-radius:10px;font-weight:800;cursor:pointer;border:none}
+  .btn.primary{background:linear-gradient(90deg,var(--p1),var(--p2));color:white;box-shadow:0 12px 28px rgba(123,30,42,.12)}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.18);padding:9px 14px;color:inherit}
+
+  .muted{color:var(--muted)} .notice{min-height:20px;font-weight:800;color:var(--p2)}
+  .small{font-size:13px;color:var(--muted);margin-top:6px}
+
+  #panel-overlay{ color:#fff; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:48px 46px; background:
+    linear-gradient(
+    135deg,
+    #0B0B45,
+    #0F3A6B,
+    #A9A9A9
+    ); }
+  #panel-overlay .logo { width:58px;height:58px;border-radius:12px;background:linear-gradient(135deg,var(--p1),var(--p2)); display:grid;place-items:center;font-weight:800;color:white;font-size:18px;box-shadow:0 10px 30px rgba(123,30,42,.12); margin-bottom:14px }
+  #panel-overlay h2{margin:0 0 8px;font-size:26px;font-weight:800}
+  #panel-overlay p{margin:0;color:rgba(255,255,255,.92);max-width:420px;line-height:1.5}
+
+  @media (max-width:880px){
+    .container{height:auto}
+    .panel{position:relative;width:100%;left:0;transform:none;padding:22px}
+    #panel-register, #panel-overlay, #panel-login{transform:none}
+    .blob{display:none}
+  }
+</style>
+</head>
+<body>
+  <div class="container" id="container">
+
+    <section class="panel" id="panel-login" aria-hidden="false">
+      <div class="card" role="region" aria-label="Sign in">
+        <h3 class="title">Sign in</h3>
+        <p class="subtitle">Access the RISE School College portal with your registered account. Each role opens a different dashboard.</p>
+
+        <form id="loginForm" novalidate>
+          <label class="muted">Email</label>
+          <div class="field"><input id="loginEmail" type="email" placeholder="admin@school.edu" required autocomplete="email"></div>
+
+          <label class="muted">Password</label>
+          <div class="field"><input id="loginPassword" type="password" placeholder="Enter your password" required autocomplete="current-password"></div>
+
+          <div class="actions">
+            <button class="btn primary" type="submit">Sign in</button>
+            <button id="goToSignUp" class="btn ghost" type="button">Create account</button>
+          </div>
+
+          <div id="loginNotice" class="notice" role="status" aria-live="polite"></div>
+          <div class="small">Need help? Contact your administrator.</div>
+        </form>
+      </div>
+    </section>
+
+
+    <aside class="panel" id="panel-overlay" aria-hidden="false">
+      <div>
+        <div class="logo"><img src="logo.png" alt="RISE logo" style="width:100%;height:100%;object-fit:cover;border-radius:12px" /></div>
+        <h2 id="overlayTitle">RISE School College</h2>
+        <div style="font-weight:700;opacity:.95;margin-bottom:12px">Student Information System</div>
+        <p id="overlayText">Welcome. Sign in to access your portal or create an account to begin your school journey.</p>
+
+        <div style="margin-top:18px; display:flex; gap:12px;">
+          <button id="overlaySignIn" class="btn ghost" aria-controls="panel-login">Sign in</button>
+          <button id="overlaySignUp" class="btn primary" aria-controls="panel-register">Create account</button>
+        </div>
+      </div>
+      <div class="blob" aria-hidden="true"></div>
+    </aside>
+
+  
+    <section class="panel" id="panel-register" aria-hidden="true">
+      <div class="card" role="region" aria-label="Create account">
+        <h3 class="title">Create account</h3>
+        <p class="subtitle">Register as a student or a staff member. Your role determines the page and access level you receive.</p>
+
+        <form id="registerForm" novalidate>
+          <label class="muted">Email</label>
+          <div class="field"><input id="registerEmail" type="email" placeholder="you@school.edu" required autocomplete="email"></div>
+
+          <label class="muted">Password</label>
+          <div class="field"><input id="registerPassword" type="password" placeholder="Create a password" required minlength="4" autocomplete="new-password"></div>
+
+          <label class="muted">Role</label>
+          <div class="field"><select id="registerRole"><option value="student">Student</option><option value="president">President</option><option value="principal">Principal</option><option value="vice-president">Vice President</option><option value="academic-head">Academic Head</option><option value="it-system-admin">IT / System Administrator</option><option value="accounting-staff">Accounting Staff</option><option value="guidance-counselor">Guidance Counselor</option><option value="administrative-staff">Administrative Staff</option><option value="faculty">Faculty / Teacher</option><option value="registrar">Registrar</option><option value="dean">Dean</option><option value="finance">Finance</option><option value="admin">Admin</option></select></div>
+
+          <div class="actions">
+            <button class="btn primary" type="submit">Create account</button>
+            <button id="goToSignIn" class="btn ghost" type="button">Back to Sign in</button>
+          </div>
+
+          <div id="registerNotice" class="notice" role="status" aria-live="polite"></div>
+          <div class="small">By creating an account you accept local storage usage for this demo.</div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+<script>
+
+  const USER_KEY = "student-portal-users";
+  const SESSION_KEY = "student-portal-session";
+
+  const container = document.getElementById('container');
+  const goToSignUp = document.getElementById('goToSignUp');
+  const goToSignIn = document.getElementById('goToSignIn');
+  const overlaySignUp = document.getElementById('overlaySignUp');
+  const overlaySignIn = document.getElementById('overlaySignIn');
+
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  const loginNotice = document.getElementById('loginNotice');
+  const registerNotice = document.getElementById('registerNotice');
+
+  const panelLogin = document.getElementById('panel-login');
+  const panelRegister = document.getElementById('panel-register');
+  const panelOverlay = document.getElementById('panel-overlay');
+
+  function loadUsers(){ try{ return JSON.parse(localStorage.getItem(USER_KEY)) || []; }catch(e){ return []; } }
+  function saveUsers(list){ localStorage.setItem(USER_KEY, JSON.stringify(list)); }
+  function seedAdmin(){
+    const list = loadUsers();
+    const defaults = [
+      { email: 'admin@school.edu', password: 'admin123', role: 'admin' },
+      { email: 'president@rise.edu', password: 'president123', role: 'president' },
+      { email: 'principal@rise.edu', password: 'principal123', role: 'principal' },
+      { email: 'vp@rise.edu', password: 'vp123', role: 'vice-president' },
+      { email: 'academic@rise.edu', password: 'academic123', role: 'academic-head' },
+      { email: 'it@rise.edu', password: 'it123', role: 'it-system-admin' },
+      { email: 'accounting@rise.edu', password: 'accounting123', role: 'accounting-staff' },
+      { email: 'guidance@rise.edu', password: 'guidance123', role: 'guidance-counselor' },
+      { email: 'adminstaff@rise.edu', password: 'adminstaff123', role: 'administrative-staff' },
+      { email: 'faculty@rise.edu', password: 'faculty123', role: 'faculty' },
+      { email: 'faculty2@rise.edu', password: 'faculty123', role: 'faculty' },
+      { email: 'registrar@rise.edu', password: 'registrar123', role: 'registrar' },
+      { email: 'dean@rise.edu', password: 'dean123', role: 'dean' },
+      { email: 'finance@rise.edu', password: 'finance123', role: 'finance' }
+    ];
+    defaults.forEach(user => {
+      if(!list.some(u => u.email && u.email.toLowerCase() === user.email.toLowerCase())){
+        list.push({ id: Date.now().toString() + Math.random(), email: user.email, password: user.password, role: user.role });
+      }
+    });
+    saveUsers(list);
+  }
+  function setSession(email, role){
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ email, role }));
+  }
+  function redirectIfLoggedIn(){
+    const s = localStorage.getItem(SESSION_KEY);
+    if(!s) return;
+    try{
+      const parsed = JSON.parse(s);
+      const routes = {
+        admin: 'admin.html',
+        president: 'president.html',
+        principal: 'principal.html',
+        'vice-president': 'vice-president.html',
+        'academic-head': 'academic-head.html',
+        'it-system-admin': 'it-admin.html',
+        'accounting-staff': 'accounting.html',
+        'guidance-counselor': 'guidance.html',
+        'administrative-staff': 'administrative-staff.html',
+        registrar: 'registrar.html',
+        dean: 'dean.html',
+        finance: 'finance.html',
+        faculty: 'faculty.html',
+        student: 'student.html'
+      };
+      window.location.href = routes[parsed.role] || 'student.html';
+    }catch(e){
+      localStorage.removeItem(SESSION_KEY);
+    }
+  }
+
+
+  function showRegisterView(){
+  
+    container.classList.add('swap-active');
+
+    requestAnimationFrame(()=> requestAnimationFrame(()=>{
+      panelRegister.setAttribute('aria-hidden','false');
+      panelLogin.setAttribute('aria-hidden','true');
+    
+      setTimeout(()=>{ document.getElementById('registerEmail').focus(); }, 450);
+    }));
+  }
+
+  function showLoginView(){
+    container.classList.remove('swap-active');
+
+    requestAnimationFrame(()=> requestAnimationFrame(()=>{
+      panelRegister.setAttribute('aria-hidden','true');
+      panelLogin.setAttribute('aria-hidden','false');
+      setTimeout(()=>{ document.getElementById('loginEmail').focus(); }, 450);
+    }));
+  }
+
+  seedAdmin();
+  redirectIfLoggedIn();
+  showLoginView();
+
+
+  goToSignUp?.addEventListener('click', showRegisterView);
+  overlaySignUp?.addEventListener('click', showRegisterView);
+  goToSignIn?.addEventListener('click', showLoginView);
+  overlaySignIn?.addEventListener('click', showLoginView);
+
+  loginForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    loginNotice.textContent = '';
+    const email = (document.getElementById('loginEmail').value || '').trim().toLowerCase();
+    const password = (document.getElementById('loginPassword').value || '');
+    if(!email || !password){ loginNotice.textContent = 'Enter both email and password.'; return; }
+    const users = loadUsers();
+    const user = users.find(u=>u.email && u.email.toLowerCase()===email);
+    if(!user){ loginNotice.textContent = 'Account not found. Please create one.'; return; }
+    if(user.password !== password){ loginNotice.textContent = 'Incorrect password.'; return; }
+    setSession(user.email, user.role);
+    const routes = { admin: 'admin.html', president: 'president.html', principal: 'principal.html', 'vice-president': 'vice-president.html', 'academic-head': 'academic-head.html', 'it-system-admin': 'it-admin.html', 'accounting-staff': 'accounting.html', 'guidance-counselor': 'guidance.html', 'administrative-staff': 'administrative-staff.html', registrar: 'registrar.html', dean: 'dean.html', finance: 'finance.html', faculty: 'faculty.html', student: 'student.html' };
+    window.location.href = routes[user.role] || 'student.html';
+  });
+
+  registerForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    registerNotice.textContent = '';
+    const email = (document.getElementById('registerEmail').value || '').trim().toLowerCase();
+    const password = (document.getElementById('registerPassword').value || '');
+    const role = (document.getElementById('registerRole').value || 'student');
+    if(!email || !password){ registerNotice.textContent = 'Please complete the required fields.'; return; }
+    const users = loadUsers();
+    if(users.some(u=>u.email && u.email.toLowerCase()===email)){ registerNotice.textContent = 'Email exists — sign in instead.'; return; }
+    users.push({ id: Date.now().toString(), email, password, role });
+    saveUsers(users);
+    registerNotice.textContent = 'Account created. You may sign in now.';
+    setTimeout(()=>{ showLoginView(); loginNotice.textContent = 'Account created. Sign in now.'; }, 600);
+  });
+
+  window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') showLoginView(); });
+</script>
+</body>
+</html>

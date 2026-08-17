@@ -1,0 +1,8542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RISE School College | President Portal</title>
+
+<meta name="theme-color" content="#0b2b4b">
+<meta name="description" content="RISE School College President Executive Dashboard">
+
+<style>
+/* =========================================================
+   RISE SCHOOL COLLEGE
+   PRESIDENT EXECUTIVE PORTAL
+   SINGLE-FILE VERSION
+   HTML + CSS + JAVASCRIPT
+   ========================================================= */
+
+
+/* =========================================================
+   1. DESIGN TOKENS
+   ========================================================= */
+
+:root {
+    --navy: #0b2b4b;
+    --navy-deep: #061a2e;
+    --navy-soft: #163d6f;
+
+    --blue: #1f4e7a;
+    --blue-bright: #3b82f6;
+    --blue-soft: #dbeafe;
+
+    --cyan: #38bdf8;
+
+    --success: #16a34a;
+    --success-soft: #dcfce7;
+
+    --warning: #d97706;
+    --warning-soft: #fef3c7;
+
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+
+    --purple: #7c3aed;
+    --purple-soft: #ede9fe;
+
+    --gold: #d89a35;
+    --gold-light: #f0c66d;
+
+    --white: #ffffff;
+    --black: #0f172a;
+
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-500: #64748b;
+    --gray-600: #475569;
+    --gray-700: #334155;
+
+    --page-bg: #f4f7fb;
+    --card-bg: #ffffff;
+
+    --border: rgba(11, 43, 75, .09);
+
+    --shadow-xs:
+        0 2px 8px rgba(8, 18, 32, .04);
+
+    --shadow-sm:
+        0 8px 22px rgba(8, 18, 32, .06);
+
+    --shadow-md:
+        0 18px 45px rgba(8, 18, 32, .09);
+
+    --shadow-lg:
+        0 30px 75px rgba(8, 18, 32, .13);
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-xl: 28px;
+
+    --transition:
+        .22s cubic-bezier(.4, 0, .2, 1);
+
+    --sidebar-width: 280px;
+}
+
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+body.dark-mode {
+    --black: #f1f5f9;
+    --gray-50: #0b1724;
+    --gray-100: #10202f;
+    --gray-200: #1e3347;
+    --gray-300: #30485d;
+    --gray-400: #8da2b5;
+    --gray-500: #9fb0c0;
+    --gray-600: #c2cfda;
+    --gray-700: #e2e8f0;
+    --page-bg: #07131f;
+    --card-bg: #0d1d2b;
+    --border: rgba(255,255,255,.09);
+    --shadow-xs: 0 2px 8px rgba(0,0,0,.18);
+    --shadow-sm: 0 8px 22px rgba(0,0,0,.22);
+    --shadow-md: 0 18px 45px rgba(0,0,0,.30);
+    --shadow-lg: 0 30px 75px rgba(0,0,0,.40);
+}
+
+body.dark-mode {
+    color-scheme: dark;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(59,130,246,.13), transparent 25%),
+        radial-gradient(circle at 100% 100%, rgba(31,78,122,.12), transparent 28%),
+        linear-gradient(180deg, #081522 0%, #07131f 100%);
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    color: #f1f5f9;
+    background: #10202f;
+    border-color: rgba(255,255,255,.12);
+}
+
+body.dark-mode .card,
+body.dark-mode .panel,
+body.dark-mode .list-card,
+body.dark-mode .stat-card,
+body.dark-mode .workspace-card,
+body.dark-mode .activity-card,
+body.dark-mode .profile-menu,
+body.dark-mode .notification-panel,
+body.dark-mode .profile-modal-card {
+    color: #f1f5f9;
+}
+
+body.dark-mode .menu-item {
+    color: #e2e8f0;
+}
+
+body.dark-mode .menu-item:hover {
+    background: rgba(255,255,255,.07);
+    color: #ffffff;
+}
+
+body.dark-mode .profile-menu {
+    background: #0d1d2b;
+    border-color: rgba(255,255,255,.10);
+}
+
+body.dark-mode .profile-modal-card {
+    background: #0d1d2b;
+    border-color: rgba(255,255,255,.10);
+}
+
+body.dark-mode .profile-modal-backdrop {
+    background: rgba(0,0,0,.68);
+}
+
+
+/* =========================================================
+   2. GLOBAL RESET
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    color: var(--black);
+
+    background:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(59,130,246,.10),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(31,78,122,.07),
+            transparent 28%
+        ),
+        linear-gradient(
+            180deg,
+            #f8fafc 0%,
+            #f1f5f9 100%
+        );
+
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(59,130,246,.30);
+    outline-offset: 3px;
+}
+
+a {
+    color: inherit;
+}
+
+
+/* =========================================================
+   3. LOADING SCREEN
+   ========================================================= */
+
+#appLoader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: grid;
+    place-items: center;
+
+    background:
+        radial-gradient(
+            circle at 30% 20%,
+            rgba(59,130,246,.20),
+            transparent 30%
+        ),
+        linear-gradient(
+            145deg,
+            #061a2e,
+            #0b2b4b 55%,
+            #163d6f
+        );
+
+    transition:
+        opacity .5s ease,
+        visibility .5s ease;
+}
+
+@keyframes loaderAutoHide {
+    0%, 70% { opacity: 1; visibility: visible; pointer-events: auto; }
+    100% { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+#appLoader {
+    animation: loaderAutoHide 900ms ease forwards;
+}
+
+#appLoader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    text-align: center;
+    color: white;
+}
+
+.loader-logo {
+    width: 78px;
+    height: 78px;
+
+    object-fit: contain;
+
+    padding: 6px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 8px rgba(255,255,255,.08),
+        0 25px 70px rgba(0,0,0,.30);
+
+    animation: loaderPulse 1.8s infinite;
+}
+
+.loader-content h2 {
+    margin-top: 22px;
+
+    font-size: 20px;
+    letter-spacing: .05em;
+}
+
+.loader-content p {
+    margin-top: 7px;
+
+    font-size: 12px;
+    color: rgba(255,255,255,.60);
+
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.loader-line {
+    width: 150px;
+    height: 3px;
+
+    margin: 20px auto 0;
+
+    border-radius: 99px;
+
+    background: rgba(255,255,255,.14);
+
+    overflow: hidden;
+}
+
+.loader-line::after {
+    content: "";
+
+    display: block;
+
+    width: 45%;
+    height: 100%;
+
+    background: var(--blue-bright);
+
+    border-radius: inherit;
+
+    animation: loaderMove 1.1s infinite ease-in-out;
+}
+
+@keyframes loaderPulse {
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes loaderMove {
+    0% {
+        transform: translateX(-120%);
+    }
+
+    100% {
+        transform: translateX(330%);
+    }
+}
+
+
+/* =========================================================
+   4. MAIN APPLICATION SHELL
+   ========================================================= */
+
+.role-shell {
+    min-height: 100vh;
+
+    display: grid;
+
+    grid-template-columns:
+        var(--sidebar-width)
+        minmax(0, 1fr);
+
+    gap: 22px;
+
+    padding: 18px;
+}
+
+
+/* =========================================================
+   5. SIDEBAR
+   ========================================================= */
+
+.role-sidebar {
+    position: sticky;
+    top: 18px;
+
+    height: calc(100vh - 36px);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 22px 16px;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-xl);
+
+    background:
+        radial-gradient(
+            circle at 20% 0%,
+            rgba(59,130,246,.16),
+            transparent 32%
+        ),
+        linear-gradient(
+            165deg,
+            #061a2e 0%,
+            #0b2b4b 52%,
+            #163d6f 100%
+        );
+
+    box-shadow:
+        0 30px 80px rgba(4,22,44,.20);
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    color: white;
+}
+
+.role-sidebar::before {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    right: -90px;
+    bottom: 90px;
+
+    border-radius: 50%;
+
+    background: rgba(59,130,246,.10);
+
+    filter: blur(30px);
+
+    pointer-events: none;
+}
+
+
+/* Sidebar brand */
+
+.sidebar-brand {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 6px 8px 22px;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.10);
+}
+
+.sidebar-brand img {
+    width: 48px;
+    height: 48px;
+
+    flex: 0 0 48px;
+
+    object-fit: contain;
+
+    padding: 3px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.20);
+}
+
+.sidebar-brand h3 {
+    font-size: 16px;
+
+    letter-spacing: .08em;
+
+    font-weight: 800;
+}
+
+.sidebar-brand p {
+    margin-top: 4px;
+
+    color: rgba(255,255,255,.55);
+
+    font-size: 10px;
+
+    letter-spacing: .12em;
+
+    text-transform: uppercase;
+}
+
+
+/* Sidebar section */
+
+.sidebar-section {
+    position: relative;
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    margin-top: 24px;
+}
+
+.sidebar-title {
+    margin: 0 8px 10px;
+
+    color: rgba(255,255,255,.50);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: .18em;
+
+    text-transform: uppercase;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    overflow-y: auto;
+
+    padding-right: 2px;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,.15);
+
+    border-radius: 99px;
+}
+
+
+/* Sidebar buttons */
+
+.sidebar-link {
+    position: relative;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 12px 13px;
+
+    border-radius: 13px;
+
+    background: transparent;
+
+    color: rgba(255,255,255,.66);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        transform var(--transition);
+}
+
+.sidebar-link::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    flex: 0 0 7px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+
+    opacity: .65;
+
+    transition:
+        transform var(--transition),
+        opacity var(--transition);
+}
+
+.sidebar-link:hover {
+    color: white;
+
+    background:
+        rgba(255,255,255,.075);
+
+    transform: translateX(3px);
+}
+
+.sidebar-link.active {
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(59,130,246,.22),
+            rgba(255,255,255,.07)
+        );
+
+    box-shadow:
+        inset 3px 0 0 var(--blue-bright);
+}
+
+.sidebar-link.active::before {
+    transform: scale(1.4);
+
+    opacity: 1;
+
+    background: var(--blue-bright);
+
+    box-shadow:
+        0 0 0 4px rgba(59,130,246,.12);
+}
+
+.sidebar-link .label {
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: .01em;
+}
+
+
+/* Sidebar footer */
+
+.sidebar-footer {
+    position: relative;
+
+    padding-top: 16px;
+
+    margin-top: 15px;
+
+    border-top:
+        1px solid rgba(255,255,255,.08);
+}
+
+.mini-pill {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 11px 12px;
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    border-radius: 13px;
+
+    background:
+        rgba(255,255,255,.06);
+
+    color: rgba(255,255,255,.70);
+
+    font-size: 11px;
+}
+
+.mini-pill::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #4ade80;
+
+    box-shadow:
+        0 0 0 4px rgba(74,222,128,.12);
+}
+
+
+/* =========================================================
+   6. MAIN AREA
+   ========================================================= */
+
+.role-main {
+    min-width: 0;
+}
+
+.shell {
+    width: min(1440px, 100%);
+
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   7. TOPBAR
+   ========================================================= */
+
+.topbar {
+    position: relative;
+    z-index: 100;
+
+    min-height: 78px;
+
+    display: grid;
+
+    grid-template-columns:
+        auto
+        minmax(260px, 1fr)
+        auto;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-bottom: 20px;
+
+    padding: 13px 16px 13px 20px;
+
+    background:
+        rgba(255,255,255,.90);
+
+    backdrop-filter: blur(18px);
+
+    border:
+        1px solid rgba(11,43,75,.08);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 18px 50px rgba(8,18,32,.07);
+}
+
+
+/* Brand */
+
+.topbar .brand {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    text-decoration: none;
+
+    min-width: max-content;
+}
+
+.topbar .brand img {
+    width: 43px;
+    height: 43px;
+
+    object-fit: contain;
+
+    padding: 3px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 5px 16px rgba(8,18,32,.10);
+}
+
+.topbar .brand h1 {
+    color: var(--navy);
+
+    font-size: 15px;
+
+    font-weight: 850;
+
+    letter-spacing: .01em;
+}
+
+.topbar .brand p {
+    margin-top: 3px;
+
+    color: var(--gray-500);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: .09em;
+
+    text-transform: uppercase;
+}
+
+
+/* Search */
+
+.search-box {
+    width: 100%;
+    max-width: 540px;
+
+    justify-self: center;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 6px 7px 6px 15px;
+
+    border:
+        1px solid var(--gray-200);
+
+    border-radius: 99px;
+
+    background:
+        var(--gray-50);
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+.search-box:focus-within {
+    background: white;
+
+    border-color:
+        rgba(59,130,246,.35);
+
+    box-shadow:
+        0 0 0 4px rgba(59,130,246,.08);
+}
+
+.search-icon {
+    width: 18px;
+    height: 18px;
+
+    color: var(--gray-400);
+
+    flex: 0 0 18px;
+}
+
+.search-box input {
+    width: 100%;
+
+    min-width: 0;
+
+    border: 0;
+
+    outline: 0;
+
+    background: transparent;
+
+    color: var(--black);
+
+    font-size: 12px;
+}
+
+.search-box input::placeholder {
+    color: var(--gray-400);
+}
+
+.search-box button {
+    flex: 0 0 auto;
+
+    padding: 9px 15px;
+
+    border-radius: 99px;
+
+    background: var(--navy);
+
+    color: white;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+}
+
+.search-box button:hover {
+    transform: translateY(-1px);
+
+    background: var(--blue);
+
+    box-shadow:
+        0 8px 18px rgba(31,78,122,.18);
+}
+
+
+/* Top actions */
+
+.top-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+
+/* Notification */
+
+.notif-wrapper {
+    position: relative;
+}
+
+.notif-btn {
+    position: relative;
+
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    border:
+        1px solid var(--gray-200);
+
+    border-radius: 13px;
+
+    background: white;
+
+    color: var(--navy);
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+}
+
+.notif-btn:hover {
+    transform: translateY(-1px);
+
+    background: var(--gray-50);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.notif-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.notification-count {
+    position: absolute;
+
+    top: 5px;
+    right: 5px;
+
+    min-width: 15px;
+    height: 15px;
+
+    display: grid;
+    place-items: center;
+
+    padding: 0 3px;
+
+    border-radius: 99px;
+
+    background: var(--danger);
+
+    color: white;
+
+    border: 2px solid white;
+
+    font-size: 8px;
+
+    font-weight: 900;
+}
+
+
+/* Notification panel */
+
+.notification-panel {
+    position: absolute;
+
+    top: calc(100% + 12px);
+
+    right: 0;
+
+    width: 330px;
+
+    padding: 14px;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 19px;
+
+    box-shadow:
+        0 25px 70px rgba(8,18,32,.16);
+
+    animation: dropdownIn .18s ease both;
+}
+
+.notification-panel[hidden] {
+    display: none;
+}
+
+.notification-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 4px 5px 12px;
+}
+
+.notification-head strong {
+    color: var(--navy);
+
+    font-size: 14px;
+}
+
+.notification-head span {
+    color: var(--gray-500);
+
+    font-size: 10px;
+}
+
+.notification-item {
+    display: flex;
+    gap: 10px;
+
+    padding: 11px;
+
+    border-radius: 12px;
+
+    transition:
+        background var(--transition);
+}
+
+.notification-item:hover {
+    background: var(--gray-50);
+}
+
+.notification-dot {
+    width: 8px;
+    height: 8px;
+
+    margin-top: 5px;
+
+    flex: 0 0 8px;
+
+    border-radius: 50%;
+
+    background: var(--blue-bright);
+}
+
+.notification-item strong {
+    display: block;
+
+    color: var(--black);
+
+    font-size: 11px;
+}
+
+.notification-item p {
+    margin-top: 3px;
+
+    color: var(--gray-500);
+
+    font-size: 10px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   8. PROFILE
+   ========================================================= */
+
+.profile-card {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 5px 9px 5px 5px;
+
+    border:
+        1px solid var(--gray-200);
+
+    border-radius: 99px;
+
+    background: white;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.profile-card:hover {
+    transform: translateY(-1px);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.profile-card img {
+    width: 38px;
+    height: 38px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border:
+        2px solid var(--blue-soft);
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+
+    padding-right: 5px;
+}
+
+.profile-info strong {
+    color: var(--navy);
+
+    font-size: 11px;
+
+    font-weight: 850;
+}
+
+.profile-info span {
+    color: var(--gray-500);
+
+    font-size: 9px;
+}
+
+.profile-toggle-icon {
+    color: var(--gray-400);
+
+    font-size: 11px;
+}
+
+
+/* Profile menu */
+
+.profile-menu {
+    position: absolute;
+
+    top: calc(100% + 12px);
+
+    right: 0;
+
+    width: 260px;
+
+    padding: 10px;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 25px 70px rgba(8,18,32,.16);
+
+    animation: dropdownIn .18s ease both;
+}
+
+.profile-menu[hidden] {
+    display: none;
+}
+
+.profile-user-preview {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px;
+
+    margin-bottom: 7px;
+
+    background: var(--gray-50);
+
+    border-radius: 13px;
+}
+
+.profile-user-preview .preview-avatar {
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--navy),
+            var(--blue-bright)
+        );
+
+    color: white;
+
+    font-size: 12px;
+
+    font-weight: 900;
+}
+
+.profile-user-preview strong {
+    display: block;
+
+    color: var(--navy);
+
+    font-size: 11px;
+}
+
+.profile-user-preview span {
+    display: block;
+
+    margin-top: 2px;
+
+    color: var(--gray-500);
+
+    font-size: 9px;
+}
+
+.menu-item {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 10px 11px;
+
+    border-radius: 11px;
+
+    background: transparent;
+
+    color: var(--gray-700);
+
+    text-align: left;
+
+    font-size: 11px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.menu-item:hover {
+    background: var(--gray-100);
+
+    color: var(--navy);
+}
+
+.menu-item.danger {
+    color: var(--danger);
+}
+
+.menu-item.danger:hover {
+    background: var(--danger-soft);
+}
+
+.menu-icon {
+    width: 17px;
+    height: 17px;
+}
+
+.divider {
+    height: 1px;
+
+    margin: 7px 3px;
+
+    background: var(--gray-200);
+}
+
+
+/* Profile editing */
+
+.profile-edit {
+    display: grid;
+
+    gap: 10px;
+
+    padding: 10px 3px 3px;
+}
+
+.profile-edit[hidden] {
+    display: none;
+}
+
+.profile-edit input {
+    width: 100%;
+
+    padding: 10px 11px;
+
+    border:
+        1px solid var(--gray-200);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    color: var(--black);
+
+    font-size: 11px;
+}
+
+.profile-edit input:focus {
+    border-color:
+        rgba(59,130,246,.45);
+
+    box-shadow:
+        0 0 0 3px rgba(59,130,246,.08);
+}
+
+.profile-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 7px;
+}
+
+.profile-edit-actions button {
+    padding: 8px 11px;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-size: 10px;
+
+    font-weight: 800;
+}
+
+.profile-edit-actions .cancel {
+    background: var(--gray-100);
+
+    color: var(--gray-700);
+}
+
+.profile-edit-actions .save {
+    background: var(--navy);
+
+    color: white;
+}
+
+
+/* =========================================================
+   9. HERO SECTION
+   ========================================================= */
+
+.hero-panel {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.45fr)
+        minmax(280px, .85fr);
+
+    gap: 20px;
+
+    padding: 34px;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-xl);
+
+    background:
+        radial-gradient(
+            circle at 10% 0%,
+            rgba(59,130,246,.13),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f8fafc
+        );
+
+    border:
+        1px solid rgba(11,43,75,.08);
+
+    box-shadow:
+        var(--shadow-lg);
+
+    animation:
+        sectionIn .55s ease both;
+}
+
+.hero-panel::before {
+    content: "";
+
+    position: absolute;
+
+    width: 340px;
+    height: 340px;
+
+    right: -170px;
+    top: -170px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(59,130,246,.08);
+
+    filter: blur(8px);
+
+    pointer-events: none;
+}
+
+.hero-panel::after {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    left: 35%;
+    bottom: -150px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(31,78,122,.06);
+
+    filter: blur(25px);
+
+    pointer-events: none;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 15px;
+}
+
+.kicker {
+    color: var(--blue-bright);
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: .18em;
+
+    text-transform: uppercase;
+}
+
+.hero-copy h2 {
+    max-width: 750px;
+
+    color: var(--navy);
+
+    font-size: clamp(30px, 4vw, 46px);
+
+    line-height: 1.02;
+
+    letter-spacing: -.04em;
+
+    font-weight: 900;
+}
+
+.hero-copy p {
+    max-width: 700px;
+
+    color: var(--gray-600);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+
+/* Executive status */
+
+.executive-status {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--gray-500);
+
+    font-size: 10px;
+
+    font-weight: 650;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #4ade80;
+
+    box-shadow:
+        0 0 0 4px rgba(74,222,128,.12);
+}
+
+
+/* Hero actions */
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 4px;
+}
+
+.hero-action {
+    min-height: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 0 15px;
+
+    border-radius: 10px;
+
+    border:
+        1px solid var(--gray-200);
+
+    background: white;
+
+    color: var(--navy);
+
+    font-size: 10px;
+
+    font-weight: 850;
+
+    letter-spacing: .05em;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        background var(--transition),
+        color var(--transition),
+        box-shadow var(--transition);
+}
+
+.hero-action:hover {
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow-sm);
+
+    background: var(--gray-50);
+}
+
+.hero-action.primary {
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--navy),
+            var(--blue)
+        );
+
+    border-color: transparent;
+
+    box-shadow:
+        0 10px 22px rgba(11,43,75,.15);
+}
+
+.hero-action.primary:hover {
+    background:
+        linear-gradient(
+            135deg,
+            var(--blue),
+            var(--blue-bright)
+        );
+}
+
+
+/* Hero metrics */
+
+.hero-metrics {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 5px;
+}
+
+.hero-metric {
+    padding: 15px;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(31,78,122,.06),
+            white
+        );
+
+    border:
+        1px solid rgba(31,78,122,.10);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.hero-metric:hover {
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.hero-metric strong {
+    display: block;
+
+    color: var(--navy);
+
+    font-size: 24px;
+
+    font-weight: 900;
+
+    letter-spacing: -.03em;
+}
+
+.hero-metric span {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--gray-500);
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: .09em;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   10. HERO VISUAL
+   ========================================================= */
+
+.hero-visual {
+    position: relative;
+
+    min-height: 310px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    padding: 26px;
+
+    overflow: hidden;
+
+    border-radius: 23px;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 85% 10%,
+            rgba(255,255,255,.22),
+            transparent 26%
+        ),
+        linear-gradient(
+            145deg,
+            #0b2b4b,
+            #163d6f
+        );
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+.hero-visual::before {
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    left: -120px;
+    bottom: -130px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(59,130,246,.16);
+
+    filter: blur(18px);
+}
+
+.hero-visual::after {
+    content: "";
+
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+
+    right: 15%;
+    bottom: 15%;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(255,255,255,.08);
+}
+
+.hero-visual > * {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-visual .badge {
+    width: fit-content;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 11px;
+
+    border-radius: 99px;
+
+    background:
+        rgba(255,255,255,.10);
+
+    border:
+        1px solid rgba(255,255,255,.10);
+
+    font-size: 9px;
+
+    font-weight: 850;
+
+    letter-spacing: .12em;
+
+    text-transform: uppercase;
+}
+
+.hero-visual .badge::before {
+    content: "";
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #4ade80;
+}
+
+
+/* Ring */
+
+.ring-wrapper {
+    display: grid;
+
+    place-items: center;
+
+    margin: 15px 0;
+}
+
+.hero-visual .ring {
+    width: 150px;
+    height: 150px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.08) 0 58%,
+            transparent 59%
+        );
+
+    border:
+        9px solid rgba(255,255,255,.10);
+
+    box-shadow:
+        inset 0 0 0 5px rgba(255,255,255,.04),
+        0 20px 45px rgba(0,0,0,.12);
+
+    color: white;
+
+    font-size: 27px;
+
+    font-weight: 900;
+
+    letter-spacing: -.04em;
+}
+
+.hero-visual .note {
+    color: rgba(255,255,255,.66);
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   11. EXECUTIVE SUMMARY
+   ========================================================= */
+
+.hero-summary {
+    margin-top: 17px;
+}
+
+.summary-card {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: auto 1fr;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 18px 21px;
+
+    border-radius: 18px;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    box-shadow: var(--shadow-sm);
+
+    overflow: hidden;
+}
+
+.summary-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 120px;
+    height: 120px;
+
+    right: -55px;
+    top: -55px;
+
+    border-radius: 50%;
+
+    background: rgba(59,130,246,.05);
+}
+
+.summary-card .pill {
+    position: relative;
+    z-index: 1;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 12px;
+
+    border-radius: 99px;
+
+    background: rgba(31,78,122,.08);
+
+    color: var(--navy);
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    letter-spacing: .08em;
+
+    text-transform: uppercase;
+}
+
+.summary-card h3 {
+    position: relative;
+    z-index: 1;
+
+    color: var(--navy);
+
+    font-size: 17px;
+
+    font-weight: 850;
+}
+
+.summary-card p {
+    position: relative;
+    z-index: 1;
+
+    grid-column: 2;
+
+    margin-top: -7px;
+
+    color: var(--gray-500);
+
+    font-size: 11px;
+
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+   12. PRESIDENT OVERVIEW
+   ========================================================= */
+
+.president-overview {
+    margin-top: 22px;
+}
+
+.overview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 18px;
+
+    margin: 0 2px 13px;
+}
+
+.overview-heading h3 {
+    color: var(--navy);
+
+    font-size: 21px;
+
+    font-weight: 900;
+
+    letter-spacing: -.025em;
+}
+
+.overview-heading p {
+    margin-top: 4px;
+
+    color: var(--gray-500);
+
+    font-size: 11px;
+}
+
+.overview-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.overview-card {
+    position: relative;
+
+    min-height: 155px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 18px;
+
+    overflow: hidden;
+
+    border-radius: 17px;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.overview-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    right: -40px;
+    bottom: -40px;
+
+    border-radius: 50%;
+
+    background: rgba(59,130,246,.04);
+
+    transition:
+        transform var(--transition);
+}
+
+.overview-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: var(--shadow-md);
+
+    border-color:
+        rgba(59,130,246,.18);
+}
+
+.overview-card:hover::after {
+    transform: scale(1.5);
+}
+
+.overview-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.overview-card h4 {
+    color: var(--gray-500);
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    letter-spacing: .10em;
+
+    text-transform: uppercase;
+}
+
+.overview-icon {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 34px;
+
+    border-radius: 10px;
+
+    background:
+        rgba(59,130,246,.09);
+
+    color: var(--blue);
+
+    font-size: 15px;
+
+    font-weight: 900;
+}
+
+.overview-value {
+    margin-top: 20px;
+
+    color: var(--navy);
+
+    font-size: 29px;
+
+    line-height: 1;
+
+    font-weight: 900;
+
+    letter-spacing: -.04em;
+}
+
+.overview-note {
+    position: relative;
+    z-index: 1;
+
+    margin-top: auto;
+
+    color: var(--gray-500);
+
+    font-size: 10px;
+
+    line-height: 1.5;
+}
+
+.overview-note strong {
+    color: var(--success);
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   13. MODULE AREA
+   ========================================================= */
+
+.module-area {
+    margin-top: 20px;
+
+    padding: 22px;
+
+    border-radius: 22px;
+
+    background:
+        rgba(255,255,255,.82);
+
+    border:
+        1px solid rgba(11,43,75,.07);
+
+    box-shadow:
+        0 25px 70px rgba(8,18,32,.07);
+
+    backdrop-filter: blur(10px);
+
+    min-height: 250px;
+}
+
+.module-view {
+    display: grid;
+
+    gap: 15px;
+
+    animation:
+        moduleIn .38s ease both;
+}
+
+@keyframes moduleIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sectionIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dropdownIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================================
+   14. MODULE HEADERS
+   ========================================================= */
+
+.dashboard-header {
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 14px;
+
+    margin-bottom: 15px;
+}
+
+.dashboard-header h3 {
+    margin-top: 3px;
+
+    color: var(--navy);
+
+    font-size: 20px;
+
+    font-weight: 900;
+
+    letter-spacing: -.025em;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 8px 11px;
+
+    border-radius: 99px;
+
+    background:
+        rgba(31,78,122,.08);
+
+    color: var(--navy);
+
+    font-size: 9px;
+
+    font-weight: 850;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   15. CARD SYSTEM
+   ========================================================= */
+
+.stat-card,
+.detail-card,
+.notice-card,
+.list-card,
+.table-card,
+.report-item,
+.event-card,
+.timeline-card {
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 17px;
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.stat-card:hover,
+.detail-card:hover,
+.list-card:hover,
+.table-card:hover,
+.event-card:hover,
+.timeline-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow-md);
+
+    border-color:
+        rgba(59,130,246,.13);
+}
+
+.list-card,
+.table-card,
+.timeline-card {
+    padding: 20px;
+}
+
+.stat-card {
+    padding: 19px;
+}
+
+.detail-card {
+    padding: 19px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.list-card h4,
+.table-card h4,
+.timeline-card h4,
+.event-card h4 {
+    color: var(--navy);
+
+    font-size: 14px;
+
+    font-weight: 850;
+}
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.stat-card h3 {
+    color: var(--gray-500);
+
+    font-size: 10px;
+
+    text-transform: uppercase;
+
+    letter-spacing: .10em;
+}
+
+.stat-value {
+    margin-top: 12px;
+
+    color: var(--navy);
+
+    font-size: 29px;
+
+    font-weight: 900;
+
+    letter-spacing: -.04em;
+}
+
+.stat-note {
+    margin-top: 9px;
+
+    color: var(--gray-500);
+
+    font-size: 10px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   16. DETAIL GRID
+   ========================================================= */
+
+.detail-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.detail-head {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.detail-badge {
+    padding: 7px 9px;
+
+    border-radius: 99px;
+
+    background:
+        rgba(31,78,122,.08);
+
+    color: var(--navy);
+
+    font-size: 8px;
+
+    font-weight: 900;
+
+    text-transform: uppercase;
+
+    letter-spacing: .06em;
+}
+
+.detail-card h3 {
+    color: var(--navy);
+
+    font-size: 17px;
+
+    font-weight: 900;
+}
+
+.detail-text {
+    color: var(--gray-500);
+
+    font-size: 11px;
+
+    line-height: 1.7;
+}
+
+.detail-action {
+    align-self: flex-start;
+
+    margin-top: auto;
+
+    padding: 10px 13px;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--navy),
+            var(--blue)
+        );
+
+    color: white;
+
+    font-size: 9px;
+
+    font-weight: 850;
+
+    letter-spacing: .05em;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.detail-action:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 22px rgba(11,43,75,.15);
+}
+
+
+/* =========================================================
+   17. METRIC STACK
+   ========================================================= */
+
+.metric-stack {
+    display: grid;
+
+    gap: 9px;
+
+    margin-top: 14px;
+}
+
+.metric-tile {
+    padding: 14px;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(31,78,122,.055),
+            white
+        );
+
+    border:
+        1px solid rgba(31,78,122,.08);
+
+    transition:
+        transform var(--transition);
+}
+
+.metric-tile:hover {
+    transform: translateX(3px);
+}
+
+.metric-tile strong {
+    display: block;
+
+    color: var(--navy);
+
+    font-size: 21px;
+
+    font-weight: 900;
+
+    letter-spacing: -.03em;
+}
+
+.metric-tile span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--gray-500);
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: .10em;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   18. PROGRESS BARS
+   ========================================================= */
+
+.progress-bar {
+    width: 100%;
+
+    height: 8px;
+
+    margin-top: 5px;
+
+    overflow: hidden;
+
+    border-radius: 99px;
+
+    background:
+        #e8eef6;
+}
+
+.progress-fill,
+.progress-meter {
+    display: block;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--blue-bright),
+            var(--navy)
+        );
+
+    transition:
+        width .8s cubic-bezier(.4,0,.2,1);
+}
+
+.progress-list {
+    display: grid;
+
+    gap: 16px;
+}
+
+.progress-item {
+    display: grid;
+
+    gap: 7px;
+}
+
+.progress-label {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    color: var(--navy);
+
+    font-size: 10px;
+
+    font-weight: 800;
+}
+
+.progress-bar-container {
+    width: 100%;
+
+    height: 9px;
+
+    overflow: hidden;
+
+    border-radius: 99px;
+
+    background: #e7eff9;
+}
+
+.progress-meta {
+    color: var(--gray-500);
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   19. TABLES
+   ========================================================= */
+
+.table-card {
+    overflow: hidden;
+}
+
+.table-wrap {
+    overflow-x: auto;
+
+    margin-top: 14px;
+}
+
+.table-card table {
+    width: 100%;
+
+    min-width: 520px;
+
+    border-collapse: collapse;
+}
+
+.table-card th,
+.table-card td {
+    padding: 11px 10px;
+
+    border-bottom:
+        1px solid var(--gray-100);
+
+    text-align: left;
+
+    font-size: 10px;
+}
+
+.table-card th {
+    color: var(--gray-500);
+
+    font-size: 8px;
+
+    font-weight: 900;
+
+    letter-spacing: .10em;
+
+    text-transform: uppercase;
+}
+
+.table-card td {
+    color: var(--gray-700);
+
+    font-weight: 650;
+}
+
+.table-card tbody tr {
+    transition:
+        background var(--transition);
+}
+
+.table-card tbody tr:hover {
+    background:
+        var(--gray-50);
+}
+
+.table-card tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+
+/* =========================================================
+   20. LISTS
+   ========================================================= */
+
+.list-card ul {
+    margin-top: 12px;
+
+    padding-left: 18px;
+
+    color: var(--gray-600);
+
+    font-size: 11px;
+
+    line-height: 1.75;
+}
+
+.list-card li {
+    margin-bottom: 7px;
+}
+
+.list-card li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   21. TIMELINE
+   ========================================================= */
+
+.timeline-card {
+    display: grid;
+
+    gap: 11px;
+}
+
+.timeline-item {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding: 9px;
+
+    border-radius: 11px;
+
+    transition:
+        background var(--transition);
+}
+
+.timeline-item:hover {
+    background: var(--gray-50);
+}
+
+.timeline-item .dot {
+    width: 8px;
+    height: 8px;
+
+    flex: 0 0 8px;
+
+    margin-top: 5px;
+
+    border-radius: 50%;
+
+    background: var(--blue-bright);
+
+    box-shadow:
+        0 0 0 4px rgba(59,130,246,.08);
+}
+
+.timeline-item p {
+    color: var(--gray-600);
+
+    font-size: 10px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   22. EVENTS / REPORTS
+   ========================================================= */
+
+.event-card,
+.report-item {
+    display: grid;
+
+    gap: 8px;
+
+    padding: 15px;
+
+    margin-top: 10px;
+}
+
+.event-meta {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    color: var(--gray-500);
+
+    font-size: 9px;
+}
+
+.event-tag {
+    padding: 5px 8px;
+
+    border-radius: 99px;
+
+    background:
+        rgba(31,78,122,.08);
+
+    color: var(--navy);
+
+    font-weight: 800;
+}
+
+.event-card p,
+.report-item p {
+    color: var(--gray-500);
+
+    font-size: 10px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   23. CARD LEGENDS
+   ========================================================= */
+
+.card-legend {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-top: 3px;
+}
+
+.legend-pill {
+    padding: 7px 9px;
+
+    border-radius: 99px;
+
+    background:
+        rgba(31,78,122,.08);
+
+    color: var(--navy);
+
+    font-size: 8px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   24. MODULE LAYOUTS
+   ========================================================= */
+
+.faculty-grid,
+.records-grid,
+.attendance-grid,
+.guidance-grid,
+.reports-grid,
+.announcements-grid,
+.enrollment-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.7fr)
+        minmax(260px, 1fr);
+
+    gap: 15px;
+}
+
+.students-grid {
+    display: grid;
+
+    gap: 15px;
+}
+
+.guidance-grid > .timeline-card {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   25. SEARCH RESULT OVERLAY
+   ========================================================= */
+
+.search-results {
+    position: absolute;
+
+    top: calc(100% + 10px);
+
+    left: 50%;
+
+    width: min(540px, calc(100vw - 40px));
+
+    transform: translateX(-50%);
+
+    padding: 8px;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 17px;
+
+    box-shadow:
+        0 25px 70px rgba(8,18,32,.15);
+
+    animation:
+        dropdownIn .18s ease both;
+}
+
+.search-results[hidden] {
+    display: none;
+}
+
+.search-result {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 10px;
+
+    border-radius: 11px;
+
+    background: transparent;
+
+    color: var(--gray-700);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition);
+}
+
+.search-result:hover {
+    background: var(--gray-100);
+}
+
+.search-result-icon {
+    width: 31px;
+    height: 31px;
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 31px;
+
+    border-radius: 9px;
+
+    background: var(--blue-soft);
+
+    color: var(--blue);
+
+    font-size: 11px;
+
+    font-weight: 900;
+}
+
+.search-result strong {
+    display: block;
+
+    color: var(--navy);
+
+    font-size: 10px;
+}
+
+.search-result span {
+    display: block;
+
+    margin-top: 2px;
+
+    color: var(--gray-500);
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   26. TOAST NOTIFICATIONS
+   ========================================================= */
+
+.toast-container {
+    position: fixed;
+
+    right: 22px;
+    bottom: 22px;
+
+    z-index: 10000;
+
+    display: grid;
+
+    gap: 9px;
+
+    width: min(350px, calc(100vw - 30px));
+}
+
+.toast {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding: 13px;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 18px 50px rgba(8,18,32,.16);
+
+    animation:
+        toastIn .3s ease both;
+}
+
+.toast.hide {
+    animation:
+        toastOut .25s ease both;
+}
+
+.toast-icon {
+    width: 30px;
+    height: 30px;
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 30px;
+
+    border-radius: 9px;
+
+    background: var(--success-soft);
+
+    color: var(--success);
+
+    font-size: 12px;
+
+    font-weight: 900;
+}
+
+.toast strong {
+    display: block;
+
+    color: var(--navy);
+
+    font-size: 11px;
+}
+
+.toast p {
+    margin-top: 2px;
+
+    color: var(--gray-500);
+
+    font-size: 9px;
+
+    line-height: 1.5;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) translateX(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) translateX(0);
+    }
+}
+
+@keyframes toastOut {
+    to {
+        opacity: 0;
+        transform: translateY(8px) translateX(10px);
+    }
+}
+
+
+/* =========================================================
+   27. MOBILE MENU BUTTON
+   ========================================================= */
+
+.mobile-menu-btn {
+    display: none;
+
+    width: 43px;
+    height: 43px;
+
+    place-items: center;
+
+    border-radius: 12px;
+
+    background: var(--navy);
+
+    color: white;
+
+    cursor: pointer;
+}
+
+.mobile-menu-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
+
+/* =========================================================
+   28. OVERLAY
+   ========================================================= */
+
+.sidebar-overlay {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9990;
+
+    background:
+        rgba(3,15,28,.45);
+
+    backdrop-filter: blur(3px);
+}
+
+
+/* =========================================================
+   29. RESPONSIVE — 1200PX
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    :root {
+        --sidebar-width: 250px;
+    }
+
+    .overview-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .topbar {
+        grid-template-columns:
+            auto
+            minmax(200px, 1fr)
+            auto;
+    }
+}
+
+
+/* =========================================================
+   30. RESPONSIVE — 980PX
+   ========================================================= */
+
+@media (max-width: 980px) {
+
+    .role-shell {
+        grid-template-columns: 1fr;
+
+        padding: 0;
+
+        gap: 0;
+    }
+
+    .role-sidebar {
+        position: fixed;
+
+        z-index: 9995;
+
+        top: 0;
+        left: 0;
+
+        width: min(300px, 86vw);
+
+        height: 100vh;
+
+        border-radius: 0 22px 22px 0;
+
+        transform:
+            translateX(-105%);
+
+        transition:
+            transform .28s cubic-bezier(.4,0,.2,1);
+    }
+
+    .role-sidebar.mobile-open {
+        transform:
+            translateX(0);
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    .mobile-menu-btn {
+        display: grid;
+    }
+
+    .topbar {
+        grid-template-columns:
+            auto
+            minmax(0, 1fr)
+            auto;
+
+        border-radius: 0;
+
+        margin-bottom: 16px;
+
+        padding: 12px 15px;
+    }
+
+    .topbar .brand {
+        min-width: 0;
+    }
+
+    .topbar .brand div {
+        display: none;
+    }
+
+    .search-box {
+        max-width: none;
+    }
+
+    .hero-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        min-height: 260px;
+    }
+
+    .faculty-grid,
+    .records-grid,
+    .attendance-grid,
+    .guidance-grid,
+    .reports-grid,
+    .announcements-grid,
+    .enrollment-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   31. RESPONSIVE — 720PX
+   ========================================================= */
+
+@media (max-width: 720px) {
+
+    .role-main {
+        padding: 0 12px 20px;
+    }
+
+    .topbar {
+        gap: 8px;
+    }
+
+    .search-box {
+        order: 3;
+
+        grid-column: 1 / -1;
+
+        max-width: none;
+    }
+
+    .top-actions {
+        justify-content: flex-end;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .hero-panel {
+        padding: 24px 18px;
+
+        border-radius: 20px;
+    }
+
+    .hero-copy h2 {
+        font-size: 32px;
+    }
+
+    .hero-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card {
+        grid-template-columns: 1fr;
+
+        padding: 17px;
+    }
+
+    .summary-card p {
+        grid-column: auto;
+
+        margin-top: -5px;
+    }
+
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .overview-card {
+        min-height: 140px;
+    }
+
+    .module-area {
+        padding: 14px;
+
+        border-radius: 18px;
+    }
+
+    .stats-grid,
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .notification-panel,
+    .profile-menu {
+        position: fixed;
+
+        top: 78px;
+        right: 12px;
+
+        width: min(330px, calc(100vw - 24px));
+    }
+}
+
+
+/* =========================================================
+   32. RESPONSIVE — 480PX
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .role-main {
+        padding: 0 8px 16px;
+    }
+
+    .topbar {
+        margin-bottom: 12px;
+
+        padding: 10px;
+
+        border-radius: 0 0 17px 17px;
+    }
+
+    .notif-btn {
+        width: 39px;
+        height: 39px;
+    }
+
+    .profile-card {
+        padding: 4px;
+    }
+
+    .profile-card img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .profile-toggle-icon {
+        display: none;
+    }
+
+    .hero-panel {
+        padding: 22px 16px;
+    }
+
+    .hero-copy h2 {
+        font-size: 29px;
+    }
+
+    .hero-copy p {
+        font-size: 11px;
+    }
+
+    .hero-action {
+        flex: 1;
+
+        min-width: 130px;
+    }
+
+    .hero-visual {
+        min-height: 230px;
+
+        padding: 20px;
+    }
+
+    .hero-visual .ring {
+        width: 125px;
+        height: 125px;
+
+        font-size: 23px;
+    }
+
+    .overview-value {
+        font-size: 27px;
+    }
+
+    .module-area {
+        padding: 11px;
+    }
+}
+
+
+/* =========================================================
+   33. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* =========================================================
+   PRINCIPAL EXECUTIVE REFERENCE DESIGN OVERRIDES
+   Matches the supplied RISE Principal dashboard reference.
+   ========================================================= */
+:root{
+    --ref-bg:#071521;
+    --ref-panel:#0b2232;
+    --ref-panel-2:#0d2a3d;
+    --ref-sidebar:#10496b;
+    --ref-blue:#2f8cff;
+    --ref-text:#f5f9ff;
+    --ref-muted:#8ea8bb;
+    --ref-border:rgba(116,178,226,.14);
+    --ref-green:#21e59a;
+}
+
+html{background:#071521;}
+body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 4% 8%,rgba(47,140,255,.08),transparent 25%),
+      linear-gradient(180deg,#071521 0%,#06131f 100%);
+    color:#eaf3fb;
+}
+body:not(.dark-mode){
+    background:#eef3f7;
+    color:#122638;
+}
+
+.role-shell{
+    width:100%;
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:347px minmax(0,1fr);
+    gap:21px;
+    padding:16px;
+    box-sizing:border-box;
+}
+
+.role-sidebar{
+    width:auto;
+    height:calc(100vh - 32px);
+    min-height:760px;
+    position:sticky;
+    top:16px;
+    overflow:hidden;
+    border-radius:28px;
+    background:
+      radial-gradient(circle at 90% 92%,rgba(47,140,255,.16),transparent 25%),
+      linear-gradient(180deg,#104c6f 0%,#0e4463 54%,#0d4160 100%);
+    border:1px solid rgba(118,190,235,.18);
+    box-shadow:0 24px 60px rgba(0,0,0,.22);
+    padding:27px 22px 18px;
+}
+
+.sidebar-brand{padding:0 6px 24px;border-bottom:1px solid rgba(255,255,255,.13);}
+.sidebar-brand img{width:61px;height:61px;border-radius:17px;object-fit:cover;}
+.sidebar-brand h3{font-size:17px;letter-spacing:.01em;color:#fff;}
+.sidebar-brand p{color:#b7cad8;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;}
+
+.sidebar-system-status{
+    margin:20px 0 27px;
+    min-height:68px;
+    padding:15px 16px;
+    border-radius:17px;
+    background:rgba(255,255,255,.075);
+    border:1px solid rgba(255,255,255,.09);
+}
+.sidebar-system-status strong{color:#fff;font-size:14px;}
+.sidebar-system-status span:not(.system-status-dot){color:#a9c0d0;}
+.system-status-dot{width:10px;height:10px;background:#22df94;box-shadow:0 0 0 5px rgba(34,223,148,.08);}
+
+.sidebar-title{margin:0 8px 11px;color:#a7bfd0;font-size:11px;letter-spacing:.12em;font-weight:900;text-transform:uppercase;}
+.sidebar-nav{gap:6px;}
+.sidebar-link{
+    min-height:53px;
+    padding:8px 12px;
+    border-radius:15px;
+    color:#c1d2df;
+    border-left:3px solid transparent;
+    position:relative;
+    transition:.18s ease;
+}
+.sidebar-link::before{
+    content:'•';
+    width:36px;height:36px;
+    display:grid;place-items:center;
+    margin-right:10px;
+    flex:0 0 36px;
+    border-radius:10px;
+    background:rgba(255,255,255,.10);
+    color:#d7e6f1;
+    font-size:13px;
+    font-weight:900;
+}
+.sidebar-link[data-module="students"]::before{content:'ST';}
+.sidebar-link[data-module="faculty"]::before{content:'FC';}
+.sidebar-link[data-module="enrollment"]::before{content:'EN';}
+.sidebar-link[data-module="programs"]::before{content:'AC';}
+.sidebar-link[data-module="academic-records"]::before{content:'AR';}
+.sidebar-link[data-module="attendance"]::before{content:'AT';}
+.sidebar-link[data-module="finance"]::before{content:'$';}
+.sidebar-link[data-module="reports"]::before{content:'RP';}
+.sidebar-link.active{
+    color:#fff;
+    background:linear-gradient(90deg,rgba(47,140,255,.40),rgba(47,140,255,.18));
+    border-left-color:#3a91ff;
+    box-shadow:inset 0 0 0 1px rgba(86,160,255,.06);
+}
+.sidebar-link.active::before{background:#1d67ae;color:#fff;}
+.sidebar-link .label{font-size:14px;font-weight:850;}
+.sidebar-link .label::after{display:block;font-size:10px;font-weight:600;color:#91adbf;margin-top:2px;}
+.sidebar-link[data-module="students"] .label::after{content:'Active students';}
+.sidebar-link[data-module="faculty"] .label::after{content:'Teaching professionals';}
+.sidebar-link[data-module="enrollment"] .label::after{content:'Current enrollment';}
+.sidebar-link[data-module="programs"] .label::after{content:'School performance';}
+.sidebar-link[data-module="academic-records"] .label::after{content:'Achievement tracking';}
+.sidebar-link[data-module="attendance"] .label::after{content:'Daily attendance';}
+.sidebar-link[data-module="finance"] .label::after{content:'School finances';}
+.sidebar-link[data-module="reports"] .label::after{content:'Reports ready';}
+
+.sidebar-footer{padding-top:14px;margin-top:auto;}
+.mini-pill{display:none;}
+.sidebar-footer::before{content:'APPEARANCE';display:block;color:#aac2d2;font-size:10px;font-weight:900;letter-spacing:.13em;margin:0 10px 10px;}
+
+.sidebar-theme-button{
+    width:100%;height:40px;border:1px solid rgba(255,255,255,.13);border-radius:11px;
+    background:rgba(255,255,255,.09);color:#fff;display:flex;align-items:center;justify-content:center;
+    gap:8px;font-size:12px;font-weight:900;cursor:pointer;transition:.18s ease;
+}
+.sidebar-theme-button:hover{background:rgba(255,255,255,.14);transform:translateY(-1px);}
+
+.role-main{min-width:0;padding:0;}
+.shell{max-width:none;padding:0;}
+.topbar{
+    min-height:120px;
+    display:grid;
+    grid-template-columns:minmax(300px,1fr) minmax(280px,365px) auto;
+    gap:16px;
+    align-items:center;
+    padding:22px 27px;
+    border-radius:25px;
+    background:linear-gradient(180deg,#0a2232,#091e2d);
+    border:1px solid var(--ref-border);
+    box-shadow:0 18px 40px rgba(0,0,0,.15);
+}
+.brand{display:block;}
+.brand img{display:none;}
+.brand h1{margin:0;color:#fff;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:900;}
+.brand p{margin:6px 0 0;color:#fff;font-size:27px;line-height:1;font-weight:950;letter-spacing:-.035em;}
+.brand p::after{content:'\A Executive workspace • School Management';white-space:pre;color:#89a8bd;font-size:11px;line-height:2.2;font-weight:600;letter-spacing:0;}
+.search-box{height:44px;border-radius:14px;background:#102d40;border:1px solid rgba(112,171,211,.15);padding:0 12px;}
+.search-box input{color:#d9e8f2;}
+.search-box input::placeholder{color:#6f8ca1;}
+.search-box button{font-size:0;width:27px;height:27px;border-radius:7px;background:#173b52;}
+.search-box button::after{content:'Ctrl K';font-size:9px;color:#7893a7;}
+.top-actions{gap:10px;}
+.notif-wrapper{display:none!important;}
+.theme-toggle{width:49px;height:49px;padding:0;border-radius:13px;background:#0d2a3d;border:1px solid rgba(112,171,211,.14);color:#eaf4fb;box-shadow:none;}
+.theme-toggle span:last-child{display:none;}
+.profile-card{height:49px;min-width:175px;padding:5px 10px 5px 6px;border-radius:13px;background:#0e293b;border:1px solid rgba(112,171,211,.14);}
+.profile-card img{width:39px;height:39px;border-radius:10px;background:#1d73d7;object-fit:cover;}
+.profile-info strong{font-size:13px;color:#fff;}
+.profile-info span{font-size:9px;color:#7f9aae;}
+.profile-toggle-icon{color:#8ea7b8;}
+.profile-menu{right:0;top:58px;width:250px;background:#0c2333;border:1px solid rgba(112,171,211,.17);box-shadow:0 22px 50px rgba(0,0,0,.35);z-index:100;}
+.menu-item{color:#dbe8f0;}
+
+.hero-panel{
+    margin-top:18px;
+    min-height:345px;
+    padding:0;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 344px;
+    border-radius:28px;
+    background:linear-gradient(90deg,#0a2232 0%,#0a2232 74%,#0f3046 74%,#0f3046 100%);
+    border:1px solid rgba(50,143,234,.43);
+    box-shadow:0 20px 50px rgba(0,0,0,.18);
+}
+.hero-copy{padding:68px 37px 42px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;}
+.hero-copy .kicker{color:#2d8cff;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:950;margin-bottom:13px;}
+.hero-copy h2{margin:0;color:#fff;font-size:44px;line-height:1.02;letter-spacing:-.045em;font-weight:950;}
+.hero-copy p{max-width:760px;margin:18px 0 0;color:#9eb5c5;font-size:14px;line-height:1.8;}
+.executive-status,.hero-metrics{display:none;}
+.hero-actions{margin-top:25px;gap:10px;}
+.hero-action{height:42px;padding:0 20px;border-radius:12px;background:transparent;border:1px solid rgba(119,177,215,.15);color:#e8f3fb;font-size:12px;}
+.hero-action.primary{background:#247be0;border-color:#247be0;box-shadow:0 8px 22px rgba(36,123,224,.22);}
+.hero-visual{position:relative;min-height:345px;padding:43px 30px 24px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;border-left:1px solid rgba(112,177,216,.12);background:linear-gradient(180deg,rgba(17,51,73,.75),rgba(13,43,62,.92));}
+.hero-visual .badge{position:static;background:none;padding:0;color:#a9bfd0;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:950;}
+.hero-visual .ring-wrapper{margin:20px 0 10px;}
+.hero-visual .ring{
+    width:198px;height:198px;
+    border:0;
+    position:relative;
+    background:conic-gradient(#3a93ff 0 79%,#17456c 79% 100%);
+    box-shadow:none;
+    color:#fff;
+    font-size:37px;
+    isolation:isolate;
+}
+.hero-visual .ring::before{content:'';position:absolute;inset:16px;border-radius:50%;background:#091f2f;z-index:-1;}
+.hero-visual .ring::after{content:'ACTIVE STUDENTS';position:absolute;left:0;right:0;top:112px;text-align:center;color:#8ea9bb;font-size:8px;letter-spacing:.12em;font-weight:900;}
+.hero-visual .note{font-size:10px;color:#91aabc;}
+.hero-visual .note::before{content:'●';color:#20e49a;margin-right:6px;}
+
+.hero-summary{display:none;}
+.president-overview{margin-top:18px;}
+.overview-heading{display:none;}
+.overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+.overview-card{min-height:120px;padding:18px 20px!important;border-radius:18px!important;background:#0a2232!important;border:1px solid rgba(112,177,216,.12)!important;box-shadow:none!important;position:relative;overflow:hidden;}
+.overview-card::after{content:'';position:absolute;width:70px;height:70px;right:-8px;bottom:-28px;border-radius:50%;background:rgba(34,116,184,.10);}
+.overview-card-top{align-items:center;}
+.overview-card-top h4{color:#8da8b9;font-size:10px;letter-spacing:.11em;text-transform:uppercase;font-weight:900;}
+.overview-icon{width:31px;height:31px;border-radius:9px;background:#0f3a60;color:#2f8cff;display:grid;place-items:center;font-size:12px;font-weight:900;}
+.overview-value{margin-top:18px;color:#f4f9fd;font-size:28px;font-weight:950;letter-spacing:-.04em;}
+.overview-note{font-size:9px;color:#7f98aa;margin-top:4px;}
+.overview-note strong{color:#20e49a;}
+
+/* Keep all existing information, but organize the remaining cards below the reference row. */
+.overview-grid .overview-card:nth-child(n+5){min-height:105px;}
+
+body:not(.dark-mode) .topbar,
+body:not(.dark-mode) .hero-panel,
+body:not(.dark-mode) .overview-card{background:#fff!important;border-color:rgba(11,43,75,.10)!important;}
+body:not(.dark-mode) .hero-panel{background:linear-gradient(90deg,#fff 0%,#fff 74%,#edf4f9 74%,#edf4f9 100%);}
+body:not(.dark-mode) .hero-copy h2,
+body:not(.dark-mode) .brand p,
+body:not(.dark-mode) .brand h1{color:#0b2b4b;}
+body:not(.dark-mode) .hero-copy p{color:#5d7486;}
+body:not(.dark-mode) .hero-visual{background:#edf4f9;}
+body:not(.dark-mode) .hero-visual .ring::before{background:#f7fbfe;}
+body:not(.dark-mode) .overview-value{color:#0b2b4b;}
+
+@media(max-width:1250px){
+    .role-shell{grid-template-columns:280px minmax(0,1fr);}
+    .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .topbar{grid-template-columns:1fr auto;}
+    .search-wrapper{grid-column:1/-1;grid-row:2;}
+}
+@media(max-width:980px){
+    .role-shell{display:block;padding:10px;}
+    .role-sidebar{position:fixed;left:-310px;top:10px;width:280px;height:calc(100vh - 20px);z-index:120;transition:left .2s ease;}
+    .role-sidebar.mobile-open{left:10px;}
+    .topbar{grid-template-columns:1fr auto;min-height:92px;padding:18px;}
+    .mobile-menu-btn{display:grid!important;}
+    .brand{grid-column:2;}
+    .search-wrapper{grid-column:1/-1;grid-row:2;}
+    .hero-panel{grid-template-columns:1fr;}
+    .hero-visual{min-height:300px;border-left:0;border-top:1px solid rgba(112,177,216,.12);}
+}
+@media(max-width:640px){
+    .overview-grid{grid-template-columns:1fr;}
+    .hero-copy{padding:40px 25px;}
+    .hero-copy h2{font-size:34px;}
+    .topbar{display:flex;flex-wrap:wrap;}
+    .brand{flex:1;min-width:180px;}
+    .top-actions{margin-left:auto;}
+}
+/* =========================================================
+   PRESIDENT ACCOUNTING DESIGN PASS
+   Final overrides that make this page follow accounting.html.
+   ========================================================= */
+:root{
+    --acc-bg:#061521;
+    --acc-bg-2:#091c2a;
+    --acc-panel:#0d2130;
+    --acc-panel-2:#102839;
+    --acc-panel-3:#142f43;
+    --acc-sidebar:#0b2941;
+    --acc-sidebar-2:#123f62;
+    --acc-text:#f4f8fc;
+    --acc-soft:#a9bfd0;
+    --acc-muted:#7891a5;
+    --acc-blue:#3d8cff;
+    --acc-blue-soft:rgba(61,140,255,.14);
+    --acc-blue-border:rgba(61,140,255,.22);
+    --acc-green:#27d17f;
+    --acc-border:rgba(255,255,255,.09);
+    --acc-shadow:0 24px 60px rgba(0,0,0,.25);
+    --acc-shadow-soft:0 14px 35px rgba(0,0,0,.18);
+}
+
+html{background:var(--acc-bg);}
+body{
+    margin:0;
+    background:
+        radial-gradient(circle at 80% 0%,rgba(61,140,255,.08),transparent 30%),
+        linear-gradient(135deg,var(--acc-bg),var(--acc-bg-2));
+    color:var(--acc-text);
+}
+body:not(.dark-mode){
+    background:
+        radial-gradient(circle at 80% 0%,rgba(61,140,255,.08),transparent 30%),
+        linear-gradient(135deg,#eef4f8,#f6f9fc);
+    color:#102638;
+}
+
+.role-shell{
+    grid-template-columns:300px minmax(0,1fr);
+    gap:20px;
+    padding:20px;
+}
+.role-sidebar{
+    top:20px;
+    height:calc(100vh - 40px);
+    min-height:650px;
+    padding:24px 18px;
+    border-radius:28px;
+    background:linear-gradient(180deg,var(--acc-sidebar),var(--acc-sidebar-2));
+    border:1px solid rgba(61,140,255,.12);
+    box-shadow:
+        0 28px 70px rgba(0,0,0,.25),
+        inset 0 1px 0 rgba(255,255,255,.06);
+}
+.role-sidebar::before{display:none;}
+.sidebar-brand{
+    gap:13px;
+    padding:3px 6px 22px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+.sidebar-brand img{
+    width:48px;
+    height:48px;
+    flex:0 0 48px;
+    object-fit:contain;
+    padding:5px;
+    border-radius:15px;
+    background:#fff;
+}
+.sidebar-brand h3{
+    color:#fff;
+    font-size:16px;
+    letter-spacing:.04em;
+}
+.sidebar-brand p{
+    color:rgba(255,255,255,.60);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+}
+.sidebar-system-status{
+    min-height:0;
+    margin:20px 0 0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px 14px;
+    border-radius:14px;
+    background:rgba(255,255,255,.075);
+    border:1px solid rgba(255,255,255,.06);
+}
+.sidebar-system-status strong{
+    display:block;
+    color:#fff;
+    font-size:12px;
+}
+.sidebar-system-status span:not(.system-status-dot){
+    display:block;
+    margin-top:2px;
+    color:rgba(255,255,255,.55);
+    font-size:10px;
+}
+.system-status-dot{
+    width:9px;
+    height:9px;
+    flex:0 0 9px;
+    background:var(--acc-green);
+    box-shadow:0 0 14px rgba(39,209,127,.75);
+}
+.sidebar-section{margin-top:24px;}
+.sidebar-title{
+    margin:0 7px 10px;
+    color:rgba(255,255,255,.55);
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:.16em;
+}
+.sidebar-nav{gap:6px;padding-right:0;}
+.sidebar-link{
+    min-height:0;
+    gap:11px;
+    padding:11px;
+    border-radius:13px;
+    border-left:0;
+    color:rgba(255,255,255,.68);
+}
+.sidebar-link:hover{
+    color:#fff;
+    background:rgba(255,255,255,.08);
+    transform:translateX(2px);
+}
+.sidebar-link::before{
+    width:30px;
+    height:30px;
+    flex:0 0 30px;
+    margin-right:0;
+    display:grid;
+    place-items:center;
+    border-radius:9px;
+    background:rgba(255,255,255,.08);
+    color:rgba(255,255,255,.78);
+    font-size:10px;
+    font-weight:900;
+}
+.sidebar-link[data-module="students"]::before{content:"ST";}
+.sidebar-link[data-module="faculty"]::before{content:"FC";}
+.sidebar-link[data-module="enrollment"]::before{content:"EN";}
+.sidebar-link[data-module="programs"]::before{content:"AP";}
+.sidebar-link[data-module="academic-records"]::before{content:"AR";}
+.sidebar-link[data-module="attendance"]::before{content:"AT";}
+.sidebar-link[data-module="finance"]::before{content:"FN";}
+.sidebar-link[data-module="guidance"]::before{content:"GD";}
+.sidebar-link[data-module="reports"]::before{content:"RP";}
+.sidebar-link[data-module="announcements"]::before{content:"AN";}
+.sidebar-link.active{
+    color:#fff;
+    background:linear-gradient(90deg,rgba(61,140,255,.25),rgba(61,140,255,.08));
+    box-shadow:
+        inset 3px 0 var(--acc-blue),
+        inset 0 0 25px rgba(61,140,255,.05);
+}
+.sidebar-link.active::before{
+    background:rgba(61,140,255,.22);
+    color:#fff;
+}
+.sidebar-link .label{
+    min-width:0;
+    font-size:12px;
+    font-weight:800;
+    line-height:1.2;
+}
+.sidebar-link .label::after{
+    display:block;
+    margin-top:3px;
+    color:rgba(255,255,255,.42);
+    font-size:9px;
+    font-weight:600;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.sidebar-link[data-module="students"] .label::after{content:"Active students";}
+.sidebar-link[data-module="faculty"] .label::after{content:"Teaching professionals";}
+.sidebar-link[data-module="enrollment"] .label::after{content:"Current enrollment";}
+.sidebar-link[data-module="programs"] .label::after{content:"Program portfolio";}
+.sidebar-link[data-module="academic-records"] .label::after{content:"Achievement tracking";}
+.sidebar-link[data-module="attendance"] .label::after{content:"Daily attendance";}
+.sidebar-link[data-module="finance"] .label::after{content:"School finances";}
+.sidebar-link[data-module="guidance"] .label::after{content:"Student support";}
+.sidebar-link[data-module="reports"] .label::after{content:"Reports ready";}
+.sidebar-link[data-module="announcements"] .label::after{content:"School updates";}
+.sidebar-footer{margin-top:auto;padding-top:14px;}
+.sidebar-footer::before{
+    content:"APPEARANCE";
+    display:block;
+    margin:0 10px 9px;
+    color:rgba(255,255,255,.55);
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:.15em;
+}
+.sidebar-theme-button{
+    height:38px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.07);
+    color:#fff;
+    font-size:11px;
+    font-weight:800;
+}
+.sidebar-theme-button:hover{
+    background:rgba(255,255,255,.13);
+    transform:none;
+}
+
+.shell{max-width:none;padding:0;}
+.topbar{
+    min-height:115px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:22px 26px;
+    border-radius:24px;
+    background:linear-gradient(135deg,rgba(13,33,48,.97),rgba(10,29,43,.92));
+    border:1px solid var(--acc-border);
+    box-shadow:var(--acc-shadow-soft);
+}
+.topbar .brand{
+    display:block;
+    min-width:0;
+}
+.topbar .brand img{display:none;}
+.topbar .brand h1{
+    margin:0;
+    color:var(--acc-blue);
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+}
+.topbar .brand p{
+    margin:5px 0 0;
+    color:#fff;
+    font-size:0;
+    line-height:1.1;
+    font-weight:900;
+    letter-spacing:-.02em;
+    text-transform:none;
+}
+.topbar .brand p::before{
+    content:"President Dashboard";
+    color:#fff;
+    font-size:25px;
+}
+.topbar .brand p::after{
+    content:"\A Executive workspace - School Management";
+    white-space:pre;
+    color:var(--acc-muted);
+    font-size:11px;
+    line-height:2.2;
+    font-weight:500;
+    letter-spacing:0;
+}
+.search-wrapper{
+    width:260px;
+    max-width:32vw;
+}
+.search-box{
+    height:42px;
+    padding:0 8px 0 13px;
+    border-radius:13px;
+    background:var(--acc-panel-2);
+    border:1px solid var(--acc-border);
+}
+.search-box input{color:var(--acc-text);}
+.search-box input::placeholder{color:var(--acc-muted);}
+.search-box button{
+    width:auto;
+    height:auto;
+    padding:3px 6px;
+    border-radius:5px;
+    border:1px solid var(--acc-border);
+    background:transparent;
+    font-size:0;
+}
+.search-box button::after{
+    content:"Ctrl K";
+    color:var(--acc-muted);
+    font-size:8px;
+}
+.notif-wrapper{display:block!important;}
+.notif-btn,
+.theme-toggle{
+    width:42px;
+    height:42px;
+    padding:0;
+    border-radius:13px;
+    background:var(--acc-panel-2);
+    border:1px solid var(--acc-border);
+    color:var(--acc-text);
+    box-shadow:none;
+}
+.notif-btn:hover,
+.theme-toggle:hover{
+    border-color:var(--acc-blue-border);
+    background:var(--acc-blue-soft);
+    transform:translateY(-1px);
+}
+.notification-count{top:4px;right:4px;border-color:var(--acc-panel-2);}
+.theme-toggle span:last-child{display:none;}
+.profile-card{
+    height:42px;
+    min-width:175px;
+    padding:2px 8px 2px 4px;
+    border:0;
+    border-radius:13px;
+    background:transparent;
+}
+.profile-card img{
+    width:39px;
+    height:39px;
+    border-radius:10px;
+}
+.profile-info strong{color:#fff;font-size:10px;}
+.profile-info span{color:var(--acc-muted);font-size:8px;}
+.profile-menu,
+.notification-panel,
+.search-results{
+    background:var(--acc-panel);
+    border:1px solid var(--acc-blue-border);
+    box-shadow:var(--acc-shadow);
+    z-index:100;
+}
+.profile-menu{top:53px;right:0;width:250px;}
+.profile-user-preview{background:rgba(61,140,255,.08);}
+.menu-item{color:var(--acc-text);}
+.notification-head strong,
+.notification-item strong{color:var(--acc-text);}
+.notification-head span,
+.notification-item p{color:var(--acc-muted);}
+.search-results{
+    top:calc(100% + 9px);
+    right:auto;
+    left:0;
+    width:100%;
+    min-width:320px;
+    border-radius:17px;
+}
+.search-result{color:var(--acc-text);}
+.search-result:hover{background:rgba(61,140,255,.10);}
+.search-result-icon{
+    background:var(--acc-blue-soft);
+    color:var(--acc-blue);
+}
+
+.hero-panel{
+    margin-top:18px;
+    min-height:0;
+    padding:30px 32px;
+    overflow:visible;
+    display:grid;
+    grid-template-columns:minmax(0,1.55fr) 300px;
+    gap:18px;
+    border-radius:26px;
+    background:
+        radial-gradient(circle at 90% 20%,rgba(61,140,255,.12),transparent 30%),
+        linear-gradient(135deg,var(--acc-panel),var(--acc-panel-2));
+    border:1px solid var(--acc-blue-border);
+    box-shadow:var(--acc-shadow);
+}
+.hero-copy{
+    padding:0;
+    display:block;
+}
+.hero-copy .kicker{
+    margin:0 0 10px;
+    color:var(--acc-blue);
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+}
+.hero-copy h2{
+    margin:0 0 12px;
+    color:#fff;
+    font-size:36px;
+    line-height:1.08;
+    font-weight:900;
+    letter-spacing:-.035em;
+}
+.hero-copy p{
+    max-width:720px;
+    margin:0;
+    color:var(--acc-soft);
+    font-size:14px;
+    line-height:1.7;
+}
+.executive-status,
+.hero-metrics{display:none;}
+.hero-actions{
+    display:flex;
+    gap:9px;
+    margin-top:24px;
+}
+.hero-action{
+    height:auto;
+    padding:12px 16px;
+    border-radius:12px;
+    border:1px solid var(--acc-border);
+    background:transparent;
+    color:var(--acc-text);
+    font-size:11px;
+    font-weight:900;
+}
+.hero-action:hover{transform:translateY(-2px);}
+.hero-action.primary{
+    background:linear-gradient(135deg,#1f69b8,#1557a1);
+    border-color:rgba(61,140,255,.30);
+    box-shadow:0 10px 25px rgba(22,115,223,.18);
+}
+.hero-visual{
+    min-height:220px;
+    padding:20px;
+    border-radius:20px;
+    border:1px solid rgba(61,140,255,.10);
+    background:rgba(61,140,255,.045);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+.hero-visual .badge{
+    position:static;
+    order:3;
+    margin-top:13px;
+    padding:0;
+    background:none;
+    color:var(--acc-muted);
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:.10em;
+}
+.hero-visual .ring-wrapper{margin:0;}
+.hero-visual .ring{
+    width:170px;
+    height:170px;
+    position:relative;
+    border:0;
+    background:conic-gradient(var(--acc-blue) 0 74%,rgba(61,140,255,.13) 74% 100%);
+    color:#fff;
+    font-size:31px;
+    font-weight:900;
+    box-shadow:inset 0 0 25px rgba(61,140,255,.08);
+    isolation:isolate;
+}
+.hero-visual .ring::before{
+    content:"";
+    position:absolute;
+    inset:14px;
+    border-radius:50%;
+    background:var(--acc-panel);
+    z-index:-1;
+}
+.hero-visual .ring::after{
+    content:attr(data-ring-label);
+    position:absolute;
+    left:20px;
+    right:20px;
+    top:98px;
+    color:var(--acc-muted);
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:.10em;
+    text-align:center;
+    text-transform:uppercase;
+}
+.hero-visual .note{
+    margin-top:13px;
+    color:var(--acc-muted);
+    font-size:10px;
+}
+
+.hero-summary{display:none;}
+.president-overview{margin-top:18px;}
+.overview-heading{display:none;}
+.overview-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:14px;
+}
+.overview-card{
+    min-height:130px;
+    padding:19px!important;
+    border-radius:18px!important;
+    background:var(--acc-panel)!important;
+    border:1px solid var(--acc-border)!important;
+    box-shadow:var(--acc-shadow-soft)!important;
+}
+.overview-card::after{
+    width:100px;
+    height:100px;
+    right:-45px;
+    bottom:-55px;
+    background:rgba(61,140,255,.08);
+}
+.overview-card:hover{
+    transform:translateY(-3px);
+    border-color:var(--acc-blue-border)!important;
+}
+.overview-card-top h4{
+    color:var(--acc-muted);
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:.10em;
+}
+.overview-icon{
+    width:29px;
+    height:29px;
+    border-radius:9px;
+    background:var(--acc-blue-soft);
+    color:var(--acc-blue);
+    font-size:11px;
+}
+.overview-value{
+    margin-top:13px;
+    color:var(--acc-text);
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:-.03em;
+}
+.overview-note{
+    margin-top:5px;
+    color:var(--acc-muted);
+    font-size:9px;
+}
+.overview-note strong{color:var(--acc-green);}
+
+.module-area{
+    margin-top:18px;
+    padding:0;
+    border-radius:20px;
+    background:var(--acc-panel);
+    border:1px solid var(--acc-border);
+    box-shadow:var(--acc-shadow-soft);
+    overflow:hidden;
+}
+.module-view{padding:21px;gap:14px;}
+.module-view.students-grid,
+.module-view.faculty-grid,
+.module-view.enrollment-grid,
+.module-view.records-grid,
+.module-view.attendance-grid,
+.module-view.guidance-grid,
+.module-view.reports-grid,
+.module-view.announcements-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1.5fr) minmax(280px,.7fr);
+    gap:14px;
+}
+.dashboard-header{margin-bottom:14px;}
+.dashboard-header h3,
+.list-card h4,
+.detail-card h3,
+.timeline-card h4,
+.table-card h3,
+.report-item h4,
+.event-card h4{
+    color:var(--acc-text);
+}
+.kicker{
+    color:var(--acc-blue);
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+}
+.chip,
+.detail-badge,
+.legend-pill,
+.event-tag{
+    border-radius:8px;
+    background:var(--acc-blue-soft);
+    color:var(--acc-blue);
+    font-size:9px;
+    font-weight:900;
+}
+.stat-card,
+.detail-card,
+.notice-card,
+.list-card,
+.table-card,
+.report-item,
+.event-card,
+.timeline-card{
+    background:var(--acc-panel);
+    border:1px solid var(--acc-border);
+    border-radius:18px;
+    box-shadow:none;
+}
+.stat-card:hover,
+.detail-card:hover,
+.list-card:hover,
+.table-card:hover,
+.event-card:hover,
+.timeline-card:hover{
+    border-color:var(--acc-blue-border);
+    box-shadow:none;
+}
+.stat-value,
+.metric-tile strong{color:var(--acc-text);}
+.stat-note,
+.detail-text,
+.list-card li,
+.report-item p,
+.event-card p,
+.timeline-item p,
+.event-meta,
+.progress-meta,
+.metric-tile span{color:var(--acc-muted);}
+.metric-tile{
+    background:var(--acc-panel-2);
+    border:1px solid var(--acc-border);
+    border-radius:15px;
+}
+.detail-action{
+    border-radius:12px;
+    background:linear-gradient(135deg,#1f69b8,#1557a1);
+    border:1px solid rgba(61,140,255,.30);
+    color:#fff;
+    font-size:11px;
+    font-weight:900;
+}
+.progress-bar,
+.progress-bar-container{background:rgba(255,255,255,.06);}
+.progress-fill,
+.progress-meter{background:linear-gradient(90deg,#1264bd,#4a9aff);}
+.table-wrap table{color:var(--acc-text);}
+.table-wrap th{
+    color:var(--acc-muted);
+    border-bottom:1px solid var(--acc-border);
+}
+.table-wrap td{border-bottom:1px solid var(--acc-border);}
+.toast{
+    background:var(--acc-panel);
+    border:1px solid var(--acc-blue-border);
+    color:var(--acc-text);
+}
+
+body:not(.dark-mode) .topbar,
+body:not(.dark-mode) .hero-panel,
+body:not(.dark-mode) .overview-card,
+body:not(.dark-mode) .module-area,
+body:not(.dark-mode) .stat-card,
+body:not(.dark-mode) .detail-card,
+body:not(.dark-mode) .notice-card,
+body:not(.dark-mode) .list-card,
+body:not(.dark-mode) .table-card,
+body:not(.dark-mode) .report-item,
+body:not(.dark-mode) .event-card,
+body:not(.dark-mode) .timeline-card,
+body:not(.dark-mode) .metric-tile{
+    background:#fff!important;
+    border-color:rgba(11,43,75,.10)!important;
+}
+body:not(.dark-mode) .hero-panel{
+    background:
+        radial-gradient(circle at 90% 20%,rgba(61,140,255,.10),transparent 30%),
+        linear-gradient(135deg,#fff,#f6f9fc)!important;
+}
+body:not(.dark-mode) .hero-copy h2,
+body:not(.dark-mode) .topbar .brand p::before,
+body:not(.dark-mode) .topbar .brand p,
+body:not(.dark-mode) .dashboard-header h3,
+body:not(.dark-mode) .list-card h4,
+body:not(.dark-mode) .detail-card h3,
+body:not(.dark-mode) .timeline-card h4,
+body:not(.dark-mode) .table-card h3,
+body:not(.dark-mode) .report-item h4,
+body:not(.dark-mode) .event-card h4,
+body:not(.dark-mode) .stat-value,
+body:not(.dark-mode) .metric-tile strong,
+body:not(.dark-mode) .overview-value{
+    color:#102638;
+}
+body:not(.dark-mode) .topbar .brand h1{color:var(--acc-blue);}
+body:not(.dark-mode) .hero-copy p,
+body:not(.dark-mode) .stat-note,
+body:not(.dark-mode) .detail-text,
+body:not(.dark-mode) .list-card li,
+body:not(.dark-mode) .report-item p,
+body:not(.dark-mode) .event-card p,
+body:not(.dark-mode) .timeline-item p,
+body:not(.dark-mode) .event-meta,
+body:not(.dark-mode) .progress-meta,
+body:not(.dark-mode) .metric-tile span{
+    color:#536b7d;
+}
+body:not(.dark-mode) .hero-visual{background:#edf4f9;}
+body:not(.dark-mode) .hero-visual .ring::before{background:#f7fbfe;}
+body:not(.dark-mode) .search-box,
+body:not(.dark-mode) .notif-btn,
+body:not(.dark-mode) .theme-toggle{
+    background:#f6f9fc;
+    color:#102638;
+}
+body:not(.dark-mode) .search-box input{color:#102638;}
+body:not(.dark-mode) .profile-info strong{color:#102638;}
+body:not(.dark-mode) .profile-menu,
+body:not(.dark-mode) .notification-panel,
+body:not(.dark-mode) .search-results{
+    background:#fff;
+    color:#102638;
+}
+body:not(.dark-mode) .notification-head strong,
+body:not(.dark-mode) .notification-item strong,
+body:not(.dark-mode) .search-result{
+    color:#102638;
+}
+
+@media(max-width:1250px){
+    .role-shell{grid-template-columns:280px minmax(0,1fr);}
+    .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .topbar{flex-wrap:wrap;}
+    .search-wrapper{order:3;width:100%;max-width:none;}
+    .top-actions{margin-left:auto;}
+}
+@media(max-width:980px){
+    .role-shell{display:block;padding:10px;}
+    .role-sidebar{
+        position:fixed;
+        left:-310px;
+        top:10px;
+        width:280px;
+        height:calc(100vh - 20px);
+        min-height:0;
+        z-index:120;
+        transition:left .2s ease;
+    }
+    .role-sidebar.mobile-open{left:10px;}
+    .topbar{min-height:92px;padding:18px;}
+    .mobile-menu-btn{display:grid!important;}
+    .topbar .brand{flex:1;min-width:180px;}
+    .search-wrapper{order:3;width:100%;max-width:none;}
+    .hero-panel{grid-template-columns:1fr;}
+    .hero-visual{
+        min-height:260px;
+        border-left:0;
+        border-top:1px solid rgba(112,177,216,.12);
+    }
+    .module-view.students-grid,
+    .module-view.faculty-grid,
+    .module-view.enrollment-grid,
+    .module-view.records-grid,
+    .module-view.attendance-grid,
+    .module-view.guidance-grid,
+    .module-view.reports-grid,
+    .module-view.announcements-grid{
+        grid-template-columns:1fr;
+    }
+}
+@media(max-width:640px){
+    .overview-grid{grid-template-columns:1fr;}
+    .hero-panel{padding:25px;}
+    .hero-copy h2{font-size:34px;}
+    .topbar{display:flex;flex-wrap:wrap;}
+    .topbar .brand{flex:1;min-width:180px;}
+    .top-actions{margin-left:auto;}
+    .profile-card{min-width:0;}
+    .profile-info{display:none;}
+}
+</style>
+</head>
+
+
+<body class="dark-mode">
+
+
+<!-- =======================================================
+     LOADING SCREEN
+     ======================================================= -->
+
+<div id="appLoader">
+    <div class="loader-content">
+
+        <img
+            src="logo.png"
+            alt="RISE School College"
+            class="loader-logo"
+        >
+
+        <h2>RISE SIS</h2>
+
+        <p>President Executive Portal</p>
+
+        <div class="loader-line"></div>
+
+    </div>
+</div>
+
+
+<!-- =======================================================
+     MOBILE SIDEBAR OVERLAY
+     ======================================================= -->
+
+<div
+    class="sidebar-overlay"
+    id="sidebarOverlay">
+</div>
+
+
+<!-- =======================================================
+     APPLICATION
+     ======================================================= -->
+
+<div class="role-shell">
+
+
+    <!-- ===================================================
+         SIDEBAR
+         =================================================== -->
+
+    <aside
+        class="role-sidebar"
+        id="roleSidebar"
+        aria-label="President dashboard navigation">
+
+
+        <div class="sidebar-brand">
+
+            <img
+                src="logo.png"
+                alt="RISE School College logo"
+            >
+
+            <div>
+
+                <h3>RISE SIS</h3>
+
+                <p>President Portal</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-system-status" aria-label="System status">
+            <span class="system-status-dot" aria-hidden="true"></span>
+            <div>
+                <strong>System Online</strong>
+                <span>Live school information</span>
+            </div>
+        </div>
+
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-title">
+                President Dashboard
+            </p>
+
+
+            <nav
+                class="sidebar-nav"
+                id="moduleNav"
+                aria-label="Dashboard modules">
+
+
+                <button
+                    class="sidebar-link active"
+                    data-module="students"
+                    aria-pressed="true">
+
+                    <span class="label">
+                        Students
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="sidebar-link"
+                    data-module="faculty"
+                    aria-pressed="false">
+
+                    <span class="label">
+                        Faculty
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="sidebar-link"
+                    data-module="enrollment"
+                    aria-pressed="false">
+
+                    <span class="label">
+                        Academic Programs
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="sidebar-link"
+                    data-module="programs"
+                    aria-pressed="false">
+
+                    <span class="label">
+                        Enrollment
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="sidebar-link"
+                    data-module="academic-records"
+                    aria-pressed="false">
+
+                    <span class="label">
+                        Academic Records
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="sidebar-link"
+                    data-module="attendance"
+                    aria-pressed="false">
+
+                    <span class="label">
+                        Attendance
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="sidebar-link"
+                    data-module="finance"
+                    aria-pressed="false">
+
+                    <span class="label">
+                        Finance
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="sidebar-link"
+                    data-module="guidance"
+                    aria-pressed="false">
+
+                    <span class="label">
+                        Guidance
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="sidebar-link"
+                    data-module="reports"
+                    aria-pressed="false">
+
+                    <span class="label">
+                        School Reports
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="sidebar-link"
+                    data-module="announcements"
+                    aria-pressed="false">
+
+                    <span class="label">
+                        Announcements
+                    </span>
+
+                </button>
+
+            </nav>
+
+        </div>
+
+
+        <div class="sidebar-footer">
+            <button class="sidebar-theme-button" id="sidebarThemeToggle" type="button" aria-label="Switch to light mode">
+                <span aria-hidden="true">☀</span>
+                <span id="sidebarThemeText">Light mode</span>
+            </button>
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- ===================================================
+         MAIN
+         =================================================== -->
+
+    <main class="role-main">
+
+
+        <div class="shell">
+
+
+            <!-- ===========================================
+                 TOP BAR
+                 =========================================== -->
+
+            <header class="topbar">
+
+
+                <button
+                    class="mobile-menu-btn"
+                    id="mobileMenuBtn"
+                    type="button"
+                    aria-label="Open dashboard menu">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2">
+
+                        <path
+                            d="M4 6h16M4 12h16M4 18h16">
+                        </path>
+
+                    </svg>
+
+                </button>
+
+
+                <a
+                    class="brand"
+                    href="#"
+                    aria-label="RISE School College President Dashboard">
+
+                    <img
+                        src="logo.png"
+                        alt="RISE School College logo"
+                    >
+
+                    <div>
+
+                        <h1>
+                            President Administration
+                        </h1>
+
+                        <p>
+                            Executive workspace • School Management
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <!-- SEARCH -->
+
+                <div
+                    class="search-wrapper"
+                    style="position:relative;">
+
+                    <div class="search-box">
+
+                        <svg
+                            class="search-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2">
+
+                            <circle
+                                cx="11"
+                                cy="11"
+                                r="7">
+                            </circle>
+
+                            <path
+                                d="m20 20-3.5-3.5">
+                            </path>
+
+                        </svg>
+
+
+                        <input
+                            type="search"
+                            id="dashboardSearch"
+                            placeholder="Search president..."
+                            aria-label="Dashboard search"
+                            autocomplete="off"
+                        >
+
+
+                        <button
+                            type="button"
+                            id="searchButton">
+
+                            Search
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="search-results"
+                        id="searchResults"
+                        hidden>
+                    </div>
+
+                </div>
+
+
+                <div class="top-actions">
+
+
+                    <!-- NOTIFICATIONS -->
+
+                    <div class="notif-wrapper">
+
+                        <button
+                            class="notif-btn"
+                            id="notificationBtn"
+                            type="button"
+                            aria-label="Notifications"
+                            aria-expanded="false">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8">
+
+                                <path
+                                    d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9">
+                                </path>
+
+                                <path
+                                    d="M10 21h4">
+                                </path>
+
+                            </svg>
+
+                            <span class="notification-count">
+                                3
+                            </span>
+
+                        </button>
+
+
+                        <div
+                            class="notification-panel"
+                            id="notificationPanel"
+                            hidden>
+
+                            <div class="notification-head">
+
+                                <strong>
+                                    Notifications
+                                </strong>
+
+                                <span>
+                                    3 new
+                                </span>
+
+                            </div>
+
+
+                            <div class="notification-item">
+
+                                <span class="notification-dot"></span>
+
+                                <div>
+
+                                    <strong>
+                                        Board review summary
+                                    </strong>
+
+                                    <p>
+                                        Executive report is ready for review.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="notification-item">
+
+                                <span class="notification-dot"></span>
+
+                                <div>
+
+                                    <strong>
+                                        Enrollment update
+                                    </strong>
+
+                                    <p>
+                                        Current enrollment remains on track.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="notification-item">
+
+                                <span class="notification-dot"></span>
+
+                                <div>
+
+                                    <strong>
+                                        Faculty coverage
+                                    </strong>
+
+                                    <p>
+                                        Teaching coverage is currently at 98%.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- APPEARANCE -->
+
+                    <button
+                        class="theme-toggle"
+                        id="themeToggle"
+                        type="button"
+                        aria-label="Switch to light mode">
+                        <span aria-hidden="true">☀</span>
+                        <span id="themeToggleText">Light mode</span>
+                    </button>
+
+
+                    <!-- PROFILE -->
+
+                    <div
+                        class="profile-card"
+                        id="profileToggle"
+                        role="button"
+                        tabindex="0"
+                        aria-expanded="false"
+                        aria-haspopup="true">
+
+
+                        <img
+                            src="logo.png"
+                            alt="Profile avatar"
+                        >
+
+
+                        <div class="profile-info">
+
+                            <strong id="profileName">
+                                President
+                            </strong>
+
+                            <span id="profileRole">
+                                President
+                            </span>
+
+                        </div>
+
+
+                        <span class="profile-toggle-icon">
+                            ▾
+                        </span>
+
+
+                        <div
+                            class="profile-menu"
+                            id="profileMenu"
+                            hidden>
+
+
+                            <div class="profile-user-preview">
+
+                                <div
+                                    class="preview-avatar"
+                                    id="profileInitials">
+
+                                    PR
+
+                                </div>
+
+                                <div>
+
+                                    <strong id="previewName">
+                                        President
+                                    </strong>
+
+                                    <span>
+                                        President
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <button
+                                class="menu-item"
+                                id="editProfileBtn"
+                                type="button">
+
+                                <svg
+                                    class="menu-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2">
+
+                                    <path
+                                        d="M12 20h9">
+                                    </path>
+
+                                    <path
+                                        d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z">
+                                    </path>
+
+                                </svg>
+
+                                Edit profile
+
+                            </button>
+
+                            <button
+                                class="menu-item danger"
+                                id="profileLogoutBtn"
+                                type="button">
+
+                                <svg
+                                    class="menu-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M10 17l5-5-5-5"></path>
+                                    <path d="M15 12H3"></path>
+                                    <path d="M21 19V5a2 2 0 0 0-2-2h-5"></path>
+                                </svg>
+
+                                Log out
+
+                            </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- ===================================================
+                 HERO
+                 =================================================== -->
+
+            <section class="hero-panel">
+
+
+                <div class="hero-copy">
+
+                    <div class="kicker">
+                        Executive School Management
+                    </div>
+
+
+                    <h2 id="panelTitle">
+                        Students overview
+                    </h2>
+
+
+                    <p id="panelText">
+                        Review current student information, learner participation, and school-wide student development.
+                    </p>
+
+
+                    <div class="executive-status">
+
+                        <span
+                            class="status-dot"
+                            aria-hidden="true">
+                        </span>
+
+                        <span id="dashboardDate">
+                            Live school overview
+                        </span>
+
+                    </div>
+
+
+                    <div class="hero-actions">
+
+                        <button
+                            class="hero-action primary"
+                            type="button"
+                            data-module-jump="reports">
+
+                            View reports
+
+                        </button>
+
+
+                        <button
+                            class="hero-action"
+                            type="button"
+                            data-module-jump="announcements">
+
+                            School updates
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="hero-metrics">
+
+
+                        <div class="hero-metric">
+
+                            <strong id="metricMain">
+                                1,240
+                            </strong>
+
+                            <span>
+                                Active learners
+                            </span>
+
+                        </div>
+
+
+                        <div class="hero-metric">
+
+                            <strong id="metricTrend">
+                                +8.4%
+                            </strong>
+
+                            <span>
+                                Growth trend
+                            </span>
+
+                        </div>
+
+
+                        <div class="hero-metric">
+
+                            <strong id="metricGoal">
+                                92%
+                            </strong>
+
+                            <span>
+                                Retention
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="hero-visual">
+
+                    <span class="badge">
+                        Current School Indicator
+                    </span>
+
+
+                    <div class="ring-wrapper">
+
+                        <div
+                            class="ring"
+                            id="panelRing"
+                            data-ring-label="Active learners">
+
+                            1240
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="note"
+                        id="panelNote">
+
+                        Live overview  &nbsp; Updated today
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ===================================================
+                 SUMMARY
+                 =================================================== -->
+
+            <section class="hero-summary">
+
+                <article class="summary-card">
+
+                    <div
+                        class="pill"
+                        id="summaryPill">
+
+                        On track
+
+                    </div>
+
+
+                    <h3 id="summaryTitle">
+
+                        Student growth remains strong
+
+                    </h3>
+
+
+                    <p id="summaryText">
+
+                        Student participation and enrollment indicators continue to show healthy momentum with strong support from school leadership.
+
+                    </p>
+
+                </article>
+
+            </section>
+
+
+
+            <!-- ===================================================
+                 OVERVIEW
+                 =================================================== -->
+
+            <section
+                class="president-overview"
+                aria-labelledby="overviewTitle">
+
+
+                <div class="overview-heading">
+
+                    <div>
+
+                        <h3 id="overviewTitle">
+                            President Dashboard
+                        </h3>
+
+                        <p>
+                            A concise view of the school’s current performance and priorities.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="overview-grid">
+
+
+                    <article
+                        class="overview-card"
+                        id="totalStudents">
+
+                        <div class="overview-card-top">
+
+                            <h4>
+                                Total students
+                            </h4>
+
+                            <span
+                                class="overview-icon"
+                                aria-hidden="true">
+
+                                👥
+
+                            </span>
+
+                        </div>
+
+                        <div class="overview-value">
+                            1,240
+                        </div>
+
+                        <p class="overview-note">
+                            <strong>+8.4%</strong>
+                            from the previous term
+                        </p>
+
+                    </article>
+
+
+
+                    <article
+                        class="overview-card"
+                        id="totalFaculty">
+
+                        <div class="overview-card-top">
+
+                            <h4>
+                                Total faculty
+                            </h4>
+
+                            <span
+                                class="overview-icon"
+                                aria-hidden="true">
+
+                                ★
+
+                            </span>
+
+                        </div>
+
+                        <div class="overview-value">
+                            96
+                        </div>
+
+                        <p class="overview-note">
+                            98% teaching coverage this term
+                        </p>
+
+                    </article>
+
+
+
+                    <article
+                        class="overview-card"
+                        id="enrollment">
+
+                        <div class="overview-card-top">
+
+                            <h4>
+                                Enrollment
+                            </h4>
+
+                            <span
+                                class="overview-icon"
+                                aria-hidden="true">
+
+                                ↗
+
+                            </span>
+
+                        </div>
+
+                        <div class="overview-value">
+                            1,312
+                        </div>
+
+                        <p class="overview-note">
+                            <strong>94%</strong>
+                            retention outlook
+                        </p>
+
+                    </article>
+
+
+
+                    <article
+                        class="overview-card"
+                        id="activePrograms">
+
+                        <div class="overview-card-top">
+
+                            <h4>
+                                Active programs
+                            </h4>
+
+                            <span
+                                class="overview-icon"
+                                aria-hidden="true">
+
+                                ▣
+
+                            </span>
+
+                        </div>
+
+                        <div class="overview-value">
+                            8
+                        </div>
+
+                        <p class="overview-note">
+                            All academic programs are active
+                        </p>
+
+                    </article>
+
+
+
+                    <article
+                        class="overview-card"
+                        id="academicPerformance">
+
+                        <div class="overview-card-top">
+
+                            <h4>
+                                Academic performance
+                            </h4>
+
+                            <span
+                                class="overview-icon"
+                                aria-hidden="true">
+
+                                ◆
+
+                            </span>
+
+                        </div>
+
+                        <div class="overview-value">
+                            88%
+                        </div>
+
+                        <p class="overview-note">
+                            <strong>+3.2%</strong>
+                            overall achievement growth
+                        </p>
+
+                    </article>
+
+
+
+                    <article
+                        class="overview-card"
+                        id="attendanceSummary">
+
+                        <div class="overview-card-top">
+
+                            <h4>
+                                Attendance summary
+                            </h4>
+
+                            <span
+                                class="overview-icon"
+                                aria-hidden="true">
+
+                                ✓
+
+                            </span>
+
+                        </div>
+
+                        <div class="overview-value">
+                            96.4%
+                        </div>
+
+                        <p class="overview-note">
+                            Average daily attendance rate
+                        </p>
+
+                    </article>
+
+
+
+                    <article
+                        class="overview-card"
+                        id="financialSummary">
+
+                        <div class="overview-card-top">
+
+                            <h4>
+                                Financial summary
+                            </h4>
+
+                            <span
+                                class="overview-icon"
+                                aria-hidden="true">
+
+                                ₱
+
+                            </span>
+
+                        </div>
+
+                        <div class="overview-value">
+                            92%
+                        </div>
+
+                        <p class="overview-note">
+                            Budget utilization is on track
+                        </p>
+
+                    </article>
+
+
+
+                    <article
+                        class="overview-card"
+                        id="schoolReports">
+
+                        <div class="overview-card-top">
+
+                            <h4>
+                                School reports
+                            </h4>
+
+                            <span
+                                class="overview-icon"
+                                aria-hidden="true">
+
+                                ☷
+
+                            </span>
+
+                        </div>
+
+                        <div class="overview-value">
+                            12
+                        </div>
+
+                        <p class="overview-note">
+                            Leadership reports ready for review
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ===================================================
+                 DYNAMIC MODULE AREA
+                 =================================================== -->
+
+            <section
+                id="moduleArea"
+                class="module-area"
+                aria-live="polite">
+            </section>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =======================================================
+     TOAST CONTAINER
+     ======================================================= -->
+
+<div
+    class="toast-container"
+    id="toastContainer"
+    aria-live="polite">
+</div>
+
+
+
+<div class="profile-modal" id="profileModal" hidden>
+        <div class="profile-modal-backdrop" data-profile-close></div>
+        <section class="profile-modal-card" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+            <div class="profile-modal-head">
+                <div>
+                    <span class="profile-modal-kicker">ACCOUNT SETTINGS</span>
+                    <h2 id="profileModalTitle">Edit Profile</h2>
+                    <p>Update the name displayed across the President Portal.</p>
+                </div>
+                <button class="profile-modal-close" type="button" id="profileModalClose" aria-label="Close profile editor">×</button>
+            </div>
+            <div class="profile-form">
+                <label for="profileModalName">Display name</label>
+                <input id="profileModalName" type="text" maxlength="60" autocomplete="name" placeholder="Enter your name">
+                <span class="profile-form-hint">Your name is saved locally on this device.</span>
+            </div>
+            <div class="profile-modal-actions">
+                <button class="profile-modal-cancel" type="button" id="profileModalCancel">Cancel</button>
+                <button class="profile-modal-save" type="button" id="profileModalSave">Save changes</button>
+            </div>
+        </section>
+    </div>
+
+<script>
+/* =========================================================
+   RISE SCHOOL COLLEGE
+   PRESIDENT PORTAL JAVASCRIPT
+   ========================================================= */
+
+
+/* =========================================================
+   1. SESSION
+   ========================================================= */
+
+const SESSION_KEY = "student-portal-session";
+
+function getSession() {
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem(SESSION_KEY)
+        );
+
+    } catch (error) {
+
+        return null;
+
+    }
+
+}
+
+const session = getSession();
+
+
+/*
+ * Preserve original Principal-only
+ * session protection.
+ */
+
+if (!session || !["principal", "president"].includes(session.role)) {
+
+    location.href = "index.html";
+
+}
+
+
+/* =========================================================
+   2. PROFILE ROLE
+   ========================================================= */
+
+const profileRoleLabel =
+    session?.role === "principal"
+        ? "Principal"
+        : "President";
+
+/*
+ * Read the real account name from the active login session.
+ * Different versions of the login page may store the name under
+ * slightly different property names, so we support all common
+ * variants without breaking the existing session structure.
+ */
+function getAccountName() {
+    const user = session?.user && typeof session.user === "object"
+        ? session.user
+        : {};
+
+    const candidates = [
+        session?.fullName,
+        session?.displayName,
+        session?.name,
+        session?.username,
+        user.fullName,
+        user.displayName,
+        user.name,
+        user.username,
+        session?.email,
+        user.email
+    ];
+
+    const value = candidates.find(
+        item => typeof item === "string" && item.trim()
+    );
+
+    if (value) {
+        const clean = value.trim();
+        if (clean.includes("@")) {
+            return clean.split("@")[0]
+                .replace(/[._-]+/g, " ")
+                .replace(/\b\w/g, c => c.toUpperCase());
+        }
+        return clean;
+    }
+
+    return profileRoleLabel;
+}
+
+const accountName = getAccountName();
+
+document.getElementById(
+    "profileRole"
+).textContent = profileRoleLabel;
+
+
+
+/* =========================================================
+   3. MODULE DATA
+   ========================================================= */
+
+const moduleData = {
+
+    students: {
+
+        title: "Students",
+
+        text:
+            "Monitor learner population, growth trends, and school-wide participation with a clear executive view of student progress.",
+
+        main: "1,240",
+
+        trend: "+8.4%",
+
+        goal: "92%",
+
+        ring: "1240",
+
+        note:
+            "Active learners across all grade levels",
+
+        summaryTitle:
+            "Student growth remains strong",
+
+        summaryText:
+            "Student participation and enrollment indicators continue to show healthy momentum with strong support from school leadership.",
+
+        pill:
+            "On track"
+
+    },
+
+
+    faculty: {
+
+        title: "Faculty",
+
+        text:
+            "Review staffing, instructional coverage, and faculty support across the school.",
+
+        main: "96",
+
+        trend: "+5.1%",
+
+        goal: "98%",
+
+        ring: "96",
+
+        note:
+            "Teaching professionals across departments",
+
+        summaryTitle:
+            "Faculty readiness is strong",
+
+        summaryText:
+            "Teaching staff deployment is aligned with academic demand and departmental coverage.",
+
+        pill:
+            "Highly staffed"
+
+    },
+
+
+    enrollment: {
+
+        title: "Enrollment",
+
+        text:
+            "Track admissions, retention, and enrollment health across grade levels.",
+
+        main: "1,312",
+
+        trend: "+6.7%",
+
+        goal: "94%",
+
+        ring: "1312",
+
+        note:
+            "Admissions and retention combined",
+
+        summaryTitle:
+            "Enrollment outlook is positive",
+
+        summaryText:
+            "Enrollment performance reflects stable recruitment and resilient retention practices.",
+
+        pill:
+            "Growing"
+
+    },
+
+
+    programs: {
+
+        title: "Academic Programs",
+
+        text:
+            "Review the performance, demand, and delivery readiness of every active academic program.",
+
+        main: "8",
+
+        trend: "100%",
+
+        goal: "4",
+
+        ring: "8",
+
+        note:
+            "Active programs currently offered",
+
+        summaryTitle:
+            "Program delivery remains on track",
+
+        summaryText:
+            "All active programs have scheduled faculty coverage, enrolled learners, and current academic plans.",
+
+        pill:
+            "All active"
+
+    },
+
+
+    "academic-records": {
+
+        title: "Academic Records",
+
+        text:
+            "Review academic performance, assessment trends, and student achievement summaries.",
+
+        main: "88%",
+
+        trend: "+3.2%",
+
+        goal: "90%",
+
+        ring: "88%",
+
+        note:
+            "Average overall achievement level",
+
+        summaryTitle:
+            "Academic achievement is trending upward",
+
+        summaryText:
+            "Learning outcomes and assessment results show steady improvement across key academic areas.",
+
+        pill:
+            "Excellent"
+
+    },
+
+
+    attendance: {
+
+        title: "Attendance",
+
+        text:
+            "Monitor daily presence and attendance discipline across the institution.",
+
+        main: "96.4%",
+
+        trend: "+1.1%",
+
+        goal: "97%",
+
+        ring: "96.4",
+
+        note:
+            "Average daily attendance rate",
+
+        summaryTitle:
+            "Attendance discipline is strong",
+
+        summaryText:
+            "Consistent attendance continues to support better learning outcomes and stable operations.",
+
+        pill:
+            "Reliable"
+
+    },
+
+
+    finance: {
+
+        title: "Finance",
+
+        text:
+            "Review budget utilization, collection performance, and the school’s current financial position.",
+
+        main: "92%",
+
+        trend: "On track",
+
+        goal: "8%",
+
+        ring: "92",
+
+        note:
+            "Current budget utilization",
+
+        summaryTitle:
+            "Financial performance is on plan",
+
+        summaryText:
+            "Budget use and collection indicators are aligned with the school’s current operating plan.",
+
+        pill:
+            "On budget"
+
+    },
+
+
+    guidance: {
+
+        title: "Guidance",
+
+        text:
+            "Track student support, interventions, counseling needs, and well-being updates.",
+
+        main: "24",
+
+        trend: "+3",
+
+        goal: "30",
+
+        ring: "24",
+
+        note:
+            "Active guidance cases",
+
+        summaryTitle:
+            "Guidance support remains responsive",
+
+        summaryText:
+            "Student support efforts remain proactive and aligned with academic and behavioral priorities.",
+
+        pill:
+            "Responsive"
+
+    },
+
+
+    reports: {
+
+        title: "Reports",
+
+        text:
+            "Access school performance summaries, executive updates, and leadership-ready reports.",
+
+        main: "12",
+
+        trend: "Ready",
+
+        goal: "Weekly",
+
+        ring: "12",
+
+        note:
+            "Reports prepared for review",
+
+        summaryTitle:
+            "Reporting workflow is efficient",
+
+        summaryText:
+            "Leadership reports and school updates are generated on time with clear, actionable insights.",
+
+        pill:
+            "Prepared"
+
+    },
+
+
+    announcements: {
+
+        title: "Announcements",
+
+        text:
+            "Stay updated on school-wide communication, events, and institutional notices.",
+
+        main: "6",
+
+        trend: "Live",
+
+        goal: "Weekly",
+
+        ring: "6",
+
+        note:
+            "Current school announcements",
+
+        summaryTitle:
+            "Communication is active",
+
+        summaryText:
+            "Announcements keep the school community informed and connected to institutional priorities.",
+
+        pill:
+            "Current"
+
+    }
+
+};
+
+
+/* =========================================================
+   4. MODULE LAYOUTS
+   ========================================================= */
+
+const moduleLayouts = {
+
+
+    programs: `
+
+        <div class="module-view reports-grid">
+
+            <div class="list-card">
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <p class="kicker">
+                            Academic portfolio
+                        </p>
+
+                        <h3>
+                            Active program overview
+                        </h3>
+
+                    </div>
+
+                    <div class="chip">
+                        8 programs active
+                    </div>
+
+                </div>
+
+
+                <div class="metric-stack">
+
+                    <div class="metric-tile">
+                        <strong>4</strong>
+                        <span>
+                            Undergraduate programs
+                        </span>
+                    </div>
+
+                    <div class="metric-tile">
+                        <strong>4</strong>
+                        <span>
+                            Certificate programs
+                        </span>
+                    </div>
+
+                    <div class="metric-tile">
+                        <strong>100%</strong>
+                        <span>
+                            Faculty coverage
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="list-card">
+
+                <h4>
+                    Program priorities
+                </h4>
+
+                <ul>
+
+                    <li>
+                        Review curriculum alignment for the next term.
+                    </li>
+
+                    <li>
+                        Confirm laboratory and learning-resource readiness.
+                    </li>
+
+                    <li>
+                        Monitor enrollment demand by program.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    `,
+
+
+    finance: `
+
+        <div class="module-view reports-grid">
+
+            <div class="list-card">
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <p class="kicker">
+                            Financial oversight
+                        </p>
+
+                        <h3>
+                            Budget and collection summary
+                        </h3>
+
+                    </div>
+
+                    <div class="chip">
+                        On budget
+                    </div>
+
+                </div>
+
+
+                <div class="metric-stack">
+
+                    <div class="metric-tile">
+                        <strong>92%</strong>
+                        <span>
+                            Budget utilization
+                        </span>
+                    </div>
+
+                    <div class="metric-tile">
+                        <strong>96%</strong>
+                        <span>
+                            Collection rate
+                        </span>
+                    </div>
+
+                    <div class="metric-tile">
+                        <strong>8%</strong>
+                        <span>
+                            Available contingency
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="list-card">
+
+                <h4>
+                    Financial priorities
+                </h4>
+
+                <ul>
+
+                    <li>
+                        Complete monthly budget reconciliation.
+                    </li>
+
+                    <li>
+                        Review outstanding tuition balances.
+                    </li>
+
+                    <li>
+                        Prepare the next executive financial report.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    `,
+
+
+    students: `
+
+        <div class="module-view students-grid">
+
+            <div class="dashboard-header">
+
+                <div>
+
+                    <p class="kicker">
+                        Student operations
+                    </p>
+
+                    <h3>
+                        Student population dashboard
+                    </h3>
+
+                </div>
+
+                <div class="chip">
+                    Enrollment stable
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+
+                <article class="stat-card">
+
+                    <h3>
+                        Total learners
+                    </h3>
+
+                    <div class="stat-value">
+                        1,240
+                    </div>
+
+                    <p class="stat-note">
+                        Across all BSIT cohorts and year levels.
+                    </p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <h3>
+                        Retention rate
+                    </h3>
+
+                    <div class="stat-value">
+                        92%
+                    </div>
+
+                    <p class="stat-note">
+                        Year-to-date continuity for returning students.
+                    </p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <h3>
+                        Average GPA
+                    </h3>
+
+                    <div class="stat-value">
+                        3.7
+                    </div>
+
+                    <p class="stat-note">
+                        Current academic performance average.
+                    </p>
+
+                </article>
+
+
+            </div>
+
+
+            <div class="detail-grid">
+
+
+                <article class="detail-card">
+
+                    <div class="detail-head">
+
+                        <span class="kicker">
+                            Enrollment funnel
+                        </span>
+
+                        <span class="detail-badge">
+                            Healthy
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Admissions overview
+                    </h3>
+
+                    <p class="detail-text">
+                        Applications, interviews, and confirmation rates are tracking ahead of target.
+                    </p>
+
+                    <div class="progress-bar">
+                        <span
+                            class="progress-fill"
+                            style="width:78%">
+                        </span>
+                    </div>
+
+                    <button
+                        class="detail-action"
+                        type="button"
+                        data-toast="Admissions pipeline opened.">
+
+                        Review pipeline
+
+                    </button>
+
+                </article>
+
+
+                <article class="detail-card">
+
+                    <div class="detail-head">
+
+                        <span class="kicker">
+                            Support
+                        </span>
+
+                        <span class="detail-badge">
+                            Responsive
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Student success team
+                    </h3>
+
+                    <p class="detail-text">
+                        Guidance and academic support are coordinating interventions for top caseloads.
+                    </p>
+
+                    <button
+                        class="detail-action"
+                        type="button"
+                        data-toast="Student support roster opened.">
+
+                        View support roster
+
+                    </button>
+
+                </article>
+
+
+            </div>
+
+        </div>
+
+    `,
+
+
+    faculty: `
+
+        <div class="module-view faculty-grid">
+
+
+            <div class="list-card">
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <p class="kicker">
+                            Faculty intelligence
+                        </p>
+
+                        <h3>
+                            Academic staffing snapshot
+                        </h3>
+
+                    </div>
+
+                    <div class="chip">
+                        Coverage 96%
+                    </div>
+
+                </div>
+
+
+                <div class="metric-stack">
+
+                    <div class="metric-tile">
+                        <strong>96</strong>
+                        <span>
+                            Active teachers
+                        </span>
+                    </div>
+
+                    <div class="metric-tile">
+                        <strong>14</strong>
+                        <span>
+                            Departments
+                        </span>
+                    </div>
+
+                    <div class="metric-tile">
+                        <strong>82%</strong>
+                        <span>
+                            Full-time rate
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="list-card" style="margin-top:12px;">
+
+                    <h4>
+                        Top BSIT teams
+                    </h4>
+
+                    <ul>
+
+                        <li>
+                            Curriculum design — 8 faculty
+                        </li>
+
+                        <li>
+                            Student engagement — 10 faculty
+                        </li>
+
+                        <li>
+                            Practicum support — 8 faculty
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="list-card">
+
+                <div class="detail-head">
+
+                    <span class="kicker">
+                        Faculty pulse
+                    </span>
+
+                    <span class="detail-badge">
+                        Healthy
+                    </span>
+
+                </div>
+
+                <h3 style="margin-top:10px;">
+                    Instructional readiness
+                </h3>
+
+                <p class="detail-text" style="margin-top:10px;">
+                    Schedules are aligned, evaluation cycles are underway, and mentoring programs are active.
+                </p>
+
+                <div class="card-legend">
+
+                    <span class="legend-pill">
+                        Mentored
+                    </span>
+
+                    <span class="legend-pill">
+                        Online
+                    </span>
+
+                    <span class="legend-pill">
+                        Hybrid
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `,
+
+
+    enrollment: `
+
+        <div class="module-view enrollment-grid">
+
+
+            <div class="list-card">
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <p class="kicker">
+                            Enrollment analytics
+                        </p>
+
+                        <h3>
+                            Registration health
+                        </h3>
+
+                    </div>
+
+                    <div class="chip">
+                        Capacity 88%
+                    </div>
+
+                </div>
+
+
+                <div class="metric-stack">
+
+                    <div class="metric-tile">
+                        <strong>1,312</strong>
+                        <span>
+                            Total enrolled
+                        </span>
+                    </div>
+
+                    <div class="metric-tile">
+                        <strong>620</strong>
+                        <span>
+                            New admits
+                        </span>
+                    </div>
+
+                    <div class="metric-tile">
+                        <strong>92%</strong>
+                        <span>
+                            Retention
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-card" style="margin-top:12px;">
+
+                    <div class="detail-head">
+
+                        <span class="kicker">
+                            Admissions funnel
+                        </span>
+
+                        <span class="detail-badge">
+                            Strong
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Stage breakdown
+                    </h3>
+
+                    <p class="detail-text">
+                        Application, interview, and confirmation stages are aligned with BSIT intake cycles. Enrollment momentum continues while capacity remains managed.
+                    </p>
+
+                    <button
+                        class="detail-action"
+                        type="button"
+                        data-toast="Enrollment funnel opened.">
+
+                        View funnel
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="list-card">
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <p class="kicker">
+                            Capacity planning
+                        </p>
+
+                        <h3>
+                            BSIT intake fill rate
+                        </h3>
+
+                    </div>
+
+                    <div class="chip">
+                        Optimized
+                    </div>
+
+                </div>
+
+
+                <div class="progress-list">
+
+
+                    <div class="progress-item">
+
+                        <div class="progress-label">
+
+                            <span>
+                                BSIT Year 1
+                            </span>
+
+                            <strong>
+                                91%
+                            </strong>
+
+                        </div>
+
+                        <div class="progress-bar-container">
+
+                            <div
+                                class="progress-meter"
+                                style="width:91%">
+                            </div>
+
+                        </div>
+
+                        <div class="progress-meta">
+                            292 / 320 seats filled
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-item">
+
+                        <div class="progress-label">
+
+                            <span>
+                                BSIT Year 2
+                            </span>
+
+                            <strong>
+                                88%
+                            </strong>
+
+                        </div>
+
+                        <div class="progress-bar-container">
+
+                            <div
+                                class="progress-meter"
+                                style="width:88%">
+                            </div>
+
+                        </div>
+
+                        <div class="progress-meta">
+                            247 / 280 seats filled
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-item">
+
+                        <div class="progress-label">
+
+                            <span>
+                                BSIT Year 3
+                            </span>
+
+                            <strong>
+                                92%
+                            </strong>
+
+                        </div>
+
+                        <div class="progress-bar-container">
+
+                            <div
+                                class="progress-meter"
+                                style="width:92%">
+                            </div>
+
+                        </div>
+
+                        <div class="progress-meta">
+                            203 / 220 seats filled
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-item">
+
+                        <div class="progress-label">
+
+                            <span>
+                                BSIT Year 4
+                            </span>
+
+                            <strong>
+                                86%
+                            </strong>
+
+                        </div>
+
+                        <div class="progress-bar-container">
+
+                            <div
+                                class="progress-meter"
+                                style="width:86%">
+                            </div>
+
+                        </div>
+
+                        <div class="progress-meta">
+                            172 / 200 seats filled
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `,
+
+
+    "academic-records": `
+
+        <div class="module-view records-grid">
+
+
+            <div class="table-card">
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <p class="kicker">
+                            Academic records
+                        </p>
+
+                        <h3>
+                            Achievement summary
+                        </h3>
+
+                    </div>
+
+                    <div class="chip">
+                        Verified
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Year level
+                                </th>
+
+                                <th>
+                                    Avg GPA
+                                </th>
+
+                                <th>
+                                    Pass rate
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>
+                                    Year 1
+                                </td>
+
+                                <td>
+                                    3.8
+                                </td>
+
+                                <td>
+                                    95%
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    Year 2
+                                </td>
+
+                                <td>
+                                    3.6
+                                </td>
+
+                                <td>
+                                    92%
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    Year 3
+                                </td>
+
+                                <td>
+                                    3.7
+                                </td>
+
+                                <td>
+                                    94%
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <div class="detail-head">
+
+                    <span class="kicker">
+                        Record review
+                    </span>
+
+                    <span class="detail-badge">
+                        High priority
+                    </span>
+
+                </div>
+
+                <h3>
+                    Assessment tracking
+                </h3>
+
+                <p class="detail-text">
+                    Review top-performing cohorts and identify areas for targeted academic improvement.
+                </p>
+
+                <button
+                    class="detail-action"
+                    type="button"
+                    data-toast="Academic reports opened.">
+
+                    Open reports
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `,
+
+
+    attendance: `
+
+        <div class="module-view attendance-grid">
+
+
+            <div class="list-card">
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <p class="kicker">
+                            Attendance control
+                        </p>
+
+                        <h3>
+                            Daily presence
+                        </h3>
+
+                    </div>
+
+                    <div class="chip">
+                        96.4%
+                    </div>
+
+                </div>
+
+
+                <div class="metric-stack">
+
+                    <div class="metric-tile">
+                        <strong>96.4%</strong>
+                        <span>
+                            Daily attendance
+                        </span>
+                    </div>
+
+                    <div class="metric-tile">
+                        <strong>18</strong>
+                        <span>
+                            Absent today
+                        </span>
+                    </div>
+
+                    <div class="metric-tile">
+                        <strong>5</strong>
+                        <span>
+                            Excused cases
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-card" style="margin-top:12px;">
+
+                    <div class="detail-head">
+
+                        <span class="kicker">
+                            Trend
+                        </span>
+
+                        <span class="detail-badge">
+                            Improving
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Weekly attendance
+                    </h3>
+
+                    <p class="detail-text">
+                        Attendance is trending positively across BSIT cohorts.
+                    </p>
+
+                    <button
+                        class="detail-action"
+                        type="button"
+                        data-toast="Attendance chart opened.">
+
+                        View chart
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="list-card">
+
+                <h4>
+                    Attendance heatmap
+                </h4>
+
+
+                <div class="metric-stack">
+
+                    <div class="metric-tile">
+                        <strong>Mon</strong>
+                        <span>96%</span>
+                    </div>
+
+                    <div class="metric-tile">
+                        <strong>Tue</strong>
+                        <span>97%</span>
+                    </div>
+
+                    <div class="metric-tile">
+                        <strong>Wed</strong>
+                        <span>95%</span>
+                    </div>
+
+                    <div class="metric-tile">
+                        <strong>Thu</strong>
+                        <span>97%</span>
+                    </div>
+
+                    <div class="metric-tile">
+                        <strong>Fri</strong>
+                        <span>96%</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `,
+
+
+    guidance: `
+
+        <div class="module-view guidance-grid">
+
+
+            <div class="list-card">
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <p class="kicker">
+                            Student services
+                        </p>
+
+                        <h3>
+                            Guidance case load
+                        </h3>
+
+                    </div>
+
+                    <div class="chip">
+                        24 open
+                    </div>
+
+                </div>
+
+
+                <ul>
+
+                    <li>
+                        Academic counseling — 10 active cases
+                    </li>
+
+                    <li>
+                        Well-being support — 7 active cases
+                    </li>
+
+                    <li>
+                        Career advising — 7 active cases
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="detail-card">
+
+                <div class="detail-head">
+
+                    <span class="kicker">
+                        Support status
+                    </span>
+
+                    <span class="detail-badge">
+                        Ready
+                    </span>
+
+                </div>
+
+                <h3>
+                    Advisor availability
+                </h3>
+
+                <p class="detail-text">
+                    Counselors are available for follow-up meetings and intervention planning.
+                </p>
+
+                <button
+                    class="detail-action"
+                    type="button"
+                    data-toast="Advisor schedule opened.">
+
+                    View schedule
+
+                </button>
+
+            </div>
+
+
+            <div class="timeline-card">
+
+                <h4>
+                    Recent interventions
+                </h4>
+
+
+                <div class="timeline-item">
+
+                    <span class="dot"></span>
+
+                    <p>
+                        Virtual counseling session completed for Grade 11 cohort.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <span class="dot"></span>
+
+                    <p>
+                        Follow-up outreach scheduled for at-risk learners.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <span class="dot"></span>
+
+                    <p>
+                        Well-being survey analysis prepared for review.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `,
+
+
+    reports: `
+
+        <div class="module-view reports-grid">
+
+
+            <div class="list-card">
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <p class="kicker">
+                            Report center
+                        </p>
+
+                        <h3>
+                            Latest executive reports
+                        </h3>
+
+                    </div>
+
+                    <div class="chip">
+                        12 ready
+                    </div>
+
+                </div>
+
+
+                <div class="report-item">
+
+                    <h4>
+                        Board review summary
+                    </h4>
+
+                    <div class="event-meta">
+
+                        <span>
+                            Due today
+                        </span>
+
+                        <span>
+                            Executive
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Final summary for Friday's board meeting with performance highlights.
+                    </p>
+
+                </div>
+
+
+                <div class="report-item">
+
+                    <h4>
+                        Enrollment trend report
+                    </h4>
+
+                    <div class="event-meta">
+
+                        <span>
+                            Due tomorrow
+                        </span>
+
+                        <span>
+                            Admissions
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Detailed report covering application pipeline and retention forecast.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="list-card">
+
+                <h4>
+                    Report status
+                </h4>
+
+                <ul>
+
+                    <li>
+                        Executive summary — complete
+                    </li>
+
+                    <li>
+                        Performance analytics — in review
+                    </li>
+
+                    <li>
+                        Compliance checklist — pending
+                    </li>
+
+                </ul>
+
+
+                <button
+                    class="detail-action"
+                    type="button"
+                    data-toast="Report center opened.">
+
+                    Open reports
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `,
+
+
+    announcements: `
+
+        <div class="module-view announcements-grid">
+
+
+            <div class="list-card">
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <p class="kicker">
+                            School news
+                        </p>
+
+                        <h3>
+                            Announcements feed
+                        </h3>
+
+                    </div>
+
+                    <div class="chip">
+                        6 live
+                    </div>
+
+                </div>
+
+
+                <div class="event-card">
+
+                    <h4>
+                        Orientation week
+                    </h4>
+
+                    <div class="event-meta">
+
+                        <span>
+                            Sept 12
+                        </span>
+
+                        <span class="event-tag">
+                            Campus
+                        </span>
+
+                    </div>
+
+                    <p>
+                        All new students are invited to the opening events and welcome sessions.
+                    </p>
+
+                </div>
+
+
+                <div class="event-card">
+
+                    <h4>
+                        Exam schedule published
+                    </h4>
+
+                    <div class="event-meta">
+
+                        <span>
+                            Sept 16
+                        </span>
+
+                        <span class="event-tag">
+                            Important
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Final exam dates have been posted for the fall semester.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="list-card">
+
+                <h4>
+                    Upcoming events
+                </h4>
+
+
+                <div class="timeline-item">
+
+                    <span class="dot"></span>
+
+                    <p>
+                        Leadership retreat planning meeting.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <span class="dot"></span>
+
+                    <p>
+                        Student council town hall.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <span class="dot"></span>
+
+                    <p>
+                        Faculty development workshop.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `
+
+};
+
+
+/* =========================================================
+   5. DOM REFERENCES
+   ========================================================= */
+
+const moduleArea =
+    document.getElementById("moduleArea");
+
+const sidebar =
+    document.getElementById("roleSidebar");
+
+const sidebarOverlay =
+    document.getElementById("sidebarOverlay");
+
+const mobileMenuBtn =
+    document.getElementById("mobileMenuBtn");
+
+const profileToggle =
+    document.getElementById("profileToggle");
+
+const profileMenu =
+    document.getElementById("profileMenu");
+
+const editProfileBtn =
+    document.getElementById("editProfileBtn");
+
+const profileLogoutBtn =
+    document.getElementById("profileLogoutBtn");
+
+const profileModal =
+    document.getElementById("profileModal");
+
+const profileModalName =
+    document.getElementById("profileModalName");
+
+const profileModalSave =
+    document.getElementById("profileModalSave");
+
+const profileModalCancel =
+    document.getElementById("profileModalCancel");
+
+const profileModalClose =
+    document.getElementById("profileModalClose");
+
+const themeToggle =
+    document.getElementById("themeToggle");
+
+const themeToggleText =
+    document.getElementById("themeToggleText");
+
+const sidebarThemeToggle =
+    document.getElementById("sidebarThemeToggle");
+
+const sidebarThemeText =
+    document.getElementById("sidebarThemeText");
+
+const profileNameEl =
+    document.getElementById("profileName");
+
+const previewName =
+    document.getElementById("previewName");
+
+const profileInitials =
+    document.getElementById("profileInitials");
+
+const notificationBtn =
+    document.getElementById("notificationBtn");
+
+const notificationPanel =
+    document.getElementById("notificationPanel");
+
+const dashboardSearch =
+    document.getElementById("dashboardSearch");
+
+const searchButton =
+    document.getElementById("searchButton");
+
+const searchResults =
+    document.getElementById("searchResults");
+
+const toastContainer =
+    document.getElementById("toastContainer");
+
+
+/* =========================================================
+   6. PROFILE SYSTEM
+   ========================================================= */
+
+function loadProfileName() {
+
+    /* Always use the logged-in account on first load.
+       A saved profile name is only used after the user explicitly
+       edits the profile, preventing an old/stale name from appearing. */
+    const edited =
+        localStorage.getItem("principal-profile-edited") === "true";
+
+    const saved = localStorage.getItem("principal-profile-name");
+
+    if (edited && saved && saved.trim()) {
+        return saved.trim();
+    }
+
+    return accountName;
+
+}
+
+
+function getInitials(name) {
+
+    const words =
+        name
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+
+    if (!words.length) {
+        return "JD";
+    }
+
+    return words
+        .slice(0, 2)
+        .map(word => word.charAt(0).toUpperCase())
+        .join("");
+
+}
+
+
+function setProfileName(name) {
+
+    const cleanName =
+        name.trim() || accountName || "President";
+
+    profileNameEl.textContent =
+        cleanName;
+
+    previewName.textContent =
+        cleanName;
+
+    profileInitials.textContent =
+        getInitials(cleanName);
+
+    localStorage.setItem(
+        "principal-profile-name",
+        cleanName
+    );
+
+    /* Keep the active session account synchronized as well. */
+    if (session && typeof session === "object") {
+        session.name = cleanName;
+        session.displayName = cleanName;
+        localStorage.setItem(
+            SESSION_KEY,
+            JSON.stringify(session)
+        );
+    }
+
+}
+
+
+function closeProfileMenu() {
+    profileMenu.hidden = true;
+    profileToggle.setAttribute("aria-expanded", "false");
+}
+
+function toggleProfileMenu() {
+    const shouldOpen = profileMenu.hidden;
+    profileMenu.hidden = !shouldOpen;
+    profileToggle.setAttribute("aria-expanded", String(shouldOpen));
+}
+
+function openProfileModal() {
+    closeProfileMenu();
+    profileModal.hidden = false;
+    document.body.classList.add("modal-open");
+    profileModalName.value = profileNameEl.textContent.trim();
+    requestAnimationFrame(() => {
+        profileModalName.focus();
+        profileModalName.select();
+    });
+}
+
+function closeProfileModal() {
+    profileModal.hidden = true;
+    document.body.classList.remove("modal-open");
+}
+
+profileToggle.addEventListener("click", event => {
+    if (event.target.closest(".profile-menu")) return;
+    event.stopPropagation();
+    toggleProfileMenu();
+});
+
+profileToggle.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleProfileMenu();
+    }
+});
+
+profileMenu.addEventListener("click", event => {
+    event.stopPropagation();
+});
+
+editProfileBtn.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
+    openProfileModal();
+});
+
+function saveProfile() {
+    const name = profileModalName.value.trim();
+    if (!name) {
+        showToast("Profile update", "Please enter a valid name.", "warning");
+        profileModalName.focus();
+        return;
+    }
+    localStorage.setItem("principal-profile-edited", "true");
+    setProfileName(name);
+    closeProfileModal();
+    showToast("Profile updated", "Your profile name has been saved.");
+}
+
+profileModalSave.addEventListener("click", saveProfile);
+profileModalCancel.addEventListener("click", closeProfileModal);
+profileModalClose.addEventListener("click", closeProfileModal);
+
+profileModalName.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        saveProfile();
+    }
+    if (event.key === "Escape") closeProfileModal();
+});
+
+profileModal.addEventListener("click", event => {
+    if (event.target.hasAttribute("data-profile-close")) {
+        closeProfileModal();
+    }
+});
+
+function logoutPresident() {
+    localStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem("principal-profile-edited");
+    localStorage.removeItem("principal-profile-name");
+    window.location.replace("index.html");
+}
+
+profileLogoutBtn.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
+    logoutPresident();
+});
+
+
+/* =========================================================
+   7. APPEARANCE
+   ========================================================= */
+const THEME_KEY = "rise-principal-theme";
+
+function applyPortalTheme(theme) {
+    const dark = theme === "dark";
+    document.body.classList.toggle("dark-mode", dark);
+    localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+    themeToggleText.textContent = dark ? "Light mode" : "Dark mode";
+    sidebarThemeText.textContent = dark ? "Light mode" : "Dark mode";
+    themeToggle.setAttribute(
+        "aria-label",
+        dark ? "Switch to light mode" : "Switch to dark mode"
+    );
+    sidebarThemeToggle.setAttribute(
+        "aria-label",
+        dark ? "Switch to light mode" : "Switch to dark mode"
+    );
+}
+
+applyPortalTheme(localStorage.getItem(THEME_KEY) || "dark");
+
+themeToggle.addEventListener("click", () => {
+    applyPortalTheme(
+        document.body.classList.contains("dark-mode") ? "light" : "dark"
+    );
+});
+
+sidebarThemeToggle.addEventListener("click", () => {
+    applyPortalTheme(
+        document.body.classList.contains("dark-mode") ? "light" : "dark"
+    );
+});
+
+
+/* =========================================================
+   8. NOTIFICATIONS
+   ========================================================= */
+
+notificationBtn.addEventListener(
+    "click",
+    event => {
+
+        event.stopPropagation();
+
+        const opening =
+            notificationPanel.hidden;
+
+        notificationPanel.hidden =
+            !opening;
+
+        notificationBtn.setAttribute(
+            "aria-expanded",
+            String(opening)
+        );
+
+    }
+);
+
+
+notificationPanel.addEventListener(
+    "click",
+    event => {
+
+        event.stopPropagation();
+
+    }
+);
+
+
+/* =========================================================
+   9. MOBILE SIDEBAR
+   ========================================================= */
+
+function openMobileSidebar() {
+
+    sidebar.classList.add(
+        "mobile-open"
+    );
+
+    sidebarOverlay.classList.add(
+        "active"
+    );
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+function closeMobileSidebar() {
+
+    sidebar.classList.remove(
+        "mobile-open"
+    );
+
+    sidebarOverlay.classList.remove(
+        "active"
+    );
+
+    document.body.style.overflow =
+        "";
+
+}
+
+
+mobileMenuBtn.addEventListener(
+    "click",
+    openMobileSidebar
+);
+
+
+sidebarOverlay.addEventListener(
+    "click",
+    closeMobileSidebar
+);
+
+
+/* =========================================================
+   10. TOAST SYSTEM
+   ========================================================= */
+
+function showToast(
+    title,
+    message,
+    type = "success"
+) {
+
+    const toast =
+        document.createElement("div");
+
+    toast.className =
+        "toast";
+
+    const icon =
+        type === "warning"
+            ? "!"
+            : type === "danger"
+                ? "×"
+                : "✓";
+
+    toast.innerHTML = `
+
+        <div class="toast-icon">
+            ${icon}
+        </div>
+
+        <div>
+
+            <strong>
+                ${escapeHtml(title)}
+            </strong>
+
+            <p>
+                ${escapeHtml(message)}
+            </p>
+
+        </div>
+
+    `;
+
+    toastContainer.appendChild(toast);
+
+    setTimeout(
+        () => {
+
+            toast.classList.add(
+                "hide"
+            );
+
+            setTimeout(
+                () => toast.remove(),
+                300
+            );
+
+        },
+        3200
+    );
+
+}
+
+
+/* =========================================================
+   11. HTML ESCAPING
+   ========================================================= */
+
+function escapeHtml(value) {
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =========================================================
+   12. MODULE RENDERING
+   ========================================================= */
+
+function renderModuleLayout(
+    moduleKey
+) {
+
+    moduleArea.innerHTML =
+        moduleLayouts[moduleKey] ||
+        moduleLayouts.students;
+
+    attachDynamicButtons();
+
+}
+
+
+function updateDashboard(
+    moduleKey,
+    shouldScroll = false
+) {
+
+    const data =
+        moduleData[moduleKey];
+
+    if (!data) {
+        return;
+    }
+
+
+    document.getElementById(
+        "panelTitle"
+    ).textContent =
+        `${data.title} overview`;
+
+
+    document.getElementById(
+        "panelText"
+    ).textContent =
+        data.text;
+
+
+    document.getElementById(
+        "metricMain"
+    ).textContent =
+        data.main;
+
+
+    document.getElementById(
+        "metricTrend"
+    ).textContent =
+        data.trend;
+
+
+    document.getElementById(
+        "metricGoal"
+    ).textContent =
+        data.goal;
+
+
+    const panelRing =
+        document.getElementById(
+            "panelRing"
+        );
+
+    panelRing.textContent =
+        data.ring;
+
+    panelRing.dataset.ringLabel =
+        data.title;
+
+
+    document.getElementById(
+        "panelNote"
+    ).textContent =
+        data.note;
+
+
+    document.getElementById(
+        "summaryTitle"
+    ).textContent =
+        data.summaryTitle;
+
+
+    document.getElementById(
+        "summaryText"
+    ).textContent =
+        data.summaryText;
+
+
+    document.getElementById(
+        "summaryPill"
+    ).textContent =
+        data.pill;
+
+
+    renderModuleLayout(
+        moduleKey
+    );
+
+
+    document
+        .querySelectorAll(
+            ".sidebar-link[data-module]"
+        )
+        .forEach(button => {
+
+            const active =
+                button.dataset.module ===
+                moduleKey;
+
+            button.classList.toggle(
+                "active",
+                active
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+
+        });
+
+
+    localStorage.setItem(
+        "principal-last-module",
+        moduleKey
+    );
+
+
+    if (shouldScroll) {
+
+        moduleArea.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }
+
+
+    closeMobileSidebar();
+
+}
+
+
+/* =========================================================
+   13. SIDEBAR NAVIGATION
+   ========================================================= */
+
+document
+    .querySelectorAll(
+        ".sidebar-link[data-module]"
+    )
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                updateDashboard(
+                    button.dataset.module,
+                    true
+                );
+
+            }
+        );
+
+    });
+
+
+/* =========================================================
+   14. HERO NAVIGATION
+   ========================================================= */
+
+document
+    .querySelectorAll(
+        "[data-module-jump]"
+    )
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                updateDashboard(
+                    button.dataset.moduleJump,
+                    true
+                );
+
+            }
+        );
+
+    });
+
+
+/* =========================================================
+   15. DYNAMIC BUTTONS
+   ========================================================= */
+
+function attachDynamicButtons() {
+
+    document
+        .querySelectorAll(
+            "[data-toast]"
+        )
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    showToast(
+                        "Dashboard action",
+                        button.dataset.toast
+                    );
+
+                }
+            );
+
+        });
+
+}
+
+
+/* =========================================================
+   16. LIVE DATE
+   ========================================================= */
+
+function updateDashboardDate() {
+
+    const formattedDate =
+        new Intl.DateTimeFormat(
+            "en",
+            {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+                year: "numeric"
+            }
+        ).format(
+            new Date()
+        );
+
+
+    document.getElementById(
+        "dashboardDate"
+    ).textContent =
+        `Live overview · ${formattedDate}`;
+
+}
+
+
+updateDashboardDate();
+
+
+/* =========================================================
+   17. SEARCH INDEX
+   ========================================================= */
+
+const searchIndex = [
+
+    {
+        title: "Students",
+        description:
+            "Student population, growth and retention",
+        module: "students",
+        icon: "ST"
+    },
+
+    {
+        title: "Faculty",
+        description:
+            "Staffing and instructional readiness",
+        module: "faculty",
+        icon: "FC"
+    },
+
+    {
+        title: "Enrollment",
+        description:
+            "Admissions, retention and capacity",
+        module: "enrollment",
+        icon: "EN"
+    },
+
+    {
+        title: "Academic Programs",
+        description:
+            "Academic program portfolio",
+        module: "programs",
+        icon: "PR"
+    },
+
+    {
+        title: "Academic Records",
+        description:
+            "GPA and achievement records",
+        module: "academic-records",
+        icon: "AC"
+    },
+
+    {
+        title: "Attendance",
+        description:
+            "Daily attendance and trends",
+        module: "attendance",
+        icon: "AT"
+    },
+
+    {
+        title: "Finance",
+        description:
+            "Budget utilization and collections",
+        module: "finance",
+        icon: "FN"
+    },
+
+    {
+        title: "Guidance",
+        description:
+            "Student support and interventions",
+        module: "guidance",
+        icon: "GD"
+    },
+
+    {
+        title: "School Reports",
+        description:
+            "Executive and leadership reports",
+        module: "reports",
+        icon: "RP"
+    },
+
+    {
+        title: "Announcements",
+        description:
+            "School news and upcoming events",
+        module: "announcements",
+        icon: "AN"
+    }
+
+];
+
+
+/* =========================================================
+   18. SEARCH
+   ========================================================= */
+
+function performSearch() {
+
+    const query =
+        dashboardSearch.value
+            .trim()
+            .toLowerCase();
+
+
+    if (!query) {
+
+        searchResults.hidden =
+            true;
+
+        return;
+
+    }
+
+
+    const matches =
+        searchIndex.filter(item => {
+
+            return (
+                item.title
+                    .toLowerCase()
+                    .includes(query) ||
+
+                item.description
+                    .toLowerCase()
+                    .includes(query)
+            );
+
+        });
+
+
+    if (!matches.length) {
+
+        searchResults.innerHTML = `
+
+            <div class="search-result">
+
+                <div class="search-result-icon">
+                    ?
+                </div>
+
+                <div>
+
+                    <strong>
+                        No results found
+                    </strong>
+
+                    <span>
+                        Try searching for students, enrollment, reports, or faculty.
+                    </span>
+
+                </div>
+
+            </div>
+
+        `;
+
+        searchResults.hidden =
+            false;
+
+        return;
+
+    }
+
+
+    searchResults.innerHTML =
+        matches
+            .slice(0, 6)
+            .map(item => `
+
+                <button
+                    class="search-result"
+                    type="button"
+                    data-search-module="${item.module}">
+
+                    <div class="search-result-icon">
+                        ${item.icon}
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            ${escapeHtml(item.title)}
+                        </strong>
+
+                        <span>
+                            ${escapeHtml(item.description)}
+                        </span>
+
+                    </div>
+
+                </button>
+
+            `)
+            .join("");
+
+
+    searchResults.hidden =
+        false;
+
+
+    searchResults
+        .querySelectorAll(
+            "[data-search-module]"
+        )
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    updateDashboard(
+                        button.dataset.searchModule,
+                        true
+                    );
+
+                    dashboardSearch.value =
+                        "";
+
+                    searchResults.hidden =
+                        true;
+
+                }
+            );
+
+        });
+
+}
+
+
+dashboardSearch.addEventListener(
+    "input",
+    performSearch
+);
+
+
+dashboardSearch.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            performSearch();
+
+        }
+
+        if (event.key === "Escape") {
+
+            searchResults.hidden =
+                true;
+
+            dashboardSearch.blur();
+
+        }
+
+    }
+);
+
+
+searchButton.addEventListener(
+    "click",
+    performSearch
+);
+
+
+/* =========================================================
+   19. GLOBAL CLICK HANDLER
+   ========================================================= */
+
+document.addEventListener(
+    "click",
+    event => {
+
+        if (
+            !profileToggle.contains(
+                event.target
+            )
+        ) {
+
+            closeProfileMenu();
+
+        }
+
+
+        if (
+            !event.target.closest(
+                ".notif-wrapper"
+            )
+        ) {
+
+            notificationPanel.hidden =
+                true;
+
+            notificationBtn.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+
+        if (
+            !event.target.closest(
+                ".search-wrapper"
+            )
+        ) {
+
+            searchResults.hidden =
+                true;
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   20. ESCAPE HANDLER
+   ========================================================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            (event.ctrlKey || event.metaKey) &&
+            event.key.toLowerCase() === "k"
+        ) {
+
+            event.preventDefault();
+
+            dashboardSearch.focus();
+
+        }
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closeProfileMenu();
+
+            notificationPanel.hidden =
+                true;
+
+            searchResults.hidden =
+                true;
+
+            closeMobileSidebar();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   21. INITIALIZE PROFILE
+   ========================================================= */
+
+setProfileName(
+    loadProfileName()
+);
+
+
+/* =========================================================
+   22. RESTORE LAST MODULE
+   ========================================================= */
+
+const savedModule =
+    localStorage.getItem(
+        "principal-last-module"
+    );
+
+
+const initialModule =
+    savedModule &&
+    moduleData[savedModule]
+        ? savedModule
+        : "students";
+
+
+updateDashboard(
+    initialModule,
+    false
+);
+
+
+/* =========================================================
+   23. LOADING SCREEN
+   ========================================================= */
+
+/*
+ * Do not wait for every image/font/resource to finish loading.
+ * The previous window.load + timeout combination made the portal
+ * feel unnecessarily slow, especially when logo.png was delayed.
+ * Reveal the application as soon as the DOM is ready, with a
+ * small safety fallback so the loader can never get stuck.
+ */
+function hideAppLoader() {
+    const loader = document.getElementById("appLoader");
+    if (loader) loader.classList.add("hidden");
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+        requestAnimationFrame(hideAppLoader);
+    }, { once: true });
+} else {
+    requestAnimationFrame(hideAppLoader);
+}
+
+setTimeout(hideAppLoader, 1200);
+
+
+/* =========================================================
+   24. RESPONSIVE SIDEBAR CLEANUP
+   ========================================================= */
+
+window.addEventListener(
+    "resize",
+    () => {
+
+        if (
+            window.innerWidth > 980
+        ) {
+
+            closeMobileSidebar();
+
+        }
+
+    }
+);
+
+</script>
+
+
+
+</body>
+</html>

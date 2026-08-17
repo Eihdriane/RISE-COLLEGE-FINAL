@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RISE School College | Guidance Portal</title>
+  <link rel="stylesheet" href="role-dashboard.css">
+  <style>
+    :root { --navy:#0b2b4b; --blue:#1f4e7a; --gray:#f3f5f7; --accent:#3b82f6; --shadow:0 18px 46px rgba(11,43,75,.12); }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:Inter,system-ui,Arial; background:linear-gradient(135deg,#f7f9fc,#eef3f6); color:var(--navy); }
+    .shell { max-width: 1280px; margin: 0 auto; padding: 22px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; background:linear-gradient(135deg,var(--navy),var(--blue)); color:white; padding:18px 22px; border-radius:18px; box-shadow:var(--shadow); }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .brand img { width:54px; height:54px; border-radius:14px; object-fit:cover; }
+    .btn { border:0; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700; }
+    .btn.logout { background:white; color:var(--navy); }
+    .card { background:white; border-radius:18px; padding:20px; box-shadow:var(--shadow); margin-top:18px; }
+    .kicker { color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .muted { color:#64748b; }
+    .grid { display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .mini { padding: 14px; border-radius: 14px; background: var(--gray); border: 1px solid rgba(11,43,75,.06); }
+  </style>
+</head>
+<body>
+  <div class="role-shell">
+    <aside class="role-sidebar">
+      <div class="sidebar-brand">
+        <img src="logo.png" alt="RISE School College logo" />
+        <div>
+          <h3>RISE SIS</h3>
+          <p>Guidance Portal</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link active" href="guidance.html">Guidance</a>
+        <a class="sidebar-link" href="student.html">Student</a>
+      </nav>
+      <button class="sidebar-logout">Logout</button>
+    </aside>
+
+    <main class="role-main">
+      <div class="shell">
+        <header class="topbar">
+      <div class="brand">
+        <img src="logo.png" alt="RISE School College logo" />
+        <div>
+          <h1>RISE School College</h1>
+          <p>Guidance Dashboard</p>
+        </div>
+      </div>
+      <button id="logoutBtn" class="btn logout">Logout</button>
+    </header>
+
+    <nav class="role-nav">
+      <div class="brand">
+        <img src="logo.png" alt="RISE School College logo" />
+        <span>RISE Guidance</span>
+      </div>
+      <div class="links">
+        <a href="guidance.html">Guidance</a>
+        <a href="student.html">Student</a>
+      </div>
+    </nav>
+
+    <section class="card">
+      <div class="kicker">Student Support</div>
+      <h2>Guidance dashboard</h2>
+      <p class="muted">Manage student profiles, counseling records, appointments, interventions, behavioral incidents, and guidance reports.</p>
+      <div class="grid">
+        <div class="mini"><strong>Student Profiles</strong><div class="muted">Student support overview</div></div>
+        <div class="mini"><strong>Counseling Records</strong><div class="muted">Counseling history</div></div>
+        <div class="mini"><strong>Appointments</strong><div class="muted">Upcoming sessions</div></div>
+        <div class="mini"><strong>Interventions</strong><div class="muted">Support actions</div></div>
+        <div class="mini"><strong>Behavioral / Incident Records</strong><div class="muted">Case tracking</div></div>
+        <div class="mini"><strong>Guidance Reports</strong><div class="muted">Summary reports</div></div>
+      </div>
+    </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const SESSION_KEY = "student-portal-session";
+    function getSession(){ try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch(e){ return null; } }
+    const session = getSession();
+    if (!session || session.role !== "guidance-counselor") {
+      location.href = "index.html";
+    }
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(SESSION_KEY);
+      location.href = "index.html";
+    });
+  </script>
+<script src="role-dashboard-runtime.js"></script><script src="role-page-configs.js"></script>
+</body>
+</html>

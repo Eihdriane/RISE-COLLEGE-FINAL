@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RISE School College SIS | Student Profile</title>
+  <style>
+  /* ===========================
+     PEAKTORIAL — Enhanced theme
+     Palette preserved from your brief
+     =========================== */
+  :root{
+    --primary: #7b1e2a;
+    --primary-2: #b13947;
+    --accent: #1f4e7a;
+    --navy: #0b2b4b;
+    --bg-1: #f4f7fa;
+    --bg-2: #eef3f6;
+    --card-white: rgba(255,255,255,0.86);
+    --muted: #6f7a86;
+    --text: #0b2b4b;
+    --glass: rgba(255,255,255,0.5);
+    --radius: 16px;
+    --shadow-soft: 0 12px 36px rgba(11,43,75,.08);
+    --shadow-strong: 0 18px 56px rgba(11,43,75,.12);
+    --ease: cubic-bezier(.2,.9,.2,1);
+    --fast: .18s var(--ease);
+    --medium: .36s var(--ease);
+    --success: #29a66a;
+  }
+
+  /* Reset */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(600px 260px at 8% 10%, rgba(123,30,42,.04), transparent 10%),
+      radial-gradient(500px 240px at 92% 86%, rgba(31,78,122,.04), transparent 10%),
+      linear-gradient(180deg,var(--bg-1),var(--bg-2));
+    overflow-y:auto;
+    min-height:100vh;
+    -webkit-font-variant-ligatures: contextual;
+    font-variant-ligatures: contextual;
+    position:relative;
+  }
+
+  /* subtle animated sheen layer */
+  body::after{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background: linear-gradient(120deg, rgba(255,255,255,.00) 0%, rgba(255,255,255,.02) 20%, rgba(255,255,255,.00) 40%);
+    mix-blend-mode:overlay;
+    transform: translateY(-10%);
+    animation: shimmer 12s linear infinite alternate;
+  }
+  @keyframes shimmer { to { transform: translateY(8%); } }
+
+  /* page container */
+  .page-wrapper{
+    max-width:1240px; margin:28px auto; padding:20px; display:grid; grid-template-columns:320px 1fr; gap:28px; position:relative; z-index:1;
+  }
+
+  /* Topbar (glass + gradient) */
+  header.topbar{
+    position:sticky; top:14px; z-index:50; margin:0 auto; width:calc(100% - 40px);
+    height:88px; display:flex; align-items:center; justify-content:space-between; gap:18px;
+    padding:10px 20px;
+    border-radius:20px;
+    background: linear-gradient(135deg, rgba(11,43,75,0.95), rgba(31,78,122,0.96));
+    box-shadow: var(--shadow-strong);
+    border:1px solid rgba(255,255,255,.06);
+    backdrop-filter: blur(6px) saturate(1.06);
+  }
+  .brand{ display:flex; gap:14px; align-items:center; }
+  .brand-badge{
+    width:56px; height:56px; border-radius:12px; display:grid; place-items:center; color:white;
+    font-weight:900; font-size:18px;
+    background: linear-gradient(135deg,var(--primary),var(--primary-2));
+    box-shadow: 0 12px 36px rgba(123,30,42,.18);
+  }
+  .brand h1{ font-size:18px; color:#fff; margin:0; letter-spacing:1px }
+  .brand small{ color:rgba(255,255,255,.9); display:block; font-size:12px; margin-top:2px }
+
+  .topbar-controls{ display:flex; gap:12px; align-items:center; }
+  #schoolSelect{
+    appearance:none; -webkit-appearance:none; -moz-appearance:none;
+    padding:10px 12px; border-radius:12px; border:0; min-width:220px; font-weight:800;
+    color:#fff; background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    box-shadow: inset 0 -1px 0 rgba(11,43,75,.06);
+    outline: none; cursor:pointer;
+  }
+  /* small chevron using pseudo */
+  #schoolSelect::after{ content:"▾"; }
+
+  .header-right{ display:flex; gap:12px; align-items:center; }
+  .user-card{ display:flex; gap:12px; align-items:center; }
+  .avatar{
+    width:48px; height:48px; border-radius:999px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:16px;
+    background: linear-gradient(135deg,var(--accent),var(--navy)); box-shadow:0 8px 26px rgba(31,78,122,.12); overflow:hidden;
+    border:2px solid rgba(255,255,255,.06);
+  }
+  .user-info strong{ color:#fff; display:block; font-size:14px; }
+  .user-info small{ color:rgba(255,255,255,.88); font-size:12px; }
+
+  .logout-btn{
+    padding:10px 16px; border-radius:12px; border:0; font-weight:900; cursor:pointer; color:#fff;
+    background: linear-gradient(90deg,var(--primary),var(--primary-2)); box-shadow: 0 12px 36px rgba(123,30,42,.16);
+    transition: transform var(--fast), box-shadow var(--fast);
+  }
+  .logout-btn:hover{ transform:translateY(-3px); box-shadow: 0 22px 52px rgba(123,30,42,.18); }
+
+  /* Sidebar */
+  .sidebar{ display:flex; flex-direction:column; gap:18px; align-items:stretch; }
+  .profile-card{
+    padding:20px; border-radius:18px; position:relative; overflow:hidden; background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.78));
+    box-shadow: var(--shadow-soft); border:1px solid rgba(11,43,75,.04);
+  }
+  .profile-card::before{
+    content:""; position:absolute; inset:auto 0 0 0; height:60%; background: linear-gradient(180deg, rgba(123,30,42,.02), transparent);
+    pointer-events:none;
+  }
+  .profile-picture{
+    width:120px; height:120px; margin:0 auto 8px; border-radius:999px; display:grid; place-items:center; font-weight:900; font-size:40px;
+    color:#fff; background: linear-gradient(135deg,var(--navy),var(--accent)); box-shadow: 0 14px 44px rgba(11,43,75,.08);
+    overflow:hidden;
+  }
+  .profile-card h3{ text-align:center; margin:8px 0 4px; font-size:18px }
+  .profile-card p{ text-align:center; margin:0; color:var(--muted); font-size:13px }
+
+  /* Stats (with gradient accents) */
+  .stats{ display:flex; flex-direction:column; gap:12px; }
+  .stat{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px; border-radius:12px;
+    background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.82));
+    box-shadow: var(--shadow-soft); border:1px solid rgba(11,43,75,.04);
+    position:relative; overflow:hidden;
+  }
+  .stat::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:6px;
+    background: linear-gradient(180deg,var(--primary-2),var(--accent));
+    border-radius:6px 0 0 6px; transform: translateX(0); opacity:.98;
+  }
+  .stat .left{ margin-left:12px; display:flex; flex-direction:column; gap:6px; }
+  .stat .label{ font-size:12px; color:var(--muted); font-weight:800; letter-spacing:.6px }
+  .stat .value{ font-size:18px; font-weight:900; color:var(--primary-2) }
+  .stat .meta{ font-size:12px; color:var(--muted) }
+
+  /* Content area */
+  .content-area{ display:flex; flex-direction:column; gap:18px; }
+
+  /* Hero card - stronger gradients and layered */
+  .hero{
+    display:flex; align-items:center; justify-content:space-between; gap:20px; padding:24px; border-radius:18px;
+    background: linear-gradient(135deg, rgba(11,43,75,0.95), rgba(31,78,122,0.95));
+    color:#fff; box-shadow: var(--shadow-strong);
+    border:1px solid rgba(255,255,255,.04);
+  }
+  .hero small{ display:block; font-weight:900; letter-spacing:1.4px; color:rgba(255,255,255,.95); font-size:12px }
+  .hero h2{ margin:8px 0 0; font-size:28px }
+  .hero p{ margin:10px 0 0; max-width:720px; color:rgba(255,255,255,.92); font-size:14px }
+
+  .hero-summary{
+    min-width:220px; background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(255,255,255,.95)); color:var(--text);
+    padding:14px; border-radius:12px; text-align:center; box-shadow: var(--shadow-soft);
+    border-left:6px solid var(--primary-2);
+  }
+  .hero-summary small{ color:var(--muted); display:block }
+  .hero-summary strong{ display:block; margin-top:6px; font-size:18px; color:var(--primary) }
+
+  /* animated progress with glossy overlay */
+  .progress-wrap{ margin-top:12px; height:10px; background:linear-gradient(180deg,#f1f4f7,#eef3f9); border-radius:999px; overflow:hidden; position:relative; }
+  .progress-wrap .bar{ height:100%; width:28%; background: linear-gradient(90deg,var(--primary),var(--primary-2)); transition:width .6s var(--ease); }
+  .progress-wrap .gloss{ position:absolute; left:0; top:0; height:100%; width:100%; background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.0)); mix-blend-mode: overlay; pointer-events:none; }
+
+  /* Form card — upgraded glassy finish and gradients */
+  .form-card{
+    padding:20px; border-radius:16px; position:relative; overflow:visible;
+    background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.9));
+    box-shadow: var(--shadow-strong); border:1px solid rgba(11,43,75,.04);
+  }
+  .form-header small{ color:var(--primary-2); font-weight:900; letter-spacing:1.4px; font-size:11px; display:block }
+  .form-header h2{ margin:8px 0 0; color:var(--text); font-size:20px }
+  .form-header p{ margin-top:8px; color:var(--muted); font-size:13px }
+
+  /* Section header with gradient rule */
+  .section{ margin-top:18px; padding:16px; border-radius:12px; background: linear-gradient(180deg, rgba(250,251,253,.98), rgba(255,255,255,.98)); position:relative; overflow:hidden; border-left:6px solid rgba(123,30,42,.06); }
+  .section h3{ margin:0 0 12px; font-size:16px; display:flex; align-items:center; gap:12px; color:var(--navy); }
+  .section h3::after{ content:""; flex:1; height:2px; margin-left:14px; background: linear-gradient(90deg,var(--primary),var(--primary-2)); border-radius:2px; opacity:.12 }
+
+  .grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:12px; }
+  .col-2{ grid-column: span 2 }
+  .col-4{ grid-column: 1 / -1 }
+
+  label{ display:flex; flex-direction:column; gap:8px; font-weight:800; color:var(--navy); font-size:13px }
+  label .req{ color:var(--primary); font-weight:900; font-size:12px }
+
+  /* Input treatments with gradient focus ring */
+  input, select, textarea{
+    padding:12px 14px; border-radius:12px; border:1px solid rgba(11,43,75,.06); background:linear-gradient(180deg,#fff,#fbfdff);
+    font-size:14px; color:var(--text); outline:none; transition: box-shadow .22s var(--ease), border-color .22s var(--ease), transform .12s ease;
+    box-shadow: 0 6px 20px rgba(11,43,75,.03);
+  }
+  textarea{ min-height:120px; resize:vertical }
+  input::placeholder, textarea::placeholder{ color:#9aa6b1 }
+
+  input:focus, select:focus, textarea:focus{
+    border-color: rgba(123,30,42,.18);
+    box-shadow:
+      0 10px 40px rgba(11,43,75,.07),
+      0 0 0 6px rgba(177,57,71,.06);
+    transform: translateY(-1px);
+  }
+
+  /* Buttons */
+  .form-actions{ display:flex; gap:12px; justify-content:flex-end; margin-top:16px }
+  .btn-primary{
+    background: linear-gradient(90deg,var(--primary),var(--primary-2)); color:#fff; border:0; padding:12px 18px; border-radius:12px; font-weight:900; cursor:pointer;
+    box-shadow: 0 14px 40px rgba(123,30,42,.14); transition: transform .14s var(--ease), box-shadow .14s var(--ease);
+  }
+  .btn-primary:hover{ transform: translateY(-4px); box-shadow: 0 26px 64px rgba(123,30,42,.16); }
+  .btn-secondary{
+    background: linear-gradient(180deg,#fff,#fbfdff); border:1px solid rgba(11,43,75,.06); padding:10px 14px; border-radius:12px; font-weight:800; cursor:pointer;
+  }
+
+  /* Notice */
+  .notice{ display:none; align-items:center; gap:10px; margin-top:14px; padding:12px 14px; border-radius:12px; background: linear-gradient(90deg, rgba(123,30,42,.06), rgba(31,78,122,.03)); border-left:6px solid var(--primary-2); color:var(--text); font-weight:800; }
+  .notice.show{ display:flex; opacity:1; transition: opacity .18s ease }
+
+  /* Responsive */
+  @media (max-width:1100px){
+    .page-wrapper{ grid-template-columns: 1fr; padding:18px }
+    .grid{ grid-template-columns: repeat(2,1fr) }
+    .col-2{ grid-column:auto }
+    .hero{ flex-direction:column; align-items:flex-start }
+    .hero-summary{ width:100%; margin-top:12px }
+  }
+  @media (max-width:680px){
+    .grid{ grid-template-columns: 1fr }
+    header.topbar{ height:auto; padding:14px; border-radius:14px }
+    .brand-badge{ width:48px; height:48px }
+    #schoolSelect { min-width:160px }
+  }
+  .student-nav{display:grid;gap:7px;margin-top:18px}
+  .student-link{width:100%;padding:10px 12px;border:0;border-radius:10px;background:rgba(31,78,122,.08);color:var(--navy);font:700 13px Inter,system-ui,Arial;text-align:left;cursor:pointer}
+  .student-link:hover,.student-link.active{background:var(--accent);color:#fff}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div class="brand">
+      <div class="brand-badge" style="overflow:hidden;padding:0;background:linear-gradient(135deg,var(--primary),var(--accent));">
+        <img src="logo.png" alt="RISE School College logo" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </div>
+      <div>
+        <h1>RISE SCHOOL COLLEGE</h1>
+        <small>Student Information System</small>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <select id="schoolSelect" aria-label="Select school"></select>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <div class="user-card">
+      <div id="avatar" class="avatar">S</div>
+      <div class="user-info">
+        <strong id="studentEmail">Student</strong>
+        <small id="studentRole">Student Account</small>
+      </div>
+    </div>
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+  </div>
+</header>
+
+<main class="page-wrapper">
+
+  <aside class="sidebar">
+
+    <div class="profile-card">
+      <div id="profilePicture" class="profile-picture">S</div>
+      <h3 id="studentEmailSide">Student</h3>
+      <p class="muted" id="schoolLabel">School</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="left">
+          <span class="label">Total Records</span>
+          <span class="value" id="recordCount">0</span>
+        </div>
+        <div class="meta muted">All entries stored locally</div>
+      </div>
+
+      <div class="stat">
+        <div class="left">
+          <span class="label">Record Status</span>
+          <span class="value" id="recordStatus">Draft</span>
+        </div>
+        <div class="meta muted">Saved / Unsaved</div>
+      </div>
+
+      <div class="stat">
+        <div class="left">
+          <span class="label">Last Saved</span>
+          <span class="value" id="lastSaved">Not Yet</span>
+        </div>
+        <div class="meta muted">Timestamp</div>
+      </div>
+    </div>
+
+    <nav class="student-nav" aria-label="Student portal">
+      <button class="student-link active" data-student-target="formTop">My Profile</button>
+      <button class="student-link" data-student-target="academicInfo">My Subjects</button>
+      <button class="student-link" data-student-target="schoolInfo">My Schedule</button>
+      <button class="student-link" data-student-target="academicInfo">My Grades</button>
+      <button class="student-link" data-student-target="academicInfo">My Attendance</button>
+      <button class="student-link" data-student-target="guardianInfo">Announcements</button>
+      <button class="student-link" data-student-target="guardianInfo">Documents</button>
+    </nav>
+
+  </aside>
+
+  <section class="content-area">
+
+    <div class="hero">
+      <div style="max-width:72%">
+        <small>STUDENT DASHBOARD</small>
+        <h2>Student Profile</h2>
+        <p>Complete and maintain student profiles scoped to the selected school. PEAKTORIAL workflows will use this data for pictorial & ID services (local demo storage).</p>
+      </div>
+
+      <div class="hero-summary">
+        <small>Current Status</small>
+        <strong id="currentStatus">Active Student</strong>
+        <div class="progress-wrap" style="margin-top:12px">
+          <div id="progressBar" class="bar" style="width:28%"></div>
+          <div class="gloss"></div>
+        </div>
+        <div style="margin-top:10px;font-size:13px;color:var(--muted)">Profile completeness — required fields only.</div>
+      </div>
+    </div>
+
+    <div class="form-card" id="formTop">
+      <div class="form-header">
+        <small>STUDENT RECORD</small>
+        <h2>Student Information Form</h2>
+        <p class="muted">Fill in required fields. Data is saved locally to the selected school's storage namespace.</p>
+      </div>
+
+      <form id="studentInfoForm" autocomplete="off" novalidate>
+        <section class="section" id="schoolInfo">
+          <h3>School Information</h3>
+          <div class="grid">
+            <label class="col-2">School Name <span class="req">*</span>
+              <input id="schoolName" type="text" placeholder="e.g., Peaktorial University" required>
+            </label>
+
+            <label class="col-2">Academic Year <span class="req">*</span>
+              <input id="academicYear" type="text" placeholder="e.g., 2025-2026" required>
+            </label>
+          </div>
+        </section>
+
+        <section class="section" id="personalInfo">
+          <h3>Personal Information</h3>
+          <div class="grid">
+            <label class="col-2">Full Name <span class="req">*</span>
+              <input id="fullName" type="text" placeholder="Your full name" required>
+            </label>
+
+            <label>Email Address <span class="req">*</span>
+              <input id="email" type="email" placeholder="you@example.com" required>
+            </label>
+
+            <label>Phone Number <span class="req">*</span>
+              <input id="phone" type="tel" placeholder="+63 9xx xxx xxxx" required>
+            </label>
+
+            <label>Birthdate
+              <input id="birthdate" type="date">
+            </label>
+
+            <label>Gender
+              <select id="gender">
+                <option value=""></option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Prefer not to say</option>
+              </select>
+            </label>
+
+            <label class="col-2">Complete Address
+              <input id="address" type="text" placeholder="Street, City, Province">
+            </label>
+          </div>
+        </section>
+
+        <section class="section" id="academicInfo">
+          <h3>Academic Information</h3>
+          <div class="grid">
+            <label>Student ID <span class="req">*</span>
+              <input id="studentId" type="text" placeholder="Student ID" required>
+            </label>
+
+            <label class="col-2">Course / Program <span class="req">*</span>
+              <input id="course" type="text" placeholder="e.g., BS Computer Science" required>
+            </label>
+
+            <label>Year Level <span class="req">*</span>
+              <input id="year" type="text" placeholder="e.g., 3rd Year" required>
+            </label>
+
+            <label>Section
+              <input id="section" type="text" placeholder="Section / Group">
+            </label>
+          </div>
+        </section>
+
+        <section class="section" id="guardianInfo">
+          <h3>Guardian</h3>
+          <div class="grid">
+            <label class="col-2">Guardian Name
+              <input id="guardianName" type="text" placeholder="Guardian full name">
+            </label>
+
+            <label>Guardian Contact
+              <input id="guardianContact" type="tel" placeholder="+63 ...">
+            </label>
+
+            <label>Relationship
+              <input id="guardianRelationship" type="text" placeholder="e.g., Father / Mother">
+            </label>
+
+            <label class="col-4">Additional Notes
+              <textarea id="notes" placeholder="Any important notes"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button type="reset" class="btn-secondary">Clear Form</button>
+          <button type="submit" class="btn-primary">Save Student Record</button>
+        </div>
+
+        <div id="studentNotice" class="notice" role="status" aria-live="polite">
+          <span id="noticeText">Student information has been saved successfully.</span>
+        </div>
+      </form>
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+  /* ============================
+     Keep your original JS behaviour
+     IDs and logic are unchanged
+     ============================ */
+
+  // Session & storage keys
+  const SESSION_STORAGE_KEY = "student-portal-session";
+  const STUDENT_RECORDS_NAMESPACE = "student-portal-records";
+  const SELECTED_SCHOOL_KEY = "student-portal-selected-school";
+
+  const DEFAULT_SCHOOLS = [
+    { id: "rise-school", name: "RISE School College" },
+    { id: "rise-main", name: "RISE Main Campus" },
+    { id: "rise-senior", name: "RISE Senior High" }
+  ];
+
+  function el(id) { return document.getElementById(id); }
+  function val(id) { const r = el(id); return r ? (r.value || "").toString().trim() : ""; }
+  function setText(id, text){ const e = el(id); if(e) e.textContent = text; }
+
+  function loadFrom(key) {
+    try { return JSON.parse(localStorage.getItem(key)) || null; } catch(e) { return null; }
+  }
+  function saveTo(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch(e) { console.error("Storage failed", e); }
+  }
+
+  function loadSchools() {
+    const s = loadFrom("student-portal-schools");
+    if (s && Array.isArray(s) && s.length) return s;
+    saveTo("student-portal-schools", DEFAULT_SCHOOLS);
+    return DEFAULT_SCHOOLS;
+  }
+  const schools = loadSchools();
+
+  function getSelectedSchoolId() { return localStorage.getItem(SELECTED_SCHOOL_KEY) || schools[0].id; }
+  function setSelectedSchoolId(id) { localStorage.setItem(SELECTED_SCHOOL_KEY, id); }
+  function recordsKeyForSchool(schoolId) { return `${STUDENT_RECORDS_NAMESPACE}:${schoolId}`; }
+  function loadRecordsForSchool(schoolId) { return loadFrom(recordsKeyForSchool(schoolId)) || []; }
+  function saveRecordsForSchool(schoolId, records) { saveTo(recordsKeyForSchool(schoolId), records); }
+
+  function getSession() {
+    try { return JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY)); } catch(e) { return null; }
+  }
+  const session = getSession();
+  if (!session) {
+    location.href = "index.html";
+  } else if (session && session.role === "admin") {
+    location.href = "admin.html";
+  }
+
+  const schoolSelect = el("schoolSelect");
+  const profilePicture = el("profilePicture");
+  const avatarEl = el("avatar");
+  const schoolLabel = el("schoolLabel");
+  const noticeEl = el("studentNotice");
+  const noticeText = el("noticeText");
+
+  function populateSchoolSelect() {
+    if (!schoolSelect) return;
+    schoolSelect.innerHTML = "";
+    schools.forEach(s => {
+      const opt = document.createElement("option");
+      opt.value = s.id;
+      opt.textContent = s.name;
+      schoolSelect.appendChild(opt);
+    });
+    const selected = getSelectedSchoolId();
+    schoolSelect.value = selected;
+  }
+
+  schoolSelect?.addEventListener("change", (e) => {
+    setSelectedSchoolId(schoolSelect.value);
+    refreshAll();
+  });
+
+  function applySessionToHeader() {
+    setText("studentEmail", session ? session.email : "Student");
+    setText("studentEmailSide", session ? session.email : "Student");
+    setText("studentRole", session && session.role ? `${session.role[0].toUpperCase()}${session.role.slice(1)} Account` : "Student Account");
+    const initial = (session && session.email) ? session.email.charAt(0).toUpperCase() : "S";
+    avatarEl.textContent = initial;
+    profilePicture.textContent = initial;
+  }
+
+  function computeCompleteness(record) {
+    const required = ["schoolName","academicYear","fullName","email","phone","studentId","course","year"];
+    const filled = required.filter(k => record[k] && String(record[k]).trim().length).length;
+    const percent = Math.round((filled / required.length) * 100);
+    return percent;
+  }
+
+  function refreshStatsAndForm() {
+    const schoolId = getSelectedSchoolId();
+    const school = schools.find(s => s.id === schoolId);
+    setText("schoolLabel", school ? school.name : "");
+    if (el("schoolName") && !el("schoolName").value) el("schoolName").value = school ? school.name : "";
+
+    const records = loadRecordsForSchool(schoolId);
+    setText("recordCount", records.length);
+    const ownEmail = session ? session.email.toLowerCase() : "";
+    const ownRecord = records.find(r => (r.email || "").toLowerCase() === ownEmail);
+
+    setText("recordStatus", ownRecord ? "Saved" : "Draft");
+    setText("lastSaved", ownRecord && ownRecord.submittedAt ? ownRecord.submittedAt : "Not Yet");
+
+    if (ownRecord) {
+      [
+        "schoolName","academicYear",
+        "fullName","email","phone","birthdate","gender","address",
+        "studentId","course","year","section",
+        "guardianName","guardianContact","guardianRelationship","notes"
+      ].forEach(k => {
+        const f = el(k);
+        if (!f) return;
+        if (!f.value && (ownRecord[k] || ownRecord[k] === 0)) f.value = ownRecord[k] || "";
+      });
+
+      const percent = computeCompleteness(ownRecord);
+      const bar = el("progressBar"); if (bar) bar.style.width = percent + "%";
+    } else {
+      const bar = el("progressBar"); if (bar) bar.style.width = "25%";
+    }
+  }
+
+  let noticeTimer = null;
+  function showNotice(msg, timeout = 3200) {
+    if (!noticeEl) return;
+    noticeText.textContent = msg;
+    noticeEl.classList.add("show");
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(()=> noticeEl.classList.remove("show"), timeout);
+  }
+
+  el("studentInfoForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const schoolId = getSelectedSchoolId();
+    const record = {
+      schoolName: val("schoolName"),
+      academicYear: val("academicYear"),
+      fullName: val("fullName"),
+      email: val("email"),
+      phone: val("phone"),
+      birthdate: val("birthdate"),
+      gender: val("gender"),
+      address: val("address"),
+      studentId: val("studentId"),
+      course: val("course"),
+      year: val("year"),
+      section: val("section"),
+      guardianName: val("guardianName"),
+      guardianContact: val("guardianContact"),
+      guardianRelationship: val("guardianRelationship"),
+      notes: val("notes"),
+      submittedAt: new Date().toLocaleString()
+    };
+
+    const required = ["schoolName","academicYear","fullName","email","phone","studentId","course","year"];
+    const missing = required.filter(k => !record[k] || String(record[k]).trim().length === 0);
+    if (missing.length) {
+      showNotice("Please complete all required fields before saving.");
+      return;
+    }
+
+    const records = loadRecordsForSchool(schoolId);
+    const existingIndex = records.findIndex(item => (item.studentId && item.studentId === record.studentId) || (item.email && item.email.toLowerCase() === record.email.toLowerCase()));
+    if (existingIndex >= 0) {
+      records[existingIndex] = Object.assign({}, records[existingIndex], record);
+    } else {
+      records.push(record);
+    }
+    saveRecordsForSchool(schoolId, records);
+
+    showNotice("Student information has been saved successfully.");
+    refreshStatsAndForm();
+  });
+
+  el("studentInfoForm").addEventListener("reset", function(){
+    setTimeout(()=> {
+      if (session && session.email) el("email").value = session.email;
+      showNotice("Form cleared.");
+    }, 10);
+  });
+
+  el("logoutBtn").addEventListener("click", ()=> {
+    localStorage.removeItem(SESSION_STORAGE_KEY);
+    location.href = "index.html";
+  });
+
+  document.querySelectorAll(".student-link").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".student-link").forEach((link) => link.classList.toggle("active", link === button));
+      document.getElementById(button.dataset.studentTarget)?.scrollIntoView({ behavior:"smooth", block:"start" });
+    });
+  });
+
+  function init() {
+    populateSchoolSelect();
+    applySessionToHeader();
+    const selected = getSelectedSchoolId();
+    if (!schools.find(s => s.id === selected)) setSelectedSchoolId(schools[0].id);
+    refreshStatsAndForm();
+  }
+  function refreshAll() { applySessionToHeader(); refreshStatsAndForm(); }
+  init();
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && noticeEl && noticeEl.classList.contains("show")) noticeEl.classList.remove("show");
+  });
+</script>
+</body>
+</html>

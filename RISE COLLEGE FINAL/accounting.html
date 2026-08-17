@@ -1,0 +1,3893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RISE School College | Accounting Dashboard</title>
+
+<style>
+/* =========================================================
+   RISE ACCOUNTING DASHBOARD
+   Self-contained version
+   ========================================================= */
+
+:root{
+  --bg:#061521;
+  --bg-2:#091c2a;
+  --panel:#0d2130;
+  --panel-2:#102839;
+  --panel-3:#142f43;
+
+  --sidebar:#0b2941;
+  --sidebar-2:#123f62;
+
+  --text:#f4f8fc;
+  --text-soft:#a9bfd0;
+  --text-muted:#7891a5;
+
+  --blue:#3d8cff;
+  --blue-2:#1673df;
+  --blue-soft:rgba(61,140,255,.14);
+  --blue-border:rgba(61,140,255,.25);
+
+  --green:#27d17f;
+  --yellow:#f5bd45;
+  --red:#ff6374;
+
+  --border:rgba(255,255,255,.09);
+  --border-blue:rgba(61,140,255,.22);
+
+  --shadow:0 24px 60px rgba(0,0,0,.25);
+  --shadow-soft:0 14px 35px rgba(0,0,0,.18);
+
+  --radius-xl:26px;
+  --radius-lg:20px;
+  --radius-md:15px;
+}
+
+body.light{
+  --bg:#eef4f8;
+  --bg-2:#f6f9fc;
+  --panel:#ffffff;
+  --panel-2:#f6f9fc;
+  --panel-3:#edf4f9;
+
+  --sidebar:#0b2941;
+  --sidebar-2:#164d75;
+
+  --text:#102638;
+  --text-soft:#536b7d;
+  --text-muted:#718797;
+
+  --border:rgba(12,42,65,.10);
+  --border-blue:rgba(61,140,255,.24);
+
+  --shadow:0 20px 45px rgba(22,55,80,.12);
+  --shadow-soft:0 12px 30px rgba(22,55,80,.08);
+}
+
+
+/* RESET */
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,Segoe UI,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  background:
+    radial-gradient(circle at 80% 0%,rgba(61,140,255,.08),transparent 30%),
+    linear-gradient(135deg,var(--bg),var(--bg-2));
+  color:var(--text);
+  transition:
+    background .3s ease,
+    color .3s ease;
+}
+
+button,
+input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+
+/* =========================================================
+   MAIN APP
+   ========================================================= */
+
+.app{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:300px minmax(0,1fr);
+  gap:20px;
+  padding:20px;
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar{
+  position:sticky;
+  top:20px;
+  height:calc(100vh - 40px);
+  min-height:650px;
+
+  display:flex;
+  flex-direction:column;
+
+  padding:24px 18px;
+
+  border:1px solid rgba(61,140,255,.12);
+  border-radius:28px;
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--sidebar),
+      var(--sidebar-2)
+    );
+
+  box-shadow:
+    0 28px 70px rgba(0,0,0,.25),
+    inset 0 1px 0 rgba(255,255,255,.06);
+
+  overflow:hidden;
+}
+
+
+/* Logo */
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:3px 6px 22px;
+
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.brand-logo{
+  width:48px;
+  height:48px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:15px;
+  background:white;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,.15);
+}
+
+.brand-logo img{
+  width:38px;
+  height:38px;
+  object-fit:contain;
+}
+
+.brand-text strong{
+  display:block;
+  color:white;
+  font-size:16px;
+  letter-spacing:.04em;
+}
+
+.brand-text span{
+  display:block;
+  margin-top:3px;
+  color:rgba(255,255,255,.6);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+
+/* System status */
+
+.system-status{
+  margin-top:20px;
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  padding:13px 14px;
+
+  border-radius:14px;
+
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.06);
+}
+
+.status-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--green);
+
+  box-shadow:0 0 14px rgba(39,209,127,.75);
+}
+
+.system-status strong{
+  display:block;
+  color:white;
+  font-size:12px;
+}
+
+.system-status span{
+  display:block;
+  margin-top:2px;
+  color:rgba(255,255,255,.55);
+  font-size:10px;
+}
+
+
+/* Navigation */
+
+.sidebar-label{
+  margin:24px 7px 10px;
+
+  color:rgba(255,255,255,.55);
+
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.nav{
+  display:grid;
+  gap:6px;
+}
+
+.nav-item{
+  width:100%;
+
+  display:flex;
+  align-items:center;
+  gap:11px;
+
+  padding:11px 11px;
+
+  border:0;
+  border-radius:13px;
+
+  background:transparent;
+  color:rgba(255,255,255,.68);
+
+  text-align:left;
+
+  transition:
+    background .2s ease,
+    transform .2s ease,
+    color .2s ease;
+}
+
+.nav-item:hover{
+  color:white;
+  background:rgba(255,255,255,.08);
+  transform:translateX(2px);
+}
+
+.nav-item.active{
+  color:white;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(61,140,255,.25),
+      rgba(61,140,255,.08)
+    );
+
+  box-shadow:
+    inset 3px 0 var(--blue),
+    inset 0 0 25px rgba(61,140,255,.05);
+}
+
+.nav-icon{
+  width:30px;
+  height:30px;
+
+  flex:0 0 30px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:9px;
+
+  background:rgba(255,255,255,.08);
+
+  font-size:12px;
+}
+
+.nav-item.active .nav-icon{
+  background:rgba(61,140,255,.22);
+}
+
+.nav-content{
+  min-width:0;
+}
+
+.nav-content strong{
+  display:block;
+  font-size:12px;
+  line-height:1.2;
+}
+
+.nav-content span{
+  display:block;
+  margin-top:3px;
+
+  color:rgba(255,255,255,.42);
+
+  font-size:9px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+
+/* Sidebar bottom */
+
+.sidebar-bottom{
+  margin-top:auto;
+}
+
+.appearance-box{
+  margin-top:18px;
+  padding:13px;
+
+  border-radius:15px;
+
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.06);
+}
+
+.appearance-title{
+  margin:0 0 9px;
+
+  color:rgba(255,255,255,.55);
+
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+
+.theme-sidebar-btn{
+  width:100%;
+
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:10px;
+
+  padding:9px;
+
+  background:rgba(255,255,255,.07);
+  color:white;
+
+  font-size:11px;
+  font-weight:800;
+
+  transition:.2s ease;
+}
+
+.theme-sidebar-btn:hover{
+  background:rgba(255,255,255,.13);
+}
+
+.logout-btn{
+  width:100%;
+
+  margin-top:12px;
+  padding:13px;
+
+  border:0;
+  border-radius:13px;
+
+  background:white;
+  color:#0b2941;
+
+  font-weight:900;
+
+  transition:.2s ease;
+}
+
+.logout-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.main{
+  min-width:0;
+  padding:2px 0 40px;
+}
+
+
+/* =========================================================
+   TOP HEADER
+   ========================================================= */
+
+.topbar{
+  min-height:115px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+
+  padding:22px 26px;
+
+  border:1px solid var(--border);
+  border-radius:24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(13,33,48,.97),
+      rgba(10,29,43,.92)
+    );
+
+  box-shadow:var(--shadow-soft);
+
+  transition:.3s ease;
+}
+
+body.light .topbar{
+  background:#fff;
+}
+
+.page-heading{
+  min-width:0;
+}
+
+.page-kicker{
+  margin:0;
+
+  color:var(--blue);
+
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+.page-heading h1{
+  margin:5px 0 3px;
+
+  font-size:25px;
+  letter-spacing:-.02em;
+}
+
+.page-heading p{
+  margin:0;
+
+  color:var(--text-muted);
+
+  font-size:11px;
+}
+
+
+/* Header controls */
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+
+/* Search */
+
+.search-wrap{
+  position:relative;
+}
+
+.search{
+  width:235px;
+
+  padding:12px 38px 12px 38px;
+
+  border:1px solid var(--border);
+  border-radius:13px;
+
+  outline:none;
+
+  background:var(--panel-2);
+  color:var(--text);
+
+  font-size:11px;
+
+  transition:.2s ease;
+}
+
+.search::placeholder{
+  color:var(--text-muted);
+}
+
+.search:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(61,140,255,.12);
+}
+
+.search-icon{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+
+  color:var(--text-muted);
+
+  pointer-events:none;
+}
+
+.search-shortcut{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+
+  padding:3px 6px;
+
+  border:1px solid var(--border);
+  border-radius:5px;
+
+  color:var(--text-muted);
+
+  font-size:8px;
+}
+
+
+/* Header buttons */
+
+.icon-btn,
+.theme-btn{
+  height:42px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border:1px solid var(--border);
+  border-radius:13px;
+
+  background:var(--panel-2);
+  color:var(--text);
+
+  transition:.2s ease;
+}
+
+.icon-btn{
+  width:42px;
+}
+
+.theme-btn{
+  padding:0 13px;
+  gap:6px;
+
+  font-size:11px;
+  font-weight:800;
+}
+
+.icon-btn:hover,
+.theme-btn:hover{
+  border-color:var(--blue-border);
+  background:var(--blue-soft);
+  transform:translateY(-1px);
+}
+
+
+/* Profile */
+
+.profile{
+  position:relative;
+}
+
+.profile-btn{
+  height:42px;
+
+  display:flex;
+  align-items:center;
+  gap:9px;
+
+  border:0;
+
+  background:transparent;
+  color:var(--text);
+
+  padding:0 2px 0 6px;
+}
+
+.avatar{
+  width:38px;
+  height:38px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:11px;
+
+  background:
+    linear-gradient(135deg,var(--blue),#145cc4);
+
+  color:white;
+
+  font-size:11px;
+  font-weight:900;
+}
+
+.profile-name{
+  text-align:left;
+}
+
+.profile-name strong{
+  display:block;
+  font-size:10px;
+}
+
+.profile-name span{
+  display:block;
+  margin-top:2px;
+  color:var(--text-muted);
+  font-size:8px;
+}
+
+.profile-menu{
+  position:absolute;
+  z-index:50;
+
+  right:0;
+  top:53px;
+
+  width:230px;
+
+  padding:10px;
+
+  border:1px solid var(--border);
+  border-radius:17px;
+
+  background:var(--panel);
+
+  box-shadow:var(--shadow);
+
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-5px);
+
+  transition:.2s ease;
+}
+
+.profile.open .profile-menu{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.profile-menu-header{
+  padding:10px;
+  border-bottom:1px solid var(--border);
+}
+
+.profile-menu-header strong{
+  display:block;
+  font-size:12px;
+}
+
+.profile-menu-header span{
+  display:block;
+  margin-top:3px;
+  color:var(--text-muted);
+  font-size:9px;
+}
+
+.profile-menu button{
+  width:100%;
+
+  margin-top:5px;
+
+  padding:10px;
+
+  border:0;
+  border-radius:9px;
+
+  background:transparent;
+  color:var(--text);
+
+  text-align:left;
+
+  font-size:10px;
+  font-weight:800;
+}
+
+.profile-menu button:hover{
+  background:var(--blue-soft);
+  color:var(--blue);
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero{
+  margin-top:18px;
+
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) 300px;
+  gap:18px;
+
+  padding:30px 32px;
+
+  border:1px solid var(--border-blue);
+  border-radius:26px;
+
+  background:
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(61,140,255,.12),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      var(--panel),
+      var(--panel-2)
+    );
+
+  box-shadow:var(--shadow);
+}
+
+.hero-copy{
+  min-width:0;
+}
+
+.hero-kicker{
+  margin:0;
+
+  color:var(--blue);
+
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+.hero h2{
+  margin:10px 0 12px;
+
+  font-size:36px;
+  line-height:1.08;
+  letter-spacing:-.035em;
+}
+
+.hero-description{
+  max-width:720px;
+
+  margin:0;
+
+  color:var(--text-soft);
+
+  font-size:14px;
+  line-height:1.7;
+}
+
+.hero-actions{
+  display:flex;
+  gap:9px;
+  margin-top:24px;
+}
+
+.primary-btn,
+.secondary-btn{
+  border-radius:12px;
+
+  padding:12px 16px;
+
+  font-size:11px;
+  font-weight:900;
+
+  transition:.2s ease;
+}
+
+.primary-btn{
+  border:1px solid rgba(61,140,255,.3);
+
+  background:
+    linear-gradient(135deg,#1f69b8,#1557a1);
+
+  color:white;
+
+  box-shadow:0 10px 25px rgba(22,115,223,.18);
+}
+
+.secondary-btn{
+  border:1px solid var(--border);
+
+  background:transparent;
+  color:var(--text);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover{
+  transform:translateY(-2px);
+}
+
+
+/* =========================================================
+   RING
+   ========================================================= */
+
+.hero-ring-panel{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  min-height:220px;
+
+  padding:20px;
+
+  border-radius:20px;
+
+  background:rgba(61,140,255,.045);
+  border:1px solid rgba(61,140,255,.1);
+}
+
+.ring{
+  width:170px;
+  height:170px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle at center,
+      var(--panel) 56%,
+      transparent 57%
+    );
+
+  border:14px solid rgba(61,140,255,.13);
+
+  position:relative;
+
+  box-shadow:
+    inset 0 0 25px rgba(61,140,255,.08);
+}
+
+.ring::before{
+  content:"";
+
+  position:absolute;
+  inset:-14px;
+
+  border-radius:50%;
+
+  border:14px solid transparent;
+  border-top-color:var(--blue);
+  border-right-color:var(--blue);
+
+  transform:rotate(20deg);
+}
+
+.ring-content{
+  text-align:center;
+}
+
+.ring-value{
+  display:block;
+
+  font-size:31px;
+  font-weight:900;
+}
+
+.ring-label{
+  display:block;
+
+  margin-top:5px;
+
+  color:var(--text-muted);
+
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+.ring-caption{
+  margin-top:13px;
+
+  color:var(--text-muted);
+
+  font-size:10px;
+}
+
+
+/* =========================================================
+   KPI CARDS
+   ========================================================= */
+
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+
+  margin-top:18px;
+}
+
+.kpi{
+  position:relative;
+
+  padding:19px;
+
+  border:1px solid var(--border);
+  border-radius:18px;
+
+  background:var(--panel);
+
+  box-shadow:var(--shadow-soft);
+
+  overflow:hidden;
+
+  transition:
+    transform .2s ease,
+    border-color .2s ease;
+}
+
+.kpi::after{
+  content:"";
+
+  position:absolute;
+
+  width:100px;
+  height:100px;
+
+  right:-45px;
+  bottom:-55px;
+
+  border-radius:50%;
+
+  background:rgba(61,140,255,.08);
+}
+
+.kpi:hover{
+  transform:translateY(-3px);
+  border-color:var(--border-blue);
+}
+
+.kpi-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.kpi-title{
+  color:var(--text-muted);
+
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+.kpi-icon{
+  width:29px;
+  height:29px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:9px;
+
+  background:var(--blue-soft);
+
+  color:var(--blue);
+
+  font-size:11px;
+}
+
+.kpi-value{
+  margin-top:13px;
+
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-.03em;
+}
+
+.kpi-bottom{
+  display:flex;
+  align-items:center;
+  gap:7px;
+
+  margin-top:5px;
+
+  color:var(--text-muted);
+
+  font-size:9px;
+}
+
+.positive{
+  color:var(--green);
+  font-weight:900;
+}
+
+
+/* =========================================================
+   CONTENT GRID
+   ========================================================= */
+
+.content-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(280px,.7fr);
+  gap:18px;
+
+  margin-top:18px;
+}
+
+
+/* Panels */
+
+.panel{
+  min-width:0;
+
+  border:1px solid var(--border);
+  border-radius:20px;
+
+  background:var(--panel);
+
+  box-shadow:var(--shadow-soft);
+
+  overflow:hidden;
+}
+
+.panel-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+
+  padding:20px 21px 14px;
+}
+
+.panel-title{
+  margin:0;
+
+  font-size:13px;
+}
+
+.panel-subtitle{
+  margin:4px 0 0;
+
+  color:var(--text-muted);
+
+  font-size:9px;
+}
+
+.panel-action{
+  padding:7px 10px;
+
+  border:1px solid var(--border);
+  border-radius:8px;
+
+  background:transparent;
+  color:var(--text-muted);
+
+  font-size:9px;
+  font-weight:800;
+}
+
+
+/* =========================================================
+   BAR CHART
+   ========================================================= */
+
+.chart-area{
+  height:285px;
+
+  display:flex;
+  align-items:flex-end;
+  gap:14px;
+
+  padding:15px 22px 20px;
+
+  border-top:1px solid var(--border);
+}
+
+.chart-column{
+  flex:1;
+  height:100%;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+
+  gap:7px;
+}
+
+.chart-value{
+  color:var(--text-muted);
+  font-size:8px;
+}
+
+.bar{
+  width:min(40px,65%);
+
+  min-height:8px;
+
+  border-radius:8px 8px 4px 4px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #4a9aff,
+      #1264bd
+    );
+
+  box-shadow:
+    0 7px 18px rgba(61,140,255,.18);
+
+  transition:
+    height .7s cubic-bezier(.2,.8,.2,1),
+    transform .2s ease;
+}
+
+.bar:hover{
+  transform:scaleY(1.04);
+}
+
+.chart-label{
+  color:var(--text-muted);
+  font-size:8px;
+  font-weight:800;
+}
+
+
+/* =========================================================
+   COLLECTION PANEL
+   ========================================================= */
+
+.collection-body{
+  padding:2px 21px 22px;
+}
+
+.collection-item{
+  margin-top:17px;
+}
+
+.collection-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+
+  margin-bottom:7px;
+
+  font-size:10px;
+}
+
+.collection-row span:first-child{
+  color:var(--text-soft);
+}
+
+.collection-row span:last-child{
+  font-weight:900;
+}
+
+.progress{
+  height:7px;
+
+  overflow:hidden;
+
+  border-radius:99px;
+
+  background:rgba(255,255,255,.06);
+}
+
+body.light .progress{
+  background:rgba(10,40,60,.07);
+}
+
+.progress span{
+  display:block;
+  height:100%;
+
+  border-radius:inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #1264bd,
+      #4a9aff
+    );
+}
+
+
+/* =========================================================
+   ACTIVITY
+   ========================================================= */
+
+.activity-panel{
+  margin-top:18px;
+}
+
+.activity-list{
+  border-top:1px solid var(--border);
+}
+
+.activity{
+  display:grid;
+  grid-template-columns:38px minmax(0,1fr) auto;
+  gap:11px;
+  align-items:center;
+
+  padding:14px 21px;
+
+  border-bottom:1px solid var(--border);
+
+  transition:.2s ease;
+}
+
+.activity:hover{
+  background:rgba(61,140,255,.035);
+}
+
+.activity-icon{
+  width:35px;
+  height:35px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:10px;
+
+  background:var(--blue-soft);
+  color:var(--blue);
+
+  font-size:11px;
+}
+
+.activity-main strong{
+  display:block;
+
+  font-size:10px;
+}
+
+.activity-main span{
+  display:block;
+
+  margin-top:3px;
+
+  color:var(--text-muted);
+
+  font-size:8px;
+}
+
+.activity-amount{
+  text-align:right;
+}
+
+.activity-amount strong{
+  display:block;
+  font-size:10px;
+}
+
+.activity-amount span{
+  color:var(--green);
+  font-size:8px;
+}
+
+
+/* =========================================================
+   SEARCH RESULTS
+   ========================================================= */
+
+.search-results{
+  position:fixed;
+  z-index:100;
+
+  top:95px;
+  right:330px;
+
+  width:350px;
+  max-height:430px;
+
+  overflow:auto;
+
+  padding:8px;
+
+  border:1px solid var(--border-blue);
+  border-radius:17px;
+
+  background:var(--panel);
+
+  box-shadow:var(--shadow);
+
+  display:none;
+}
+
+.search-results.show{
+  display:block;
+}
+
+.search-result{
+  width:100%;
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  padding:11px;
+
+  border:0;
+  border-radius:10px;
+
+  background:transparent;
+  color:var(--text);
+
+  text-align:left;
+}
+
+.search-result:hover{
+  background:var(--blue-soft);
+}
+
+.result-icon{
+  width:29px;
+  height:29px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:8px;
+
+  background:var(--blue-soft);
+  color:var(--blue);
+}
+
+.result-text strong{
+  display:block;
+  font-size:10px;
+}
+
+.result-text span{
+  display:block;
+  margin-top:3px;
+  color:var(--text-muted);
+  font-size:8px;
+}
+
+
+/* =========================================================
+   PROFILE MODAL
+   ========================================================= */
+
+.modal-overlay{
+  position:fixed;
+  z-index:200;
+
+  inset:0;
+
+  display:none;
+  align-items:center;
+  justify-content:center;
+
+  padding:20px;
+
+  background:rgba(0,0,0,.65);
+
+  backdrop-filter:blur(8px);
+}
+
+.modal-overlay.show{
+  display:flex;
+}
+
+.modal{
+  width:100%;
+  max-width:500px;
+
+  border:1px solid var(--border-blue);
+  border-radius:22px;
+
+  background:var(--panel);
+
+  box-shadow:var(--shadow);
+
+  overflow:hidden;
+
+  animation:modalIn .22s ease;
+}
+
+@keyframes modalIn{
+  from{
+    opacity:0;
+    transform:translateY(12px) scale(.98);
+  }
+  to{
+    opacity:1;
+    transform:none;
+  }
+}
+
+.modal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:21px;
+
+  border-bottom:1px solid var(--border);
+}
+
+.modal-header h2{
+  margin:0;
+  font-size:17px;
+}
+
+.modal-close{
+  width:31px;
+  height:31px;
+
+  border:1px solid var(--border);
+  border-radius:8px;
+
+  background:transparent;
+  color:var(--text);
+
+  font-size:14px;
+}
+
+.modal-body{
+  padding:21px;
+}
+
+.profile-preview{
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  margin-bottom:20px;
+  padding:13px;
+
+  border-radius:14px;
+
+  background:var(--panel-2);
+  border:1px solid var(--border);
+}
+
+.profile-preview .avatar{
+  width:48px;
+  height:48px;
+}
+
+.profile-preview strong{
+  display:block;
+  font-size:12px;
+}
+
+.profile-preview span{
+  display:block;
+  margin-top:3px;
+  color:var(--text-muted);
+  font-size:9px;
+}
+
+.form-group{
+  margin-top:14px;
+}
+
+.form-group label{
+  display:block;
+
+  margin-bottom:6px;
+
+  color:var(--text-muted);
+
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.form-group input{
+  width:100%;
+
+  padding:11px 12px;
+
+  border:1px solid var(--border);
+  border-radius:10px;
+
+  outline:none;
+
+  background:var(--panel-2);
+  color:var(--text);
+
+  font-size:11px;
+}
+
+.form-group input:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(61,140,255,.1);
+}
+
+.modal-footer{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+
+  padding:15px 21px;
+
+  border-top:1px solid var(--border);
+}
+
+
+/* =========================================================
+   NOTIFICATION
+   ========================================================= */
+
+.notification-panel{
+  position:fixed;
+  z-index:150;
+
+  right:25px;
+  top:80px;
+
+  width:310px;
+
+  padding:15px;
+
+  border:1px solid var(--border-blue);
+  border-radius:17px;
+
+  background:var(--panel);
+
+  box-shadow:var(--shadow);
+
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-5px);
+
+  transition:.2s ease;
+}
+
+.notification-panel.show{
+  opacity:1;
+  visibility:visible;
+  transform:none;
+}
+
+.notification-panel h3{
+  margin:0 0 10px;
+  font-size:12px;
+}
+
+.notification{
+  display:flex;
+  gap:9px;
+
+  padding:10px;
+
+  border-radius:10px;
+
+  background:var(--panel-2);
+
+  margin-top:7px;
+}
+
+.notification-dot{
+  width:7px;
+  height:7px;
+  margin-top:4px;
+
+  flex:0 0 7px;
+
+  border-radius:50%;
+
+  background:var(--blue);
+}
+
+.notification strong{
+  display:block;
+  font-size:9px;
+}
+
+.notification span{
+  display:block;
+  margin-top:3px;
+  color:var(--text-muted);
+  font-size:8px;
+}
+
+
+/* =========================================================
+   EMPTY SEARCH
+   ========================================================= */
+
+.no-results{
+  padding:20px;
+
+  color:var(--text-muted);
+
+  text-align:center;
+
+  font-size:10px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media(max-width:1200px){
+
+  .app{
+    grid-template-columns:260px minmax(0,1fr);
+  }
+
+  .search{
+    width:190px;
+  }
+
+  .kpi-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .hero{
+    grid-template-columns:minmax(0,1fr) 250px;
+  }
+}
+
+
+@media(max-width:950px){
+
+  .app{
+    display:block;
+    padding:12px;
+  }
+
+  .sidebar{
+    position:relative;
+    top:auto;
+
+    height:auto;
+    min-height:0;
+
+    margin-bottom:15px;
+
+    border-radius:22px;
+  }
+
+  .nav{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .sidebar-bottom{
+    margin-top:15px;
+  }
+
+  .appearance-box{
+    margin-top:10px;
+  }
+
+  .hero{
+    grid-template-columns:1fr;
+  }
+
+  .hero-ring-panel{
+    min-height:190px;
+  }
+
+  .content-grid{
+    grid-template-columns:1fr;
+  }
+
+  .search-results{
+    right:20px;
+    left:20px;
+    width:auto;
+  }
+}
+
+
+@media(max-width:700px){
+
+  .topbar{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .header-actions{
+    width:100%;
+    flex-wrap:wrap;
+  }
+
+  .search-wrap{
+    flex:1;
+    min-width:180px;
+  }
+
+  .search{
+    width:100%;
+  }
+
+  .profile-name{
+    display:none;
+  }
+
+  .hero{
+    padding:23px;
+  }
+
+  .hero h2{
+    font-size:29px;
+  }
+
+  .kpi-grid{
+    grid-template-columns:1fr;
+  }
+
+  .chart-area{
+    gap:8px;
+    padding-left:12px;
+    padding-right:12px;
+  }
+
+  .bar{
+    width:55%;
+  }
+}
+
+
+@media(max-width:500px){
+
+  .nav{
+    grid-template-columns:1fr;
+  }
+
+  .hero-actions{
+    flex-direction:column;
+  }
+
+  .primary-btn,
+  .secondary-btn{
+    width:100%;
+  }
+
+  .header-actions{
+    gap:6px;
+  }
+
+  .theme-btn{
+    padding:0 9px;
+  }
+
+  .ring{
+    width:145px;
+    height:145px;
+  }
+}
+
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+.toast{
+  position:fixed;
+  z-index:300;
+
+  left:50%;
+  bottom:25px;
+
+  transform:translate(-50%,20px);
+
+  padding:11px 16px;
+
+  border:1px solid var(--border-blue);
+  border-radius:11px;
+
+  background:var(--panel);
+
+  color:var(--text);
+
+  font-size:10px;
+  font-weight:800;
+
+  box-shadow:var(--shadow);
+
+  opacity:0;
+  pointer-events:none;
+
+  transition:.25s ease;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+  <!-- =====================================================
+       SIDEBAR
+       ===================================================== -->
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-logo">
+        <img src="logo.png" alt="RISE School College">
+      </div>
+
+      <div class="brand-text">
+        <strong>RISE SIS</strong>
+        <span>Accounting Staff</span>
+      </div>
+    </div>
+
+
+    <div class="system-status">
+      <span class="status-dot"></span>
+
+      <div>
+        <strong>System Online</strong>
+        <span>Live school information</span>
+      </div>
+    </div>
+
+
+    <p class="sidebar-label">Accounting Dashboard</p>
+
+    <nav class="nav" id="sidebarNav">
+
+      <button class="nav-item active" data-module="students">
+        <span class="nav-icon">◆</span>
+        <span class="nav-content">
+          <strong>Students</strong>
+          <span>Active students</span>
+        </span>
+      </button>
+
+      <button class="nav-item" data-module="billing">
+        <span class="nav-icon">●</span>
+        <span class="nav-content">
+          <strong>Billing</strong>
+          <span>Open billings</span>
+        </span>
+      </button>
+
+      <button class="nav-item" data-module="payments">
+        <span class="nav-icon">▣</span>
+        <span class="nav-content">
+          <strong>Payments</strong>
+          <span>Recorded payments</span>
+        </span>
+      </button>
+
+      <button class="nav-item" data-module="balances">
+        <span class="nav-icon">▤</span>
+        <span class="nav-content">
+          <strong>Balances</strong>
+          <span>Outstanding balances</span>
+        </span>
+      </button>
+
+      <button class="nav-item" data-module="receipts">
+        <span class="nav-icon">◎</span>
+        <span class="nav-content">
+          <strong>Receipts</strong>
+          <span>Receipts issued</span>
+        </span>
+      </button>
+
+      <button class="nav-item" data-module="reports">
+        <span class="nav-icon">✦</span>
+        <span class="nav-content">
+          <strong>Financial Reports</strong>
+          <span>Reports ready</span>
+        </span>
+      </button>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+      <div class="appearance-box">
+        <p class="appearance-title">Appearance</p>
+
+        <button
+          class="theme-sidebar-btn"
+          id="sidebarThemeBtn"
+          type="button">
+          ☼ Light mode
+        </button>
+      </div>
+
+      <button
+        class="logout-btn"
+        id="logoutBtn"
+        type="button">
+        ↪ &nbsp; Log out
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <!-- =====================================================
+       MAIN
+       ===================================================== -->
+
+  <main class="main">
+
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+      <div class="page-heading">
+
+        <p class="page-kicker">Accounting Staff</p>
+
+        <h1>Accounting Dashboard</h1>
+
+        <p>
+          Executive workspace • Financial Reports
+        </p>
+
+      </div>
+
+
+      <div class="header-actions">
+
+        <!-- SEARCH -->
+
+        <div class="search-wrap">
+
+          <span class="search-icon">⌕</span>
+
+          <input
+            id="globalSearch"
+            class="search"
+            type="search"
+            placeholder="Search accounting..."
+            autocomplete="off">
+
+          <span class="search-shortcut">
+            Ctrl K
+          </span>
+
+        </div>
+
+
+        <!-- NOTIFICATIONS -->
+
+        <button
+          class="icon-btn"
+          id="notificationBtn"
+          type="button"
+          title="Notifications">
+
+          ♢
+
+        </button>
+
+
+        <!-- THEME -->
+
+        <button
+          class="theme-btn"
+          id="themeBtn"
+          type="button">
+
+          ☾ Theme
+
+        </button>
+
+
+        <!-- PROFILE -->
+
+        <div class="profile" id="profile">
+
+          <button
+            class="profile-btn"
+            id="profileBtn"
+            type="button">
+
+            <span
+              class="avatar"
+              id="headerAvatar">
+              AC
+            </span>
+
+            <span class="profile-name">
+              <strong id="headerName">
+                Accounting Staff
+              </strong>
+
+              <span>
+                Authorized access
+              </span>
+            </span>
+
+            <span>⌄</span>
+
+          </button>
+
+
+          <div class="profile-menu">
+
+            <div class="profile-menu-header">
+
+              <strong id="menuName">
+                Accounting Staff
+              </strong>
+
+              <span id="menuEmail">
+                accounting@rise.edu
+              </span>
+
+            </div>
+
+            <button id="editProfileBtn">
+              ✎ &nbsp; Edit profile
+            </button>
+
+            <button id="menuThemeBtn">
+              ◐ &nbsp; Change appearance
+            </button>
+
+            <button id="menuLogoutBtn">
+              ↪ &nbsp; Log out
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- SEARCH RESULTS -->
+
+    <div
+      class="search-results"
+      id="searchResults">
+    </div>
+
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+
+    <section class="hero">
+
+      <div class="hero-copy">
+
+        <p class="hero-kicker" id="heroKicker">
+          Financial Reports
+        </p>
+
+        <h2 id="heroTitle">
+          Financial Reports overview
+        </h2>
+
+        <p
+          class="hero-description"
+          id="heroDescription">
+
+          Prepare financial summaries, accounting reports,
+          and management-ready statements.
+
+        </p>
+
+
+        <div class="hero-actions">
+
+          <button
+            class="primary-btn"
+            id="workspaceBtn"
+            type="button">
+
+            Open workspace →
+
+          </button>
+
+          <button
+            class="secondary-btn"
+            id="activityBtn"
+            type="button">
+
+            View activity
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div class="hero-ring-panel">
+
+        <div class="ring">
+
+          <div class="ring-content">
+
+            <span
+              class="ring-value"
+              id="ringValue">
+              8
+            </span>
+
+            <span
+              class="ring-label"
+              id="ringLabel">
+              Reports ready
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="ring-caption">
+          Current performance
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         KPI
+         ===================================================== -->
+
+    <section class="kpi-grid">
+
+      <article class="kpi">
+
+        <div class="kpi-top">
+
+          <span class="kpi-title">
+            Total billed
+          </span>
+
+          <span class="kpi-icon">
+            ₱
+          </span>
+
+        </div>
+
+        <div class="kpi-value">
+          ₱2.12M
+        </div>
+
+        <div class="kpi-bottom">
+          <span class="positive">
+            +8.6%
+          </span>
+          vs last month
+        </div>
+
+      </article>
+
+
+      <article class="kpi">
+
+        <div class="kpi-top">
+
+          <span class="kpi-title">
+            Collected
+          </span>
+
+          <span class="kpi-icon">
+            ✓
+          </span>
+
+        </div>
+
+        <div class="kpi-value">
+          ₱1.80M
+        </div>
+
+        <div class="kpi-bottom">
+          <span class="positive">
+            +12.4%
+          </span>
+          collection growth
+        </div>
+
+      </article>
+
+
+      <article class="kpi">
+
+        <div class="kpi-top">
+
+          <span class="kpi-title">
+            Outstanding
+          </span>
+
+          <span class="kpi-icon">
+            !
+          </span>
+
+        </div>
+
+        <div class="kpi-value">
+          ₱320K
+        </div>
+
+        <div class="kpi-bottom">
+          <span>
+            15.1%
+          </span>
+          of total billing
+        </div>
+
+      </article>
+
+
+      <article class="kpi">
+
+        <div class="kpi-top">
+
+          <span class="kpi-title">
+            Collection rate
+          </span>
+
+          <span class="kpi-icon">
+            %
+          </span>
+
+        </div>
+
+        <div class="kpi-value">
+          84.9%
+        </div>
+
+        <div class="kpi-bottom">
+          <span class="positive">
+            +3.1%
+          </span>
+          improvement
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- =====================================================
+         CHART + COLLECTION
+         ===================================================== -->
+
+    <section class="content-grid">
+
+
+      <!-- BAR GRAPH -->
+
+      <article class="panel">
+
+        <div class="panel-header">
+
+          <div>
+            <h3 class="panel-title">
+              Monthly financial performance
+            </h3>
+
+            <p class="panel-subtitle">
+              Recorded collections for the current school year
+            </p>
+          </div>
+
+          <button
+            class="panel-action"
+            type="button">
+            2026
+          </button>
+
+        </div>
+
+
+        <div
+          class="chart-area"
+          id="chart">
+
+          <div class="chart-column">
+            <span class="chart-value">₱1.1M</span>
+            <div class="bar" style="height:47%"></div>
+            <span class="chart-label">Jan</span>
+          </div>
+
+          <div class="chart-column">
+            <span class="chart-value">₱1.3M</span>
+            <div class="bar" style="height:56%"></div>
+            <span class="chart-label">Feb</span>
+          </div>
+
+          <div class="chart-column">
+            <span class="chart-value">₱1.2M</span>
+            <div class="bar" style="height:52%"></div>
+            <span class="chart-label">Mar</span>
+          </div>
+
+          <div class="chart-column">
+            <span class="chart-value">₱1.5M</span>
+            <div class="bar" style="height:65%"></div>
+            <span class="chart-label">Apr</span>
+          </div>
+
+          <div class="chart-column">
+            <span class="chart-value">₱1.6M</span>
+            <div class="bar" style="height:72%"></div>
+            <span class="chart-label">May</span>
+          </div>
+
+          <div class="chart-column">
+            <span class="chart-value">₱1.8M</span>
+            <div class="bar" style="height:82%"></div>
+            <span class="chart-label">Jun</span>
+          </div>
+
+          <div class="chart-column">
+            <span class="chart-value">₱1.9M</span>
+            <div class="bar" style="height:88%"></div>
+            <span class="chart-label">Jul</span>
+          </div>
+
+          <div class="chart-column">
+            <span class="chart-value">₱2.0M</span>
+            <div class="bar" style="height:94%"></div>
+            <span class="chart-label">Aug</span>
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- COLLECTION -->
+
+      <article class="panel">
+
+        <div class="panel-header">
+
+          <div>
+            <h3 class="panel-title">
+              Collection overview
+            </h3>
+
+            <p class="panel-subtitle">
+              Current billing recovery status
+            </p>
+          </div>
+
+          <span
+            class="positive"
+            style="font-size:10px">
+            84.9%
+          </span>
+
+        </div>
+
+
+        <div class="collection-body">
+
+          <div class="collection-item">
+
+            <div class="collection-row">
+              <span>Tuition</span>
+              <span>91%</span>
+            </div>
+
+            <div class="progress">
+              <span style="width:91%"></span>
+            </div>
+
+          </div>
+
+
+          <div class="collection-item">
+
+            <div class="collection-row">
+              <span>Miscellaneous fees</span>
+              <span>84%</span>
+            </div>
+
+            <div class="progress">
+              <span style="width:84%"></span>
+            </div>
+
+          </div>
+
+
+          <div class="collection-item">
+
+            <div class="collection-row">
+              <span>Laboratory fees</span>
+              <span>78%</span>
+            </div>
+
+            <div class="progress">
+              <span style="width:78%"></span>
+            </div>
+
+          </div>
+
+
+          <div class="collection-item">
+
+            <div class="collection-row">
+              <span>Other charges</span>
+              <span>73%</span>
+            </div>
+
+            <div class="progress">
+              <span style="width:73%"></span>
+            </div>
+
+          </div>
+
+
+          <div class="collection-item">
+
+            <div class="collection-row">
+              <span>Overall target</span>
+              <span>90%</span>
+            </div>
+
+            <div class="progress">
+              <span style="width:90%"></span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- =====================================================
+         ACTIVITY
+         ===================================================== -->
+
+    <section
+      class="panel activity-panel"
+      id="activitySection">
+
+      <div class="panel-header">
+
+        <div>
+
+          <h3 class="panel-title">
+            Recent financial activity
+          </h3>
+
+          <p class="panel-subtitle">
+            Latest accounting transactions and updates
+          </p>
+
+        </div>
+
+        <button
+          class="panel-action"
+          id="refreshActivity"
+          type="button">
+          Refresh
+        </button>
+
+      </div>
+
+
+      <div class="activity-list">
+
+        <div class="activity">
+
+          <div class="activity-icon">
+            ₱
+          </div>
+
+          <div class="activity-main">
+            <strong>
+              Payment batch recorded
+            </strong>
+
+            <span>
+              Student payments • Today, 10:42 AM
+            </span>
+          </div>
+
+          <div class="activity-amount">
+            <strong>
+              ₱248,500
+            </strong>
+
+            <span>
+              Completed
+            </span>
+          </div>
+
+        </div>
+
+
+        <div class="activity">
+
+          <div class="activity-icon">
+            +
+          </div>
+
+          <div class="activity-main">
+            <strong>
+              Billing batch generated
+            </strong>
+
+            <span>
+              Monthly student billing • Today, 9:18 AM
+            </span>
+          </div>
+
+          <div class="activity-amount">
+            <strong>
+              ₱516,200
+            </strong>
+
+            <span>
+              Generated
+            </span>
+          </div>
+
+        </div>
+
+
+        <div class="activity">
+
+          <div class="activity-icon">
+            ✓
+          </div>
+
+          <div class="activity-main">
+            <strong>
+              Financial report finalized
+            </strong>
+
+            <span>
+              Monthly management report • Yesterday
+            </span>
+          </div>
+
+          <div class="activity-amount">
+            <strong>
+              Report #008
+            </strong>
+
+            <span>
+              Ready
+            </span>
+          </div>
+
+        </div>
+
+
+        <div class="activity">
+
+          <div class="activity-icon">
+            !
+          </div>
+
+          <div class="activity-main">
+            <strong>
+              Outstanding balance updated
+            </strong>
+
+            <span>
+              Accounts receivable • Yesterday
+            </span>
+          </div>
+
+          <div class="activity-amount">
+            <strong>
+              ₱320,000
+            </strong>
+
+            <span>
+              Monitoring
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+<!-- =========================================================
+     NOTIFICATIONS
+     ========================================================= -->
+
+<div
+  class="notification-panel"
+  id="notificationPanel">
+
+  <h3>
+    Notifications
+  </h3>
+
+  <div class="notification">
+    <span class="notification-dot"></span>
+
+    <div>
+      <strong>
+        Financial report ready
+      </strong>
+
+      <span>
+        August management report is ready for review.
+      </span>
+    </div>
+  </div>
+
+  <div class="notification">
+    <span class="notification-dot"></span>
+
+    <div>
+      <strong>
+        Collection target updated
+      </strong>
+
+      <span>
+        Current collection performance is at 84.9%.
+      </span>
+    </div>
+  </div>
+
+  <div class="notification">
+    <span class="notification-dot"></span>
+
+    <div>
+      <strong>
+        Billing batch completed
+      </strong>
+
+      <span>
+        Student billing batch was successfully generated.
+      </span>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     PROFILE MODAL
+     ========================================================= -->
+
+<div
+  class="modal-overlay"
+  id="profileModal">
+
+  <div class="modal">
+
+    <div class="modal-header">
+
+      <h2>
+        Edit Profile
+      </h2>
+
+      <button
+        class="modal-close"
+        id="closeProfileModal"
+        type="button">
+        ×
+      </button>
+
+    </div>
+
+
+    <div class="modal-body">
+
+      <div class="profile-preview">
+
+        <span
+          class="avatar"
+          id="modalAvatar">
+          AC
+        </span>
+
+        <div>
+
+          <strong id="modalPreviewName">
+            Accounting Staff
+          </strong>
+
+          <span>
+            Accounting Department
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="profileName">
+          Display Name
+        </label>
+
+        <input
+          id="profileName"
+          type="text"
+          value="Accounting Staff">
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="profileEmail">
+          Email Address
+        </label>
+
+        <input
+          id="profileEmail"
+          type="email"
+          value="accounting@rise.edu">
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="profileDepartment">
+          Department
+        </label>
+
+        <input
+          id="profileDepartment"
+          type="text"
+          value="Accounting Department">
+
+      </div>
+
+    </div>
+
+
+    <div class="modal-footer">
+
+      <button
+        class="secondary-btn"
+        id="cancelProfile"
+        type="button">
+        Cancel
+      </button>
+
+      <button
+        class="primary-btn"
+        id="saveProfile"
+        type="button">
+        Save changes
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+  class="toast"
+  id="toast">
+</div>
+
+
+<script>
+
+/* =========================================================
+   AUTHENTICATION
+   ========================================================= */
+
+const SESSION_KEY = "student-portal-session";
+
+function getSession(){
+
+  try{
+    return JSON.parse(
+      localStorage.getItem(SESSION_KEY)
+    );
+  }
+
+  catch(error){
+    return null;
+  }
+
+}
+
+const session = getSession();
+
+/*
+   Keep your existing role protection.
+*/
+
+if(
+  !session ||
+  session.role !== "accounting-staff"
+){
+  location.href = "index.html";
+}
+
+
+/* =========================================================
+   ACCOUNTING MODULE DATA
+   ========================================================= */
+
+const moduleData = {
+
+  students:{
+    kicker:"Students",
+    title:"Student billing overview",
+    description:
+      "Review student account activity, billing status, payment history, and outstanding balances from one accounting workspace.",
+    value:"1,240",
+    label:"Active students"
+  },
+
+  billing:{
+    kicker:"Billing",
+    title:"Billing management overview",
+    description:
+      "Monitor open billings, generated charges, invoices, and student account assessments across the institution.",
+    value:"842",
+    label:"Open billings"
+  },
+
+  payments:{
+    kicker:"Payments",
+    title:"Payment monitoring overview",
+    description:
+      "Track recorded student payments, collection activity, payment batches, and recent financial transactions.",
+    value:"₱1.8M",
+    label:"Recorded payments"
+  },
+
+  balances:{
+    kicker:"Balances",
+    title:"Outstanding balances overview",
+    description:
+      "Monitor accounts receivable and identify outstanding student balances requiring attention or follow-up.",
+    value:"₱320K",
+    label:"Outstanding balances"
+  },
+
+  receipts:{
+    kicker:"Receipts",
+    title:"Receipt management overview",
+    description:
+      "Review issued receipts, payment documentation, and accounting records for completed student transactions.",
+    value:"624",
+    label:"Receipts issued"
+  },
+
+  reports:{
+    kicker:"Financial Reports",
+    title:"Financial Reports overview",
+    description:
+      "Prepare financial summaries, accounting reports, and management-ready statements for institutional decision-making.",
+    value:"8",
+    label:"Reports ready"
+  }
+
+};
+
+
+/* =========================================================
+   MODULE SWITCHING
+   ========================================================= */
+
+const navItems =
+  document.querySelectorAll(".nav-item");
+
+const heroKicker =
+  document.getElementById("heroKicker");
+
+const heroTitle =
+  document.getElementById("heroTitle");
+
+const heroDescription =
+  document.getElementById("heroDescription");
+
+const ringValue =
+  document.getElementById("ringValue");
+
+const ringLabel =
+  document.getElementById("ringLabel");
+
+
+function updateModule(moduleKey){
+
+  const data = moduleData[moduleKey];
+
+  if(!data) return;
+
+  heroKicker.textContent =
+    data.kicker;
+
+  heroTitle.textContent =
+    data.title;
+
+  heroDescription.textContent =
+    data.description;
+
+  ringValue.textContent =
+    data.value;
+
+  ringLabel.textContent =
+    data.label;
+
+  navItems.forEach(item => {
+
+    item.classList.toggle(
+      "active",
+      item.dataset.module === moduleKey
+    );
+
+  });
+
+  showToast(
+    `${data.kicker} workspace opened`
+  );
+
+}
+
+
+/* Navigation click */
+
+navItems.forEach(item => {
+
+  item.addEventListener(
+    "click",
+    () => {
+
+      updateModule(
+        item.dataset.module
+      );
+
+    }
+  );
+
+});
+
+
+/* =========================================================
+   THEME SYSTEM
+   ========================================================= */
+
+const themeBtn =
+  document.getElementById("themeBtn");
+
+const sidebarThemeBtn =
+  document.getElementById(
+    "sidebarThemeBtn"
+  );
+
+const menuThemeBtn =
+  document.getElementById(
+    "menuThemeBtn"
+  );
+
+
+function applyTheme(theme){
+
+  if(theme === "light"){
+
+    document.body.classList.add(
+      "light"
+    );
+
+    themeBtn.textContent =
+      "☾ Dark mode";
+
+    sidebarThemeBtn.textContent =
+      "☾ Dark mode";
+
+  }
+
+  else{
+
+    document.body.classList.remove(
+      "light"
+    );
+
+    themeBtn.textContent =
+      "☀ Light mode";
+
+    sidebarThemeBtn.textContent =
+      "☀ Light mode";
+
+  }
+
+  localStorage.setItem(
+    "rise-accounting-theme",
+    theme
+  );
+
+}
+
+
+/* Load saved theme */
+
+const savedTheme =
+  localStorage.getItem(
+    "rise-accounting-theme"
+  ) || "dark";
+
+applyTheme(savedTheme);
+
+
+function toggleTheme(){
+
+  const isLight =
+    document.body.classList.contains(
+      "light"
+    );
+
+  applyTheme(
+    isLight ? "dark" : "light"
+  );
+
+  showToast(
+    isLight
+      ? "Dark mode enabled"
+      : "Light mode enabled"
+  );
+
+}
+
+
+themeBtn.addEventListener(
+  "click",
+  toggleTheme
+);
+
+sidebarThemeBtn.addEventListener(
+  "click",
+  toggleTheme
+);
+
+menuThemeBtn.addEventListener(
+  "click",
+  () => {
+
+    toggleTheme();
+
+    document
+      .getElementById("profile")
+      .classList.remove("open");
+
+  }
+);
+
+
+/* =========================================================
+   PROFILE
+   ========================================================= */
+
+const profile =
+  document.getElementById("profile");
+
+const profileBtn =
+  document.getElementById("profileBtn");
+
+
+profileBtn.addEventListener(
+  "click",
+  event => {
+
+    event.stopPropagation();
+
+    profile.classList.toggle(
+      "open"
+    );
+
+  }
+);
+
+
+document.addEventListener(
+  "click",
+  event => {
+
+    if(
+      !profile.contains(event.target)
+    ){
+
+      profile.classList.remove(
+        "open"
+      );
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   PROFILE STORAGE
+   ========================================================= */
+
+const defaultProfile = {
+
+  name:"Accounting Staff",
+
+  email:"accounting@rise.edu",
+
+  department:"Accounting Department"
+
+};
+
+
+function getProfile(){
+
+  try{
+
+    return JSON.parse(
+      localStorage.getItem(
+        "rise-accounting-profile"
+      )
+    ) || defaultProfile;
+
+  }
+
+  catch(error){
+
+    return defaultProfile;
+
+  }
+
+}
+
+
+function initials(name){
+
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0,2)
+    .map(word =>
+      word.charAt(0).toUpperCase()
+    )
+    .join("");
+
+}
+
+
+function renderProfile(){
+
+  const data =
+    getProfile();
+
+  const initialsText =
+    initials(data.name) || "AC";
+
+
+  document.getElementById(
+    "headerName"
+  ).textContent =
+    data.name;
+
+
+  document.getElementById(
+    "menuName"
+  ).textContent =
+    data.name;
+
+
+  document.getElementById(
+    "menuEmail"
+  ).textContent =
+    data.email;
+
+
+  document.getElementById(
+    "headerAvatar"
+  ).textContent =
+    initialsText;
+
+
+  document.getElementById(
+    "modalAvatar"
+  ).textContent =
+    initialsText;
+
+
+  document.getElementById(
+    "modalPreviewName"
+  ).textContent =
+    data.name;
+
+
+  document.getElementById(
+    "profileName"
+  ).value =
+    data.name;
+
+
+  document.getElementById(
+    "profileEmail"
+  ).value =
+    data.email;
+
+
+  document.getElementById(
+    "profileDepartment"
+  ).value =
+    data.department;
+
+}
+
+
+renderProfile();
+
+
+/* =========================================================
+   PROFILE MODAL
+   ========================================================= */
+
+const profileModal =
+  document.getElementById(
+    "profileModal"
+  );
+
+const editProfileBtn =
+  document.getElementById(
+    "editProfileBtn"
+  );
+
+
+function openProfileModal(){
+
+  profile.classList.remove(
+    "open"
+  );
+
+  renderProfile();
+
+  profileModal.classList.add(
+    "show"
+  );
+
+}
+
+
+function closeProfileModal(){
+
+  profileModal.classList.remove(
+    "show"
+  );
+
+}
+
+
+editProfileBtn.addEventListener(
+  "click",
+  openProfileModal
+);
+
+
+document
+  .getElementById(
+    "closeProfileModal"
+  )
+  .addEventListener(
+    "click",
+    closeProfileModal
+  );
+
+
+document
+  .getElementById(
+    "cancelProfile"
+  )
+  .addEventListener(
+    "click",
+    closeProfileModal
+  );
+
+
+profileModal.addEventListener(
+  "click",
+  event => {
+
+    if(
+      event.target ===
+      profileModal
+    ){
+
+      closeProfileModal();
+
+    }
+
+  }
+);
+
+
+/* Save */
+
+document
+  .getElementById(
+    "saveProfile"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+      const name =
+        document
+          .getElementById(
+            "profileName"
+          )
+          .value.trim();
+
+      const email =
+        document
+          .getElementById(
+            "profileEmail"
+          )
+          .value.trim();
+
+      const department =
+        document
+          .getElementById(
+            "profileDepartment"
+          )
+          .value.trim();
+
+
+      if(!name){
+
+        showToast(
+          "Please enter a display name"
+        );
+
+        return;
+
+      }
+
+
+      const data = {
+
+        name:
+          name,
+
+        email:
+          email ||
+          "accounting@rise.edu",
+
+        department:
+          department ||
+          "Accounting Department"
+
+      };
+
+
+      localStorage.setItem(
+        "rise-accounting-profile",
+        JSON.stringify(data)
+      );
+
+
+      renderProfile();
+
+      closeProfileModal();
+
+      showToast(
+        "Profile updated successfully"
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+const searchInput =
+  document.getElementById(
+    "globalSearch"
+  );
+
+const searchResults =
+  document.getElementById(
+    "searchResults"
+  );
+
+
+function performSearch(query){
+
+  query =
+    query.trim().toLowerCase();
+
+
+  if(!query){
+
+    searchResults.classList.remove(
+      "show"
+    );
+
+    searchResults.innerHTML =
+      "";
+
+    return;
+
+  }
+
+
+  const results = [];
+
+
+  Object.entries(
+    moduleData
+  ).forEach(
+    ([key,data]) => {
+
+      const searchable =
+        (
+          data.kicker +
+          " " +
+          data.title +
+          " " +
+          data.description +
+          " " +
+          data.value +
+          " " +
+          data.label
+        ).toLowerCase();
+
+
+      if(
+        searchable.includes(query)
+      ){
+
+        results.push({
+          key,
+          data
+        });
+
+      }
+
+    }
+  );
+
+
+  if(!results.length){
+
+    searchResults.innerHTML = `
+      <div class="no-results">
+        No accounting results found for
+        "<strong>${escapeHTML(query)}</strong>"
+      </div>
+    `;
+
+    searchResults.classList.add(
+      "show"
+    );
+
+    return;
+
+  }
+
+
+  searchResults.innerHTML =
+    results.map(result => `
+
+      <button
+        class="search-result"
+        data-result="${result.key}">
+
+        <span class="result-icon">
+          ◆
+        </span>
+
+        <span class="result-text">
+
+          <strong>
+            ${escapeHTML(
+              result.data.title
+            )}
+          </strong>
+
+          <span>
+            ${escapeHTML(
+              result.data.value +
+              " • " +
+              result.data.label
+            )}
+          </span>
+
+        </span>
+
+      </button>
+
+    `).join("");
+
+
+  searchResults.classList.add(
+    "show"
+  );
+
+
+  searchResults
+    .querySelectorAll(
+      ".search-result"
+    )
+    .forEach(button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          updateModule(
+            button.dataset.result
+          );
+
+          searchInput.value =
+            "";
+
+          searchResults.classList.remove(
+            "show"
+          );
+
+        }
+      );
+
+    });
+
+}
+
+
+searchInput.addEventListener(
+  "input",
+  event => {
+
+    performSearch(
+      event.target.value
+    );
+
+  }
+);
+
+
+/* Close results */
+
+document.addEventListener(
+  "click",
+  event => {
+
+    if(
+      !event.target.closest(
+        ".search-wrap"
+      ) &&
+      !event.target.closest(
+        ".search-results"
+      )
+    ){
+
+      searchResults.classList.remove(
+        "show"
+      );
+
+    }
+
+  }
+);
+
+
+/* Ctrl + K */
+
+document.addEventListener(
+  "keydown",
+  event => {
+
+    if(
+      (event.ctrlKey ||
+       event.metaKey) &&
+      event.key.toLowerCase() === "k"
+    ){
+
+      event.preventDefault();
+
+      searchInput.focus();
+
+    }
+
+
+    if(
+      event.key === "Escape"
+    ){
+
+      searchResults.classList.remove(
+        "show"
+      );
+
+      profileModal.classList.remove(
+        "show"
+      );
+
+    }
+
+  }
+);
+
+
+/* Prevent HTML injection */
+
+function escapeHTML(value){
+
+  return value
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+
+}
+
+
+/* =========================================================
+   NOTIFICATIONS
+   ========================================================= */
+
+const notificationBtn =
+  document.getElementById(
+    "notificationBtn"
+  );
+
+const notificationPanel =
+  document.getElementById(
+    "notificationPanel"
+  );
+
+
+notificationBtn.addEventListener(
+  "click",
+  event => {
+
+    event.stopPropagation();
+
+    notificationPanel.classList.toggle(
+      "show"
+    );
+
+  }
+);
+
+
+document.addEventListener(
+  "click",
+  event => {
+
+    if(
+      !event.target.closest(
+        "#notificationPanel"
+      ) &&
+      !event.target.closest(
+        "#notificationBtn"
+      )
+    ){
+
+      notificationPanel.classList.remove(
+        "show"
+      );
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   WORKSPACE BUTTON
+   ========================================================= */
+
+document
+  .getElementById(
+    "workspaceBtn"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+      const active =
+        document.querySelector(
+          ".nav-item.active"
+        );
+
+      if(active){
+
+        showToast(
+          `${moduleData[
+            active.dataset.module
+          ].kicker} workspace opened`
+        );
+
+      }
+
+    }
+  );
+
+
+/* =========================================================
+   ACTIVITY BUTTON
+   ========================================================= */
+
+document
+  .getElementById(
+    "activityBtn"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+      document
+        .getElementById(
+          "activitySection"
+        )
+        .scrollIntoView({
+          behavior:"smooth"
+        });
+
+    }
+  );
+
+
+/* =========================================================
+   REFRESH ACTIVITY
+   ========================================================= */
+
+document
+  .getElementById(
+    "refreshActivity"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+      showToast(
+        "Financial activity refreshed"
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+function logout(){
+
+  localStorage.removeItem(
+    SESSION_KEY
+  );
+
+  location.href =
+    "index.html";
+
+}
+
+
+document
+  .getElementById(
+    "logoutBtn"
+  )
+  .addEventListener(
+    "click",
+    logout
+  );
+
+
+document
+  .getElementById(
+    "menuLogoutBtn"
+  )
+  .addEventListener(
+    "click",
+    logout
+  );
+
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+let toastTimer;
+
+function showToast(message){
+
+  const toast =
+    document.getElementById(
+      "toast"
+    );
+
+  toast.textContent =
+    message;
+
+  toast.classList.add(
+    "show"
+  );
+
+
+  clearTimeout(
+    toastTimer
+  );
+
+
+  toastTimer =
+    setTimeout(
+      () => {
+
+        toast.classList.remove(
+          "show"
+        );
+
+      },
+      2200
+    );
+
+}
+
+
+/* =========================================================
+   INITIAL STATE
+   ========================================================= */
+
+updateModule(
+  "reports"
+);
+
+</script>
+
+</body>
+</html>
